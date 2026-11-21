@@ -10,13 +10,14 @@ interface Props {
   currentRoute?: string;
 }
 
-const { 
-  title, 
+const {
+  title,
   description = "Sumatra Singularity is an independent systems-engineering and open-source R&D studio building deterministic software, media pipelines, and operating environments.",
   currentRoute = "/"
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://sumatrasys.com');
+const ogTitle = `${title} | Sumatra Singularity`;
 ---
 
 <!doctype html>
@@ -26,127 +27,172 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://sumatras
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/brand/Logo_NoBG.svg" />
     <link rel="canonical" href={canonicalURL} />
-    
-    <title>{title} | Sumatra Singularity</title>
+
+    <title>{ogTitle}</title>
     <meta name="description" content={description} />
-    
-    <!-- Open Graph / Social Cards -->
+    <meta name="theme-color" content="#090A0F" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | Sumatra Singularity`} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://sumatrasys.com/brand/banner.png" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <meta property="og:site_name" content="Sumatra Singularity" />
+    <meta property="og:locale" content="en_GB" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://sumatrasys.com/brand/banner.png" />
+
+    <!-- Fonts: preconnect first, then load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
     <JsonLdSeo />
   </head>
-  <body class="bg-[#090A0F] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-[#430F1A] selection:text-white">
-    <!-- Global Quick Switcher Bar -->
+
+  <body class="bg-[#090A0F] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-[#430F1A]/70 selection:text-white">
+
+    <!-- Global Ecosystem Quick-Switch Bar -->
     <EcosystemTopBar currentSite="parent" />
 
-    <!-- Main Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-[#090A0F]/85 backdrop-blur-md border-b border-white/5 px-6 sm:px-8 py-3.5">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Sticky Main Navigation -->
+    <header class="sticky top-0 z-40 bg-[#090A0F]/90 backdrop-blur-xl border-b border-white/[0.06] px-6 sm:px-8 py-0">
+      <div class="max-w-7xl mx-auto flex items-center justify-between h-[60px]">
+
         <!-- Logo & Wordmark -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="relative w-8 h-8 rounded-lg bg-[#430F1A] border border-[#6e1c2e] flex items-center justify-center p-1 group-hover:border-cyan-400 transition-colors">
+        <a href="/" class="flex items-center gap-3 group shrink-0" aria-label="Sumatra Singularity Home">
+          <div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-[#430F1A] to-[#2a0910] border border-[#6e1c2e]/70 flex items-center justify-center p-1.5 group-hover:border-cyan-400/60 group-hover:shadow-[0_0_16px_rgba(0,229,255,0.2)] transition-all duration-200">
             <img src="/brand/Logo_NoBG.svg" alt="Sumatra Logo" class="w-full h-full object-contain" />
           </div>
-          <div class="flex flex-col">
-            <span class="font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors leading-none text-base">
+          <div class="hidden sm:flex flex-col">
+            <span class="font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors duration-200 leading-none text-[15px]">
               Sumatra Singularity
             </span>
-            <span class="text-[10px] text-slate-500 font-mono tracking-wider uppercase mt-0.5">
+            <span class="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">
               Systems R&D Studio
             </span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-          <a 
-            href="/ecosystem" 
-            class={`transition-colors hover:text-white ${currentRoute === '/ecosystem' ? 'text-cyan-400' : 'text-slate-400'}`}
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
+          {[
+            { href: '/ecosystem', label: 'Ecosystem' },
+            { href: '/research', label: 'Research' },
+            { href: '/security', label: 'Security' },
+            { href: '/about', label: 'About' },
+          ].map(({ href, label }) => (
+            <a
+              href={href}
+              class={`px-3.5 py-2 rounded-lg text-sm transition-all duration-150 ${
+                currentRoute === href
+                  ? 'text-white bg-white/8 font-medium'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Right CTA Group -->
+        <div class="flex items-center gap-2">
+          <a
+            href="https://github.com/sumatrasingularity"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/8 transition-all duration-150"
+            aria-label="GitHub Organization"
           >
-            Ecosystem
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
           </a>
-          <a 
-            href="/research" 
-            class={`transition-colors hover:text-white ${currentRoute === '/research' ? 'text-cyan-400' : 'text-slate-400'}`}
-          >
-            Research
-          </a>
-          <a 
-            href="/security" 
-            class={`transition-colors hover:text-white ${currentRoute === '/security' ? 'text-cyan-400' : 'text-slate-400'}`}
-          >
-            Security & Trust
-          </a>
-          <a 
-            href="/about" 
-            class={`transition-colors hover:text-white ${currentRoute === '/about' ? 'text-cyan-400' : 'text-slate-400'}`}
-          >
-            About
-          </a>
-          <a 
-            href="/contact" 
-            class={`transition-colors hover:text-white ${currentRoute === '/contact' ? 'text-cyan-400' : 'text-slate-400'}`}
+
+          <a
+            href="/contact"
+            class={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              currentRoute === '/contact'
+                ? 'bg-cyan-400 text-[#090A0F]'
+                : 'bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 hover:border-cyan-400/40'
+            }`}
           >
             Contact
           </a>
-        </nav>
 
-        <!-- Right Action Button -->
-        <div class="flex items-center gap-3">
-          <a 
-            href="/ecosystem" 
-            class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-mono font-medium bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-cyan-400/50 transition-all"
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white bg-white/[0.04] border border-white/8 transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
           >
-            <span>Explore Products</span>
-            <span class="text-cyan-400">&rarr;</span>
-          </a>
-
-          <!-- Mobile Hamburger Toggle -->
-          <button 
-            id="mobile-menu-btn" 
-            class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white bg-white/5 border border-white/10"
-            aria-label="Toggle Navigation Menu"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-white/5 mt-3 space-y-2 text-sm font-medium">
-        <a href="/ecosystem" class="block py-1.5 text-slate-300 hover:text-cyan-400">Ecosystem Matrix</a>
-        <a href="/research" class="block py-1.5 text-slate-300 hover:text-cyan-400">Frontier Research</a>
-        <a href="/security" class="block py-1.5 text-slate-300 hover:text-cyan-400">Security & Signatures</a>
-        <a href="/about" class="block py-1.5 text-slate-300 hover:text-cyan-400">About & Principles</a>
-        <a href="/contact" class="block py-1.5 text-slate-300 hover:text-cyan-400">Contact & Triage</a>
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-white/[0.06] py-3 px-1 space-y-0.5"
+        role="navigation"
+        aria-label="Mobile navigation"
+      >
+        {[
+          { href: '/ecosystem', label: 'Ecosystem' },
+          { href: '/research', label: 'Research' },
+          { href: '/security', label: 'Security & Trust' },
+          { href: '/about', label: 'About' },
+          { href: '/contact', label: 'Contact' },
+        ].map(({ href, label }) => (
+          <a
+            href={href}
+            class={`block px-3 py-2.5 rounded-lg text-sm transition-colors ${
+              currentRoute === href
+                ? 'text-cyan-400 bg-white/5 font-medium'
+                : 'text-slate-300 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            {label}
+          </a>
+        ))}
       </div>
     </header>
 
-    <!-- Main Content Slot -->
+    <!-- Page Content -->
     <main class="flex-grow">
       <slot />
     </main>
 
-    <!-- Global Universal Footer -->
     <GlobalFooter />
 
     <script>
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
-      if (btn && menu) {
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (btn && menu && iconOpen && iconClose) {
         btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
           menu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden');
+          iconClose.classList.toggle('hidden');
         });
       }
     </script>

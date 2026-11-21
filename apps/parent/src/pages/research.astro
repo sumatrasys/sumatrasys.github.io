@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Frontier R&D & Publications" description="Foundational research into balanced ternary computing, nonary logic, and resilient systems." currentRoute="/research">
-  <div class="py-20 px-6 sm:px-8 max-w-7xl mx-auto space-y-20">
+<Layout title="Frontier R&D &amp; Publications" description="Foundational research into balanced ternary computing, nonary logic, and resilient systems." currentRoute="/research">
+  <div class="py-20 px-6 sm:px-8 max-w-7xl mx-auto space-y-24">
     <!-- Header -->
     <div class="max-w-3xl space-y-4">
       <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Theoretical Foundations &amp; Research</div>
@@ -14,60 +14,84 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
     <!-- Focus Areas -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Focus Area 1 -->
-      <div class="p-8 rounded-2xl bg-[#11131C] border border-white/10 space-y-4">
-        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold">
-          &plusmn;1
+    <div class="space-y-6">
+      <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Active Research Focus</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Focus Area 1 -->
+        <div class="relative p-8 rounded-2xl bg-[#11131C] border border-white/10 border-l-4 border-l-cyan-500/60 space-y-5 hover:border-white/15 transition-colors overflow-hidden">
+          <!-- Watermark -->
+          <div class="absolute right-4 bottom-2 text-[64px] font-black text-cyan-400/5 font-mono select-none pointer-events-none leading-none">I</div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold text-lg relative z-10">
+            &plusmn;1
+          </div>
+          <div class="space-y-3 relative z-10">
+            <h2 class="text-xl font-bold text-white">Focus Area 1: Balanced Ternary &amp; Nonary Logic</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Traditional binary architectures are constrained by sign-magnitude asymmetries and redundant zero states. Balanced ternary arithmetic operates on three symmetric states: <code class="text-cyan-300">-1 (T)</code>, <code class="text-cyan-300">0</code>, and <code class="text-cyan-300">+1 (1)</code>.
+            </p>
+            <ul class="space-y-2.5 text-xs font-mono text-slate-300 pt-3 border-t border-white/5">
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Symmetric arithmetic negation via simple sign bit inversion.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Nonary (base-9) grouping for memory compaction (3 trit bundling).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Reduction in interconnect wire switching losses in CMOS circuits.</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <h2 class="text-xl font-bold text-white">Focus Area 1: Balanced Ternary &amp; Nonary Logic</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Traditional binary architectures are constrained by sign-magnitude asymmetries and redundant zero states. Balanced ternary arithmetic operates on three symmetric states: <code class="text-cyan-300">-1 (T)</code>, <code class="text-cyan-300">0</code>, and <code class="text-cyan-300">+1 (1)</code>.
-        </p>
-        <ul class="space-y-2 text-xs font-mono text-slate-300 pt-2 border-t border-white/5">
-          <li class="flex items-center gap-2">
-            <span class="text-cyan-400">&gt;</span> Symmetric arithmetic negation via simple sign bit inversion.
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-cyan-400">&gt;</span> Nonary (base-9) grouping for memory compaction (3 trit bundling).
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-cyan-400">&gt;</span> Reduction in interconnect wire switching losses in CMOS circuits.
-          </li>
-        </ul>
-      </div>
 
-      <!-- Focus Area 2 -->
-      <div class="p-8 rounded-2xl bg-[#11131C] border border-white/10 space-y-4">
-        <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono font-bold">
-          &Omega;
+        <!-- Focus Area 2 -->
+        <div class="relative p-8 rounded-2xl bg-[#11131C] border border-white/10 border-l-4 border-l-amber-500/60 space-y-5 hover:border-white/15 transition-colors overflow-hidden">
+          <!-- Watermark -->
+          <div class="absolute right-4 bottom-2 text-[64px] font-black text-amber-400/5 font-mono select-none pointer-events-none leading-none">&Omega;</div>
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono font-bold text-lg relative z-10">
+            &Omega;
+          </div>
+          <div class="space-y-3 relative z-10">
+            <h2 class="text-xl font-bold text-white">Focus Area 2: Resilient &amp; Off-Grid Computing</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Designing software architectures capable of surviving infrastructure degradation, intermittent solar power cycles, and loss of global DNS/cloud connectivity.
+            </p>
+            <ul class="space-y-2.5 text-xs font-mono text-slate-300 pt-3 border-t border-white/5">
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Zero-dependency self-contained executables and runtime environments.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Bit-rot immune storage formats with forward Reed-Solomon parity.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 mt-0.5 flex-shrink-0">&gt;</span>
+                <span>Local-first, gossip-based peer data synchronisation over mesh radios.</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <h2 class="text-xl font-bold text-white">Focus Area 2: Resilient &amp; Off-Grid Computing</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Designing software architectures capable of surviving infrastructure degradation, intermittent solar power cycles, and loss of global DNS/cloud connectivity.
-        </p>
-        <ul class="space-y-2 text-xs font-mono text-slate-300 pt-2 border-t border-white/5">
-          <li class="flex items-center gap-2">
-            <span class="text-amber-400">&gt;</span> Zero-dependency self-contained executables and runtime environments.
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-amber-400">&gt;</span> Bit-rot immune storage formats with forward Reed-Solomon parity.
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-amber-400">&gt;</span> Local-first, gossip-based peer data synchronisation over mesh radios.
-          </li>
-        </ul>
       </div>
     </div>
 
     <!-- Flagship Publication Feature -->
-    <div id="monograph" class="p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-[#1A060A] via-[#11131C] to-[#0A101C] border border-white/10 space-y-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
-        <span>TECHNICAL MONOGRAPH · IN PROGRESS</span>
-      </div>
-      
-      <div class="space-y-3">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+    <div id="monograph" class="relative p-8 sm:p-14 rounded-2xl bg-gradient-to-br from-[#1A060A] via-[#11131C] to-[#0A101C] border border-white/10 space-y-8 overflow-hidden">
+      <!-- Background watermark -->
+      <div class="absolute right-8 top-1/2 -translate-y-1/2 text-[180px] font-black text-white/[0.02] font-mono select-none pointer-events-none leading-none hidden lg:block">§</div>
+
+      <div class="relative z-10 space-y-2">
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>TECHNICAL MONOGRAPH · IN PROGRESS</span>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-white/[0.03] border border-white/10 px-2 py-0.5 rounded">DRAFT v0.4.1</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight max-w-2xl">
           The Silicon Nervous System: Blueprint for a Post-Collapse World
         </h2>
         <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
@@ -75,27 +99,33 @@ import Layout from '../layouts/Layout.astro';
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 font-mono text-xs">
-        <div class="p-4 rounded-lg bg-[#090A0F]/70 border border-white/5 space-y-1.5">
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 font-mono text-xs">
+        <div class="relative p-5 rounded-xl bg-[#090A0F]/80 border border-white/5 space-y-2 overflow-hidden hover:border-white/10 transition-colors">
+          <div class="absolute right-3 bottom-1 text-5xl font-black text-white/[0.04] select-none leading-none">I</div>
           <span class="text-slate-500 uppercase text-[10px]">Chapter I</span>
           <h3 class="text-white font-bold">The Fragility of SaaS</h3>
-          <p class="text-slate-400 font-sans text-xs">Analysis of software obsolescence and vendor lock-in vectors.</p>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">Analysis of software obsolescence and vendor lock-in vectors.</p>
         </div>
-        <div class="p-4 rounded-lg bg-[#090A0F]/70 border border-white/5 space-y-1.5">
+        <div class="relative p-5 rounded-xl bg-[#090A0F]/80 border border-white/5 space-y-2 overflow-hidden hover:border-white/10 transition-colors">
+          <div class="absolute right-3 bottom-1 text-5xl font-black text-white/[0.04] select-none leading-none">II</div>
           <span class="text-slate-500 uppercase text-[10px]">Chapter II</span>
           <h3 class="text-white font-bold">Deterministic Storage</h3>
-          <p class="text-slate-400 font-sans text-xs">Bit-exact recovery, self-describing headers, and mathematical proof.</p>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">Bit-exact recovery, self-describing headers, and mathematical proof.</p>
         </div>
-        <div class="p-4 rounded-lg bg-[#090A0F]/70 border border-white/5 space-y-1.5">
+        <div class="relative p-5 rounded-xl bg-[#090A0F]/80 border border-white/5 space-y-2 overflow-hidden hover:border-white/10 transition-colors">
+          <div class="absolute right-3 bottom-1 text-5xl font-black text-white/[0.04] select-none leading-none">III</div>
           <span class="text-slate-500 uppercase text-[10px]">Chapter III</span>
           <h3 class="text-white font-bold">Ternary Synthesis</h3>
-          <p class="text-slate-400 font-sans text-xs">Emulating ternary balance atop conventional x86/ARM microcode.</p>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">Emulating ternary balance atop conventional x86/ARM microcode.</p>
         </div>
       </div>
 
-      <div class="pt-2 flex items-center gap-4 text-xs font-mono">
+      <div class="relative z-10 flex flex-wrap items-center gap-4 text-xs font-mono">
         <span class="text-slate-500">Draft version 0.4.1 available to academic &amp; open-source researchers.</span>
-        <a href="/contact" class="text-cyan-400 hover:underline">Request Preprint &rarr;</a>
+        <a href="/contact" class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors">
+          <span>Request Preprint</span>
+          <span>&rarr;</span>
+        </a>
       </div>
     </div>
   </div>
