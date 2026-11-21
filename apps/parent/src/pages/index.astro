@@ -323,7 +323,7 @@ import Layout from '../layouts/Layout.astro';
               </td>
               <td class="py-4 px-6 text-slate-400">uru.sumatrasys.com</td>
               <td class="py-4 px-6">
-                <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">v0.9.4-rc2</span>
+                <span id="release-tag-uru" class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">v0.9.4-rc2</span>
               </td>
               <td class="py-4 px-6 text-emerald-400">Passing (Sigstore Verified)</td>
               <td class="py-4 px-6 text-right">
@@ -337,7 +337,7 @@ import Layout from '../layouts/Layout.astro';
               </td>
               <td class="py-4 px-6 text-slate-400">borneo.sumatrasys.com</td>
               <td class="py-4 px-6">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">v0.8.2-preview</span>
+                <span id="release-tag-borneo" class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">v0.8.2-preview</span>
               </td>
               <td class="py-4 px-6 text-emerald-400">Passing (Reproducible)</td>
               <td class="py-4 px-6 text-right">
@@ -351,7 +351,7 @@ import Layout from '../layouts/Layout.astro';
               </td>
               <td class="py-4 px-6 text-slate-400">bonaire.sumatrasys.com</td>
               <td class="py-4 px-6">
-                <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">v0.1.0-alpha.1</span>
+                <span id="release-tag-bonaire" class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">v0.1.0-alpha.1</span>
               </td>
               <td class="py-4 px-6 text-amber-400">Building Minimal ISO</td>
               <td class="py-4 px-6 text-right">
@@ -363,4 +363,38 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </section>
+
+  <!-- Client-side GitHub Releases Live Polling (Non-blocking with graceful fallback) -->
+  <script>
+    async function syncReleases() {
+      const repos = [
+        { id: 'release-tag-uru', repo: 'uru' },
+        { id: 'release-tag-borneo', repo: 'borneo' },
+        { id: 'release-tag-bonaire', repo: 'bonaire' }
+      ];
+
+      for (const item of repos) {
+        try {
+          const res = await fetch(`https://api.github.com/repos/sumatrasingularity/${item.repo}/releases/latest`, {
+            headers: { 'Accept': 'application/vnd.github.v3+json' }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const el = document.getElementById(item.id);
+            if (el && data.tag_name) {
+              el.textContent = data.tag_name;
+            }
+          }
+        } catch {
+          // Graceful fallback to static baked tag on network/API rate-limit
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncReleases);
+    } else {
+      syncReleases();
+    }
+  </script>
 </Layout>
