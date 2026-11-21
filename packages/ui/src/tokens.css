@@ -1,0 +1,47 @@
+:root {
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  --canvas-bg: #090A0F;
+  --canvas-surface: #11131C;
+  --canvas-surface-hover: #181C2B;
+  --canvas-border: rgba(255, 255, 255, 0.08);
+  --canvas-border-hover: rgba(255, 255, 255, 0.18);
+
+  --brand-burgundy: #430F1A;
+  --brand-burgundy-glow: #6e1c2e;
+  
+  --accent-sumatra: #00E5FF;
+  --accent-uru: #F59E0B;
+  --accent-borneo: #10B981;
+  --accent-bonaire: #8B5CF6;
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: #E2E8F0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom glow utility */
+.glow-burgundy {
+  box-shadow: 0 0 35px -8px rgba(110, 28, 46, 0.45);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px -5px rgba(0, 229, 255, 0.25);
+}
+
+/* Grid background styling */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}

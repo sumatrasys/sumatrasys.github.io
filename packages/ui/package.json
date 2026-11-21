@@ -1,0 +1,10 @@
+{
+  "name": "@sumatra/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens": "./src/tokens.css",
+    "./components/*": "./src/components/*"
+  }
+}

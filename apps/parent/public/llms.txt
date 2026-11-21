@@ -1,0 +1,27 @@
+# Sumatra Singularity
+> Systems engineering studio and open-source software R&D laboratory.
+
+- Website: https://sumatrasys.com
+- GitHub: https://github.com/sumatrasingularity
+- Security Contact: /security
+
+## Primary Product Ecosystem
+1. **URU** (https://uru.sumatrasys.com)
+   - Category: Archival & File Management Systems
+   - Core formats: `.ur`, `.zur` deterministic archives, magic-byte header inspection.
+   - Target: Systems administrators, data archivists, developers.
+
+2. **BORNEO** (https://borneo.sumatrasys.com)
+   - Category: High-Throughput Media Processing & Transcoding
+   - Core features: Automated codec pipelines, spectral analysis, CLI batch transcoding.
+   - Target: Media engineers, video pipelines, audio workflows.
+
+3. **BONAIRE** (https://bonaire.sumatrasys.com)
+   - Category: Lightweight Reproducible Linux Distribution
+   - Core features: Minimal kernel, zero telemetry, developer-first tooling.
+   - Distribution: GitHub Releases, P2P Torrents, SHA-256 verified ISO images.
+
+## Research & Monographs
+- Balanced Ternary Computing (-1, 0, +1)
+- Nonary Memory Architectures
+- Monograph: "The Silicon Nervous System: Blueprint for a Post-Collapse World"

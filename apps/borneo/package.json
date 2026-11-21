@@ -1,0 +1,13 @@
+{
+  "name": "@sumatra/borneo",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@sumatra/ui": "*"
+  }
+}

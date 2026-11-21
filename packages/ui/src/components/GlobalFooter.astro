@@ -1,0 +1,131 @@
+---
+interface Props {
+  currentYear?: number;
+}
+
+const currentYear = Astro.props.currentYear || new Date().getFullYear();
+---
+
+<footer class="w-full bg-[#06070B] border-t border-white/5 py-16 px-6 sm:px-8 text-sm">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <!-- Col 1: Identity & Engineering Guarantee -->
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="/brand/Logo_NoBG.svg" alt="Sumatra Logo" class="w-7 h-7 object-contain" />
+        <span class="font-bold tracking-tight text-white text-base">Sumatra Singularity</span>
+      </div>
+      <p class="text-slate-400 text-xs leading-relaxed">
+        Independent systems-engineering studio & open-source software R&D laboratory. Specialising in deterministic file formats, media engines, and minimalist operating environments.
+      </p>
+      <div class="pt-2">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-slate-300 font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Zero Telemetry · 100% Deterministic</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Col 2: Product Lines -->
+    <div class="space-y-3 font-mono text-xs">
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Product Ecosystem</h3>
+      <ul class="space-y-2 text-slate-400">
+        <li>
+          <a href="https://uru.sumatrasys.com" class="hover:text-amber-400 transition-colors flex items-center justify-between">
+            <span>URU</span>
+            <span class="text-slate-600 text-[11px]">.ur / ZUR Archival</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://borneo.sumatrasys.com" class="hover:text-emerald-400 transition-colors flex items-center justify-between">
+            <span>BORNEO</span>
+            <span class="text-slate-600 text-[11px]">Media Transcoding</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://bonaire.sumatrasys.com" class="hover:text-indigo-400 transition-colors flex items-center justify-between">
+            <span>BONAIRE</span>
+            <span class="text-slate-600 text-[11px]">Linux Distribution</span>
+          </a>
+        </li>
+        <li class="pt-1">
+          <a href="/ecosystem" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+            View Architecture Matrix &rarr;
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Research & Trust -->
+    <div class="space-y-3 font-mono text-xs">
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Research & Trust</h3>
+      <ul class="space-y-2 text-slate-400">
+        <li>
+          <a href="/research" class="hover:text-white transition-colors">
+            Balanced Ternary Logic (-1,0,+1)
+          </a>
+        </li>
+        <li>
+          <a href="/research#monograph" class="hover:text-white transition-colors">
+            The Silicon Nervous System
+          </a>
+        </li>
+        <li>
+          <a href="/security" class="hover:text-white transition-colors">
+            Cryptographic PGP & Sigstore
+          </a>
+        </li>
+        <li>
+          <a href="/security#vulnerability-disclosure" class="hover:text-white transition-colors">
+            Vulnerability Disclosure
+          </a>
+        </li>
+        <li>
+          <a href="/llms.txt" class="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+            <span>/llms.txt</span>
+            <span class="text-[10px] px-1 py-0.2 rounded bg-cyan-950/40 text-cyan-300 border border-cyan-800/40">AI Ready</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Governance & Legal -->
+    <div class="space-y-3 font-mono text-xs">
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Governance & Contact</h3>
+      <ul class="space-y-2 text-slate-400">
+        <li>
+          <a href="/about#governance" class="hover:text-white transition-colors">
+            Community Stewardship Model
+          </a>
+        </li>
+        <li>
+          <a href="/about#manifesto" class="hover:text-white transition-colors">
+            Deterministic Systems Manifesto
+          </a>
+        </li>
+        <li>
+          <a href="/contact" class="hover:text-white transition-colors">
+            Contact & Triage Desk
+          </a>
+        </li>
+        <li>
+          <a href="https://status.sumatrasys.com" class="hover:text-white transition-colors">
+            System Status Dashboard
+          </a>
+        </li>
+        <li class="pt-2 text-slate-600">
+          Domain registered via Spaceship.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+    <div>
+      &copy; {currentYear} Sumatra Singularity. Published under open-source licenses.
+    </div>
+    <div class="flex items-center gap-6">
+      <span>Zero-Cookie Policy</span>
+      <a href="https://github.com/sumatrasingularity" class="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">GitHub Organization</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+{
+  "name": "sumatra-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:parent": "npm run dev --workspace=@sumatra/parent",
+    "build": "npm run build --workspaces --if-present",
+    "build:parent": "npm run build --workspace=@sumatra/parent"
+  }
+}

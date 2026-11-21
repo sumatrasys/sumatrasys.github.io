@@ -1,0 +1,366 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home" currentRoute="/">
+  <!-- Hero Section -->
+  <section class="relative pt-24 pb-20 px-6 sm:px-8 border-b border-white/5 bg-grid-pattern overflow-hidden">
+    <!-- Atmospheric Glow -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#430F1A]/35 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[350px] h-[200px] bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-cyan-300">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        <span class="tracking-wider uppercase">Open-Source Systems Engineering &amp; R&amp;D</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+        Foundational Software for <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-cyan-300">Resilient, High-Efficiency</span> Computing.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Sumatra Singularity designs deterministic systems software, archival formats, multimedia pipelines, and next-generation operating environments—engineered for raw performance, multi-decade longevity, and zero telemetry.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a 
+          href="#ecosystem-grid" 
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm font-semibold bg-white text-[#090A0F] hover:bg-slate-100 shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all"
+        >
+          <span>Explore Product Lines</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </a>
+
+        <a 
+          href="https://github.com/sumatrasingularity" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm font-mono font-medium bg-[#11131C] text-slate-300 border border-white/10 hover:border-white/25 hover:text-white transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+          <span>github.com/sumatrasingularity</span>
+        </a>
+      </div>
+
+      <!-- 4 Pillars Ribbon -->
+      <div class="pt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto font-mono text-xs text-slate-400">
+        <div class="p-3 rounded-lg bg-[#11131C]/60 border border-white/5 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>100% Open Source</span>
+        </div>
+        <div class="p-3 rounded-lg bg-[#11131C]/60 border border-white/5 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>Systems-First (Rust/C++)</span>
+        </div>
+        <div class="p-3 rounded-lg bg-[#11131C]/60 border border-white/5 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Cryptographic Provenance</span>
+        </div>
+        <div class="p-3 rounded-lg bg-[#11131C]/60 border border-white/5 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+          <span>Zero Telemetry &amp; Bloat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Ecosystem Showcase (3 Cards) -->
+  <section id="ecosystem-grid" class="py-24 px-6 sm:px-8 border-b border-white/5 bg-[#090A0F]">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Sub-Brand Directory</div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">The Sumatra Ecosystem</h2>
+          <p class="text-slate-400 text-sm max-w-xl">
+            Each product line maintains its own focused codebase, documentation, and release pipeline under dedicated subdomains.
+          </p>
+        </div>
+        <a href="/ecosystem" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5">
+          <span>Comparative Architecture Matrix</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- URU Card -->
+        <div class="group relative rounded-2xl bg-[#11131C] border border-white/10 hover:border-amber-500/50 p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)]">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono font-semibold">
+                uru.sumatrasys.com
+              </span>
+              <span class="text-slate-500 text-xs font-mono">v0.9.4 Preview</span>
+            </div>
+            
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-white group-hover:text-amber-300 transition-colors flex items-center gap-2">
+                <span>URU</span>
+                <span class="text-slate-500 text-base font-normal">/</span>
+                <span class="text-sm font-mono text-slate-400 font-normal">Archiving &amp; Storage</span>
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Next-generation archival specifications (<code class="text-amber-300">.ur</code> / <code class="text-amber-300">ZUR</code>), deterministic file identification, bit-rot resilience, and high-integrity storage utilities built for multi-decade digital preservation.
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-white/5 font-mono text-xs text-slate-400">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Primary Core:</span>
+                <span class="text-slate-300">Rust (zero unsafe)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Distribution:</span>
+                <span class="text-slate-300">Single static binary + WASM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a 
+              href="https://uru.sumatrasys.com" 
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-all"
+            >
+              <span>Visit uru.sumatrasys.com</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- BORNEO Card -->
+        <div class="group relative rounded-2xl bg-[#11131C] border border-white/10 hover:border-emerald-500/50 p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_40px_rgba(16,185,129,0.15)]">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono font-semibold">
+                borneo.sumatrasys.com
+              </span>
+              <span class="text-slate-500 text-xs font-mono">v0.8.2 Preview</span>
+            </div>
+            
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors flex items-center gap-2">
+                <span>BORNEO</span>
+                <span class="text-slate-500 text-base font-normal">/</span>
+                <span class="text-sm font-mono text-slate-400 font-normal">Media Pipelines</span>
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                High-throughput audio, video, and spatial media processing engine. Featuring automated codec pipelines, lossless/lossy spectral analysis, hardware-accelerated transcoding, and batch command builders.
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-white/5 font-mono text-xs text-slate-400">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Primary Core:</span>
+                <span class="text-slate-300">C++20 / SIMD / Vulkan</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Capabilities:</span>
+                <span class="text-slate-300">FFmpeg bridge / Spectral DSP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a 
+              href="https://borneo.sumatrasys.com" 
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all"
+            >
+              <span>Visit borneo.sumatrasys.com</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- BONAIRE Card -->
+        <div class="group relative rounded-2xl bg-[#11131C] border border-white/10 hover:border-indigo-500/50 p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_40px_rgba(99,102,241,0.15)]">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono font-semibold">
+                bonaire.sumatrasys.com
+              </span>
+              <span class="text-slate-500 text-xs font-mono">v0.1 Alpha Stage</span>
+            </div>
+            
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors flex items-center gap-2">
+                <span>BONAIRE</span>
+                <span class="text-slate-500 text-base font-normal">/</span>
+                <span class="text-sm font-mono text-slate-400 font-normal">Operating Environment</span>
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                A clean, forward-looking Linux distribution engineered for reproducibility, low-overhead system control, deterministic package environments, and developer-first workflows with zero commercial telemetry.
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-white/5 font-mono text-xs text-slate-400">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Kernel:</span>
+                <span class="text-slate-300">Linux Hardened LTS</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Distribution:</span>
+                <span class="text-slate-300">Minimal ISO + P2P Torrents</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a 
+              href="https://bonaire.sumatrasys.com" 
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition-all"
+            >
+              <span>Visit bonaire.sumatrasys.com</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Manifesto ("How We Build") -->
+  <section class="py-24 px-6 sm:px-8 border-b border-white/5 bg-[#0C0E15]">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-slate-400">Our Engineering Manifesto</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">How We Build Systems Software</h2>
+        <p class="text-slate-400 text-sm">
+          Why Sumatra Singularity tools stand apart from bloated, cloud-dependent commercial utilities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-xl bg-[#11131C] border border-white/5 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono text-lg font-bold">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-white">Deterministic &amp; Self-Contained</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Software must produce bit-for-bit identical outputs given identical inputs. Our file formats respect strict specifications that will remain readable fifty years from now without requiring SaaS connectivity or subscription keys.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-xl bg-[#11131C] border border-white/5 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono text-lg font-bold">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-white">Bare-Metal Efficiency</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Crafted in modern systems languages (Rust, C++20) with minimal dependencies. No Electron runtimes, no memory garbage-collector pauses, and no background metric telemetry drains. Maximum hardware utilisation from embedded devices to servers.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-xl bg-[#11131C] border border-white/5 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono text-lg font-bold">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-white">Verifiable Cryptographic Trust</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Every released binary across URU, BORNEO, and BONAIRE ships with reproducible build attestations, Sigstore Cosign signatures, and public SHA-256 manifests. Users and enterprises can cryptographically audit what runs on their machines.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frontier Research Teaser Banner -->
+  <section class="py-20 px-6 sm:px-8 border-b border-white/5 bg-[#090A0F] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto rounded-2xl bg-gradient-to-r from-[#1E070D] via-[#11131C] to-[#0A1626] border border-white/10 p-8 sm:p-12 relative">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-cyan-300 border border-white/10">
+          <span>FRONTIER R&amp;D INITIATIVE</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          Beyond Binary: Engineering Post-Collapse &amp; Nonary Computing
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Alongside our production tools, Sumatra Singularity conducts foundational research into balanced ternary logic (-1, 0, +1), nonary memory architectures, and resilient hardware-software co-design—documented in our ongoing technical monograph, <em>The Silicon Nervous System: Blueprint for a Post-Collapse World</em>.
+        </p>
+        <div class="pt-2">
+          <a 
+            href="/research" 
+            class="inline-flex items-center gap-2 text-xs font-mono font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+          >
+            <span>Read Research Overview &amp; Monograph Abstract</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Ecosystem Releases Feed -->
+  <section class="py-20 px-6 sm:px-8 bg-[#090A0F]">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-500">Automated Pipeline Feed</span>
+          <h2 class="text-xl font-bold text-white">Latest Ecosystem Releases</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-500">Synced via GitHub Releases API</span>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-white/5 bg-[#11131C]">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-white/[0.02] border-b border-white/5 text-slate-400 uppercase text-[11px]">
+            <tr>
+              <th class="py-3 px-6">Product</th>
+              <th class="py-3 px-6">Target Subdomain</th>
+              <th class="py-3 px-6">Release Tag</th>
+              <th class="py-3 px-6">Build Status</th>
+              <th class="py-3 px-6 text-right">Verification</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5 text-slate-300">
+            <tr class="hover:bg-white/[0.01]">
+              <td class="py-4 px-6 font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span>URU</span>
+              </td>
+              <td class="py-4 px-6 text-slate-400">uru.sumatrasys.com</td>
+              <td class="py-4 px-6">
+                <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">v0.9.4-rc2</span>
+              </td>
+              <td class="py-4 px-6 text-emerald-400">Passing (Sigstore Verified)</td>
+              <td class="py-4 px-6 text-right">
+                <a href="/security" class="text-cyan-400 hover:underline">SHA256 Manifest</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-white/[0.01]">
+              <td class="py-4 px-6 font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>BORNEO</span>
+              </td>
+              <td class="py-4 px-6 text-slate-400">borneo.sumatrasys.com</td>
+              <td class="py-4 px-6">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">v0.8.2-preview</span>
+              </td>
+              <td class="py-4 px-6 text-emerald-400">Passing (Reproducible)</td>
+              <td class="py-4 px-6 text-right">
+                <a href="/security" class="text-cyan-400 hover:underline">SHA256 Manifest</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-white/[0.01]">
+              <td class="py-4 px-6 font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                <span>BONAIRE</span>
+              </td>
+              <td class="py-4 px-6 text-slate-400">bonaire.sumatrasys.com</td>
+              <td class="py-4 px-6">
+                <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">v0.1.0-alpha.1</span>
+              </td>
+              <td class="py-4 px-6 text-amber-400">Building Minimal ISO</td>
+              <td class="py-4 px-6 text-right">
+                <a href="/security" class="text-cyan-400 hover:underline">PGP Key #3F9A</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>
