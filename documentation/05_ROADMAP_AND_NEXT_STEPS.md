@@ -17,7 +17,7 @@ If this session ends or you are picking up work in a new session, follow this st
 ### B. Remote GitHub Repository Link
 * The repository is currently committed locally. Push to your GitHub organization:
   ```bash
-  git remote add origin https://github.com/sumatrasingularity/sumatra-web.git
+  git remote add origin https://github.com/sumatrasys/sumatra-web.git
   git push -u origin main
   ```
 * Ensure GitHub Pages is set to use **GitHub Actions** in the repository settings.

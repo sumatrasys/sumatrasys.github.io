@@ -19,7 +19,7 @@ To prevent subdomain hijacking across repositories, add the TXT record generated
 
 | Record Type | Host | Target / Value | TTL |
 | :--- | :--- | :--- | :--- |
-| **TXT** | `_github-challenge-sumatrasingularity` | `[Provided by GitHub Settings]` | `Auto` |
+| **TXT** | `_github-challenge-sumatrasys` | `[Provided by GitHub Settings]` | `Auto` |
 
 ### Step 2: Parent Apex Domain (`sumatrasys.com` & `www`)
 Add the 4 official GitHub Pages IPv4 addresses:
@@ -30,7 +30,7 @@ Add the 4 official GitHub Pages IPv4 addresses:
 | **A** | `@` | `185.199.109.153` | `Auto` | Primary node 2 |
 | **A** | `@` | `185.199.110.153` | `Auto` | Primary node 3 |
 | **A** | `@` | `185.199.111.153` | `Auto` | Primary node 4 |
-| **CNAME** | `www` | `sumatrasingularity.github.io` | `Auto` | WWW redirect |
+| **CNAME** | `www` | `sumatrasys.github.io` | `Auto` | WWW redirect |
 
 *(Optional) IPv6 records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.*
 
@@ -39,9 +39,9 @@ Add individual CNAME records for each sub-brand:
 
 | Record Type | Host | Target / Value | Live Destination |
 | :--- | :--- | :--- | :--- |
-| **CNAME** | `uru` | `sumatrasingularity.github.io` | `https://uru.sumatrasys.com` |
-| **CNAME** | `borneo` | `sumatrasingularity.github.io` | `https://borneo.sumatrasys.com` |
-| **CNAME** | `bonaire` | `sumatrasingularity.github.io` | `https://bonaire.sumatrasys.com` |
+| **CNAME** | `uru` | `sumatrasys.github.io` | `https://uru.sumatrasys.com` |
+| **CNAME** | `borneo` | `sumatrasys.github.io` | `https://borneo.sumatrasys.com` |
+| **CNAME** | `bonaire` | `sumatrasys.github.io` | `https://bonaire.sumatrasys.com` |
 
 > [!CAUTION]
 > Never configure a wildcard `*` CNAME record for GitHub Pages. GitHub warns that wildcard CNAMEs leave subdomains vulnerable to takeover.

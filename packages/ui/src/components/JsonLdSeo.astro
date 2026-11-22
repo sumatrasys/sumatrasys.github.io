@@ -1,55 +1,31 @@
 ---
-interface Props {
-  type?: 'Organization' | 'SoftwareApplication';
-  title?: string;
-  description?: string;
-  url?: string;
-}
-
-const {
-  type = 'Organization',
-  title = 'Sumatra Singularity',
-  description = 'Independent systems-engineering studio and open-source software research laboratory.',
-  url = 'https://sumatrasys.com'
-} = Astro.props;
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Sumatra Singularity",
-  "url": "https://sumatrasys.com",
-  "logo": "https://sumatrasys.com/brand/Logo_NoBG.png",
-  "description": "Independent systems-engineering studio specialising in deterministic archival formats, media transcoding, and lightweight operating environments.",
-  "sameAs": [
-    "https://github.com/sumatrasingularity"
-  ],
-  "owns": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "URU",
-      "url": "https://uru.sumatrasys.com",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Linux, macOS, Windows",
-      "description": "Next-generation deterministic archival formats (.ur / ZUR) and file identification tools."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "BORNEO",
-      "url": "https://borneo.sumatrasys.com",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Linux, macOS, Windows",
-      "description": "High-throughput audio, video, and spatial media transcoding and analysis utilities."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "BONAIRE",
-      "url": "https://bonaire.sumatrasys.com",
-      "applicationCategory": "OperatingSystem",
-      "operatingSystem": "Linux",
-      "description": "Modern, reproducible Linux distribution engineered for low-overhead system control."
-    }
-  ]
-};
+// JSON-LD Structured Data for Sumatra Singularity
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sumatrasys.com/#organization",
+      "name": "Sumatra Singularity",
+      "url": "https://sumatrasys.com",
+      "logo": "https://sumatrasys.com/brand/brand-banner.png",
+      "description": "Independent systems-engineering studio and advanced R&D laboratory engineering deterministic file formats, media engines, and operating environments.",
+      "sameAs": [
+        "https://github.com/sumatrasys"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sumatrasys.com/#website",
+      "url": "https://sumatrasys.com",
+      "name": "Sumatra Singularity",
+      "publisher": {
+        "@id": "https://sumatrasys.com/#organization"
+      }
+    }
+  ]
+}
+</script>

@@ -64,4 +64,4 @@ Rather than purchasing disparate domains, the ecosystem operates under **subdoma
 Beyond immediate production software, Sumatra Singularity conducts theoretical R&D:
 * **Balanced Ternary Logic:** Symmetric three-state logic (-1, 0, +1) providing mathematical symmetry, simple negation, and reduced wire switching losses.
 * **Nonary Architectures:** Base-9 grouping of trits for memory compaction.
-* **Monograph:** *The Silicon Nervous System: Blueprint for a Post-Collapse World* — exploring computing resilience when centralized SaaS clouds and hyper-scale infrastructure fail.
+* **Monograph:** *The Silicon Nervous System: Foundations for Autonomous & Resilient Computing* — exploring computing resilience when centralized SaaS clouds and hyper-scale infrastructure fail.

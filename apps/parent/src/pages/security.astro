@@ -8,7 +8,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-3xl space-y-4">
       <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Trust &amp; Verification</div>
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">Security &amp; Provenance</h1>
-      <p class="text-base text-slate-400 leading-relaxed">
+      <p class="text-base text-slate-400 leading-relaxed font-sans">
         Sumatra Singularity enforces end-to-end cryptographic transparency. Every executable, archive, and OS image released under URU, BORNEO, and BONAIRE can be independently verified.
       </p>
     </div>
@@ -19,7 +19,6 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Sigstore -->
         <div class="p-6 rounded-xl bg-[#11131C] border border-white/5 space-y-4 hover:border-white/10 transition-colors">
-          <!-- Shield icon -->
           <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
             <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path>
@@ -36,7 +35,6 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- SHA-256 -->
         <div class="p-6 rounded-xl bg-[#11131C] border border-white/5 space-y-4 hover:border-white/10 transition-colors">
-          <!-- Hash icon -->
           <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
             <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5l-3.9 19.5m-2.1-19.5l-3.9 19.5"></path>
@@ -53,7 +51,6 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- SBOM -->
         <div class="p-6 rounded-xl bg-[#11131C] border border-white/5 space-y-4 hover:border-white/10 transition-colors">
-          <!-- List/document icon -->
           <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
             <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"></path>
@@ -70,10 +67,42 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
+    <!-- Educational Section: Why We Share the Public PGP Key -->
+    <div class="p-8 sm:p-10 rounded-2xl bg-[#11131C] border border-white/10 space-y-6">
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Cryptographic Architecture</div>
+        <h2 class="text-2xl font-bold text-white">Why We Publish Our Release PGP Public Key</h2>
+        <p class="text-sm text-slate-300 leading-relaxed font-sans max-w-3xl">
+          In systems software and operating systems (such as the Linux Kernel, Debian, and Apache), distributing software over public networks creates supply-chain risks: mirrors can be compromised, CDNs can be manipulated, or attackers can perform Man-in-the-Middle (MitM) attacks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs pt-2">
+        <div class="p-4 rounded-xl bg-[#090A0F] border border-white/5 space-y-2">
+          <div class="text-cyan-400 font-bold">1. Asymmetric Verification</div>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">
+            Sumatra signs release manifests using our offline <strong class="text-white">Private Key</strong>. You use this published <strong class="text-white">Public Key</strong> to mathematically verify that the signature was created by Sumatra and no one else.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#090A0F] border border-white/5 space-y-2">
+          <div class="text-amber-400 font-bold">2. Bit-for-Bit Integrity</div>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">
+            If a single byte of an ISO or binary is modified by an attacker, the PGP signature verification will fail instantly, alerting the administrator prior to execution.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#090A0F] border border-white/5 space-y-2">
+          <div class="text-emerald-400 font-bold">3. Authoritative Root of Trust</div>
+          <p class="text-slate-400 font-sans text-xs leading-relaxed">
+            By publishing our public key fingerprint directly on our TLS-secured primary domain (<code class="text-cyan-300">sumatrasys.com</code>), users establish an unforgeable root of trust.
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- Public PGP Key Block -->
     <div class="p-8 rounded-2xl bg-[#11131C] border border-white/10 space-y-6">
       <div class="space-y-3">
-        <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Public Key Infrastructure</div>
+        <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Master Signing Key</div>
         <h2 class="text-xl font-bold text-white font-mono flex items-center gap-2">
           <span>Official Release PGP Public Key</span>
         </h2>
@@ -99,7 +128,7 @@ import Layout from '../layouts/Layout.astro';
 <pre>-----BEGIN PGP PUBLIC KEY BLOCK-----
 Version: OpenPGP v4 / Sumatra Security Keyring
 
-mQGNBF+v3X8BDADU40...[SUMATRA-SINGULARITY-OFFICIAL-KEY]...
+mQGNBF+v3X8BDADU40...[SUMATRA-SYS-OFFICIAL-KEY]...
 Comment: Sumatra Singularity Master Release Signing Key
 Comment: Used for URU, BORNEO, and BONAIRE builds
 
@@ -110,7 +139,7 @@ Uid: Sumatra Singularity Security &lt;security@sumatrasys.com&gt;
       </div>
 
       <div class="text-xs font-mono text-slate-400">
-        To import: <code class="text-slate-200 bg-white/5 px-2 py-1 rounded select-all">curl -s https://sumatrasys.com/security/sumatra.pub | gpg --import</code>
+        To import and verify in terminal: <code class="text-slate-200 bg-white/5 px-2 py-1 rounded select-all">curl -s https://sumatrasys.com/security/sumatra.pub | gpg --import</code>
       </div>
     </div>
 
@@ -119,8 +148,8 @@ Uid: Sumatra Singularity Security &lt;security@sumatrasys.com&gt;
       <div class="space-y-2">
         <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Responsible Disclosure</div>
         <h2 class="text-2xl font-bold text-white">Vulnerability Disclosure Policy</h2>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-3xl">
-          We treat security vulnerabilities with the highest priority. If you discover a security flaw or vulnerability in URU, BORNEO, BONAIRE, or Sumatra infrastructure, please report it privately:
+        <p class="text-sm text-slate-400 leading-relaxed max-w-3xl font-sans">
+          We treat security vulnerabilities with the highest priority. If you discover a security flaw or regression in URU, BORNEO, BONAIRE, or Sumatra infrastructure, please report it privately:
         </p>
       </div>
 
@@ -133,7 +162,7 @@ Uid: Sumatra Singularity Security &lt;security@sumatrasys.com&gt;
             <h3 class="text-white font-bold text-sm">GitHub Private Advisory (Preferred)</h3>
           </div>
           <p class="text-slate-400 font-sans text-xs leading-relaxed">
-            Open a private vulnerability report directly through the repository's Security tab on GitHub. This allows coordinated disclosure and patch creation in a secure environment.
+            Open a private vulnerability report directly through the repository's Security tab on <a href="https://github.com/sumatrasys" class="text-cyan-400 underline">github.com/sumatrasys</a>. This allows coordinated disclosure and patch creation in a secure environment.
           </p>
         </div>
 
@@ -158,7 +187,6 @@ Uid: Sumatra Singularity Security &lt;security@sumatrasys.com&gt;
       navigator.clipboard.writeText(fp).then(() => {
         const btn = document.getElementById('copy-fingerprint-btn');
         const label = document.getElementById('copy-label');
-        const icon = document.getElementById('copy-icon');
         if (label) label.textContent = 'Copied!';
         if (btn) btn.classList.add('border-emerald-500/40', 'text-emerald-400');
         setTimeout(() => {
@@ -166,7 +194,7 @@ Uid: Sumatra Singularity Security &lt;security@sumatrasys.com&gt;
           if (btn) btn.classList.remove('border-emerald-500/40', 'text-emerald-400');
         }, 2000);
       }).catch(() => {
-        // Clipboard API unavailable — no-op, fingerprint remains selectable
+        // Fallback for clipboard API
       });
     }
   </script>

@@ -11,31 +11,36 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
     <!-- Col 1: Identity & Engineering Guarantee -->
     <div class="space-y-5">
       <div class="flex items-center gap-3">
-        <img src="/brand/Logo_NoBG.svg" alt="Sumatra Singularity Logo" class="w-8 h-8 object-contain" />
-        <span class="font-bold tracking-tight text-white text-base">Sumatra Singularity</span>
+        <img src="/brand/brand-banner.png" alt="Sumatra Singularity" class="h-8 w-auto object-contain" />
       </div>
       <p class="text-slate-400 text-xs leading-relaxed">
-        Independent systems-engineering studio &amp; open-source software R&amp;D laboratory. Specialising in deterministic file formats, media engines, and minimalist operating environments.
+        Independent systems-engineering studio &amp; advanced R&amp;D laboratory. Engineering deterministic file formats, high-throughput media pipelines, and minimalist computing environments with mathematical rigor.
       </p>
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-slate-300 font-mono">
           <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
-          <span>Zero Telemetry · 100% Deterministic</span>
+          <span>Zero Telemetry · Radical Determinism</span>
         </div>
       </div>
     </div>
 
-    <!-- Col 2: Product Lines -->
+    <!-- Col 2: Engineering Foundations & Platforms -->
     <div class="space-y-3 font-mono text-xs">
-      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Product Ecosystem</h3>
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Systems Platforms</h3>
       <ul class="space-y-2 text-slate-400">
+        <li>
+          <a href="/ecosystem" class="hover:text-cyan-300 transition-colors flex items-center justify-between group">
+            <span>Systems Architecture Matrix</span>
+            <span class="text-slate-600 text-[11px]">&rarr;</span>
+          </a>
+        </li>
         <li>
           <a href="https://uru.sumatrasys.com" class="hover:text-amber-400 transition-colors flex items-center justify-between group">
             <div class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-500/60 group-hover:bg-amber-400 transition-colors flex-shrink-0"></span>
               <span>URU</span>
             </div>
-            <span class="text-slate-600 text-[11px]">.ur / ZUR Archival</span>
+            <span class="text-slate-600 text-[11px]">Archival &amp; Storage</span>
           </a>
         </li>
         <li>
@@ -53,13 +58,7 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
               <span class="w-1.5 h-1.5 rounded-full bg-indigo-500/60 group-hover:bg-indigo-400 transition-colors flex-shrink-0"></span>
               <span>BONAIRE</span>
             </div>
-            <span class="text-slate-600 text-[11px]">Linux Distribution</span>
-          </a>
-        </li>
-        <li class="pt-1">
-          <a href="/ecosystem" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1">
-            <span>View Architecture Matrix</span>
-            <span>&rarr;</span>
+            <span class="text-slate-600 text-[11px]">Linux Environment</span>
           </a>
         </li>
       </ul>
@@ -67,11 +66,11 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
 
     <!-- Col 3: Research & Trust -->
     <div class="space-y-3 font-mono text-xs">
-      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Research &amp; Trust</h3>
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Research &amp; Provenance</h3>
       <ul class="space-y-2 text-slate-400">
         <li>
           <a href="/research" class="hover:text-white transition-colors">
-            Balanced Ternary Logic (-1,0,+1)
+            Balanced Ternary Logic (-1, 0, +1)
           </a>
         </li>
         <li>
@@ -80,36 +79,35 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
           </a>
         </li>
         <li>
+          <a href="/research#hardware-codesign" class="hover:text-white transition-colors">
+            Hardware-Software Co-Design
+          </a>
+        </li>
+        <li>
           <a href="/security" class="hover:text-white transition-colors">
-            Cryptographic PGP &amp; Sigstore
+            Release PGP Public Key &amp; PKI
           </a>
         </li>
         <li>
           <a href="/security#vulnerability-disclosure" class="hover:text-white transition-colors">
-            Vulnerability Disclosure
-          </a>
-        </li>
-        <li>
-          <a href="/llms.txt" class="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-            <span>/llms.txt</span>
-            <span class="text-[10px] px-1 py-0.5 rounded bg-cyan-950/40 text-cyan-300 border border-cyan-800/40">AI Ready</span>
+            Vulnerability Disclosure Policy
           </a>
         </li>
       </ul>
     </div>
 
-    <!-- Col 4: Governance & Legal -->
+    <!-- Col 4: Governance & Contact -->
     <div class="space-y-3 font-mono text-xs">
       <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Governance &amp; Contact</h3>
       <ul class="space-y-2 text-slate-400">
         <li>
-          <a href="/about#governance" class="hover:text-white transition-colors">
-            Community Stewardship Model
+          <a href="/about#philosophy" class="hover:text-white transition-colors">
+            Philosophical Methodology
           </a>
         </li>
         <li>
-          <a href="/about#manifesto" class="hover:text-white transition-colors">
-            Deterministic Systems Manifesto
+          <a href="/about#governance" class="hover:text-white transition-colors">
+            Open-Source Stewardship
           </a>
         </li>
         <li>
@@ -118,12 +116,15 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
           </a>
         </li>
         <li>
+          <a href="/llms.txt" class="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+            <span>/llms.txt</span>
+            <span class="text-[10px] px-1 py-0.5 rounded bg-cyan-950/40 text-cyan-300 border border-cyan-800/40">AI Ready</span>
+          </a>
+        </li>
+        <li>
           <a href="https://status.sumatrasys.com" class="hover:text-white transition-colors">
             System Status Dashboard
           </a>
-        </li>
-        <li class="pt-2 text-slate-600">
-          Domain registered via Spaceship.
         </li>
       </ul>
     </div>
@@ -139,9 +140,9 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
         &copy; {currentYear} Sumatra Singularity. Published under open-source licences.
       </div>
       <div class="flex items-center gap-6">
-        <span>Zero-Cookie Policy</span>
+        <span>Zero-Cookie Guarantee</span>
         <a
-          href="https://github.com/sumatrasingularity"
+          href="https://github.com/sumatrasys"
           class="hover:text-white transition-colors flex items-center gap-1.5"
           target="_blank"
           rel="noopener noreferrer"
@@ -150,7 +151,7 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
           <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
           </svg>
-          <span>GitHub Organisation</span>
+          <span>GitHub Organisation (sumatrasys)</span>
         </a>
       </div>
     </div>

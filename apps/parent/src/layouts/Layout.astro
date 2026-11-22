@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = "Sumatra Singularity is an independent systems-engineering and open-source R&D studio building deterministic software, media pipelines, and operating environments.",
+  description = "Sumatra Singularity is an independent systems-engineering and advanced R&D studio building deterministic software, resilient architectures, and next-generation computing environments.",
   currentRoute = "/"
 } = Astro.props;
 
@@ -38,7 +38,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://sumatrasys.com/brand/banner.png" />
+    <meta property="og:image" content="https://sumatrasys.com/brand/brand-banner.png" />
     <meta property="og:site_name" content="Sumatra Singularity" />
     <meta property="og:locale" content="en_GB" />
 
@@ -46,7 +46,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://sumatrasys.com/brand/banner.png" />
+    <meta name="twitter:image" content="https://sumatrasys.com/brand/brand-banner.png" />
 
     <!-- Fonts: preconnect first, then load -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,21 +62,17 @@ const ogTitle = `${title} | Sumatra Singularity`;
     <EcosystemTopBar currentSite="parent" />
 
     <!-- Sticky Main Navigation -->
-    <header class="sticky top-0 z-40 bg-[#090A0F]/90 backdrop-blur-xl border-b border-white/[0.06] px-6 sm:px-8 py-0">
-      <div class="max-w-7xl mx-auto flex items-center justify-between h-[60px]">
+    <header class="sticky top-0 z-40 bg-[#090A0F]/95 backdrop-blur-xl border-b border-white/[0.06] px-6 sm:px-8 py-0">
+      <div class="max-w-7xl mx-auto flex items-center justify-between h-[68px]">
 
-        <!-- Logo & Wordmark -->
-        <a href="/" class="flex items-center gap-3 group shrink-0" aria-label="Sumatra Singularity Home">
-          <div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-[#430F1A] to-[#2a0910] border border-[#6e1c2e]/70 flex items-center justify-center p-1.5 group-hover:border-cyan-400/60 group-hover:shadow-[0_0_16px_rgba(0,229,255,0.2)] transition-all duration-200">
-            <img src="/brand/Logo_NoBG.svg" alt="Sumatra Logo" class="w-full h-full object-contain" />
-          </div>
-          <div class="hidden sm:flex flex-col">
-            <span class="font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors duration-200 leading-none text-[15px]">
-              Sumatra Singularity
-            </span>
-            <span class="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">
-              Systems R&D Studio
-            </span>
+        <!-- High-Visibility Brand Banner Link -->
+        <a href="/" class="flex items-center gap-3 group shrink-0 py-1" aria-label="Sumatra Singularity Home">
+          <div class="h-10 sm:h-11 flex items-center">
+            <img
+              src="/brand/brand-banner.png"
+              alt="Sumatra Singularity"
+              class="h-full w-auto object-contain filter drop-shadow-[0_0_12px_rgba(67,15,26,0.5)] group-hover:drop-shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all duration-200"
+            />
           </div>
         </a>
 
@@ -86,7 +82,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
             { href: '/ecosystem', label: 'Ecosystem' },
             { href: '/research', label: 'Research' },
             { href: '/security', label: 'Security' },
-            { href: '/about', label: 'About' },
+            { href: '/about', label: 'About & Principles' },
           ].map(({ href, label }) => (
             <a
               href={href}
@@ -102,9 +98,9 @@ const ogTitle = `${title} | Sumatra Singularity`;
         </nav>
 
         <!-- Right CTA Group -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <a
-            href="https://github.com/sumatrasingularity"
+            href="https://github.com/sumatrasys"
             target="_blank"
             rel="noopener noreferrer"
             class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/8 transition-all duration-150"
@@ -156,7 +152,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
           { href: '/ecosystem', label: 'Ecosystem' },
           { href: '/research', label: 'Research' },
           { href: '/security', label: 'Security & Trust' },
-          { href: '/about', label: 'About' },
+          { href: '/about', label: 'About & Principles' },
           { href: '/contact', label: 'Contact' },
         ].map(({ href, label }) => (
           <a

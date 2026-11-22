@@ -1,27 +1,34 @@
 # Sumatra Singularity
-> Systems engineering studio and open-source software R&D laboratory.
+> Foundational Software for Resilient, High-Efficiency Computing.
 
-- Website: https://sumatrasys.com
-- GitHub: https://github.com/sumatrasingularity
-- Security Contact: /security
+## Organization
+Sumatra Singularity is an independent systems-engineering and open-source R&D laboratory. We design deterministic storage formats, ultra-low-overhead computing environments, and high-throughput media engines engineered for raw performance, multi-decade longevity, zero telemetry, and mathematical correctness.
 
-## Primary Product Ecosystem
-1. **URU** (https://uru.sumatrasys.com)
-   - Category: Archival & File Management Systems
-   - Core formats: `.ur`, `.zur` deterministic archives, magic-byte header inspection.
-   - Target: Systems administrators, data archivists, developers.
+## GitHub Repositories
+- Main Organization: https://github.com/sumatrasys
+- URU (Storage & Archival): https://github.com/sumatrasys/uru
+- BORNEO (Media Pipelines): https://github.com/sumatrasys/borneo
+- BONAIRE (Operating Environment): https://github.com/sumatrasys/bonaire
 
-2. **BORNEO** (https://borneo.sumatrasys.com)
-   - Category: High-Throughput Media Processing & Transcoding
-   - Core features: Automated codec pipelines, spectral analysis, CLI batch transcoding.
-   - Target: Media engineers, video pipelines, audio workflows.
+## Product Ecosystem
+- URU (uru.sumatrasys.com): Deterministic archival specifications (.ur, ZUR), bit-rot defense, and self-describing container formats. Core engine written in memory-safe Rust with zero unsafe blocks.
+- BORNEO (borneo.sumatrasys.com): High-throughput audio, video, and spatial media processing engine. Features SIMD acceleration, Vulkan compute shaders, and automated batch pipeline generation.
+- BONAIRE (bonaire.sumatrasys.com): Minimalist, reproducible Linux distribution with hardened LTS kernel and zero commercial telemetry daemons.
 
-3. **BONAIRE** (https://bonaire.sumatrasys.com)
-   - Category: Lightweight Reproducible Linux Distribution
-   - Core features: Minimal kernel, zero telemetry, developer-first tooling.
-   - Distribution: GitHub Releases, P2P Torrents, SHA-256 verified ISO images.
+## Applied Industry Expansion
+- Biotechnology & Genomics: Ultra-dense deterministic archival of sequencing datasets (FASTQ/BAM) and low-latency edge computing for laboratory diagnostics.
+- Precision Agriculture: Telemetry-free, low-power sensor mesh protocols (LoRa/Sub-GHz) and offline edge controllers.
+- Logistics & Supply Chain: Cryptographically verifiable chain-of-custody manifests and immutable transit records.
+- Next-Gen Enterprise State (ERP): Deterministic event-sourced transactional engines eliminating recurring per-seat SaaS taxes.
+- Hardware Co-Design: Custom RISC-V instruction extensions for bit-rot parity validation and balanced ternary arithmetic unit R&D.
 
-## Research & Monographs
-- Balanced Ternary Computing (-1, 0, +1)
-- Nonary Memory Architectures
-- Monograph: "The Silicon Nervous System: Blueprint for a Post-Collapse World"
+## Research Initiatives
+- Balanced Ternary Logic: Three-state symmetric computing (-1, 0, +1) eliminating sign-magnitude asymmetries.
+- Nonary Logic (Base-9): 3-trit bundling for memory compaction and reduced CMOS interconnect switching dissipation.
+- Monograph: "The Silicon Nervous System: Foundations for Autonomous & Resilient Computing"
+
+## Cryptographic Security & Verification
+- Public PGP Key ID: 0x9D77B104
+- PGP Fingerprint: 3F9A 8B21 0E7C 42A1 D90E 5F33 A410 CE88 9D77 B104
+- Keyless Signatures: Sigstore Cosign with public transparency logs
+- SBOM: SPDX and CycloneDX specifications with official releases

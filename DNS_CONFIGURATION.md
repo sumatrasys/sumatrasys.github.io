@@ -10,7 +10,7 @@ Before pointing traffic, verify domain ownership in your GitHub Organization (**
 
 | Type | Host / Name | Value | TTL |
 | :--- | :--- | :--- | :--- |
-| **TXT** | `_github-challenge-sumatrasingularity` | `[Provided by GitHub Org Settings]` | `Auto` or `3600` |
+| **TXT** | `_github-challenge-sumatrasys` | `[Provided by GitHub Org Settings]` | `Auto` or `3600` |
 
 *Prevents anyone outside your organization from claiming `*.sumatrasys.com` on GitHub Pages.*
 
@@ -41,7 +41,7 @@ Point the apex domain to GitHub Pages servers (all 4 are required for redundancy
 ### C. WWW Subdomain Redirect
 | Type | Host / Name | Value (Target Hostname) | TTL |
 | :--- | :--- | :--- | :--- |
-| **CNAME** | `www` | `sumatrasingularity.github.io` | `Auto` |
+| **CNAME** | `www` | `sumatrasys.github.io` | `Auto` |
 
 ---
 
@@ -51,9 +51,9 @@ When deploying each subdomain, add one CNAME record per product line. All point 
 
 | Product | Type | Host / Name | Value (Target Hostname) | Resulting Live URL |
 | :--- | :--- | :--- | :--- | :--- |
-| **URU** | **CNAME** | `uru` | `sumatrasingularity.github.io` | `https://uru.sumatrasys.com` |
-| **BORNEO** | **CNAME** | `borneo` | `sumatrasingularity.github.io` | `https://borneo.sumatrasys.com` |
-| **BONAIRE** | **CNAME** | `bonaire` | `sumatrasingularity.github.io` | `https://bonaire.sumatrasys.com` |
+| **URU** | **CNAME** | `uru` | `sumatrasys.github.io` | `https://uru.sumatrasys.com` |
+| **BORNEO** | **CNAME** | `borneo` | `sumatrasys.github.io` | `https://borneo.sumatrasys.com` |
+| **BONAIRE** | **CNAME** | `bonaire` | `sumatrasys.github.io` | `https://bonaire.sumatrasys.com` |
 
 > [!WARNING]
 > Do NOT create a wildcard `*` CNAME record for GitHub Pages. GitHub explicitly advises against wildcard CNAMEs due to subdomain takeover security risks.
