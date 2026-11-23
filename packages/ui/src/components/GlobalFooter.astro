@@ -66,27 +66,27 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
 
     <!-- Col 3: Research & Publishing -->
     <div class="space-y-2.5 font-mono text-xs">
-      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Research &amp; Publishing</h3>
+      <h3 class="text-slate-200 uppercase tracking-widest text-[11px] font-semibold">Innovation &amp; Research</h3>
       <ul class="space-y-1.5 text-slate-400">
         <li>
-          <a href="/publications" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1 font-semibold">
-            <span>Scientific Publishing &amp; Books</span>
+          <a href="/research" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1 font-semibold">
+            <span>Innovation &amp; Applied R&amp;D</span>
             <span>&rarr;</span>
           </a>
         </li>
         <li>
-          <a href="/research" class="hover:text-white transition-colors">
+          <a href="/publications" class="hover:text-white transition-colors">
+            Scientific Publishing &amp; Books
+          </a>
+        </li>
+        <li>
+          <a href="/research#balanced-ternary" class="hover:text-white transition-colors">
             Balanced Ternary Logic (-1, 0, +1)
           </a>
         </li>
         <li>
           <a href="/publications#monograph" class="hover:text-white transition-colors">
             The Silicon Nervous System
-          </a>
-        </li>
-        <li>
-          <a href="/research#hardware-codesign" class="hover:text-white transition-colors">
-            Hardware-Software Co-Design
           </a>
         </li>
         <li>
@@ -135,11 +135,21 @@ const currentYear = Astro.props.currentYear || new Date().getFullYear();
   <div class="max-w-7xl mx-auto mt-8">
     <div class="h-px w-full" style="background: linear-gradient(to right, transparent, rgba(255,255,255,0.06), transparent);"></div>
 
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
-      <div>
-        &copy; {currentYear} Sumatra Singularity. Published under open-source licences.
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+      <div class="flex flex-wrap items-center gap-3">
+        <span>&copy; {currentYear} Sumatra Singularity. Published under open-source licences.</span>
       </div>
-      <div class="flex items-center gap-6">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <a
+          href="https://github.com/sponsors/saleesh4u"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 border border-rose-500/30 text-xs font-mono font-medium transition-all shadow-[0_0_12px_rgba(244,63,94,0.2)]"
+        >
+          <span>❤️</span>
+          <span>Donate / Support</span>
+        </a>
+        <span class="hidden sm:inline text-slate-700">|</span>
         <span>Zero-Cookie Guarantee</span>
         <a
           href="https://github.com/sumatrasys"

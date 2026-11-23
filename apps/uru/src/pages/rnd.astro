@@ -1,0 +1,490 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+
+const frontiers = [
+  {
+    num: "01",
+    tag: "Redundancy & Deltas",
+    title: "Near-Duplicate and Version-Aware Archival Compression",
+    subtitle: "Beyond exact-match deduplication into structured resemblance digests and delta transforms.",
+    why: "Modern digital collections are dominated by data that is 'almost the same': git repositories, system logs, versioned datasets, virtual machine snapshots, training checkpoints, and iterative scientific outputs. Exact content-defined chunking (FastCDC) is mature, but fine-grained similarity detection and stable delta chaining under memory constraints remain open frontiers.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Lightweight deterministic fingerprints stable across insertions, deletions, and localized byte mutations.",
+      "Locality-aware reference selection eliminating quadratic pairwise comparisons over multi-gigabyte corpora.",
+      "Structured delta coding replacing generic binary diffing with domain-aware transform coders.",
+      "Transcoding-resilient deduplication that survives re-compression and container repackaging."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Lightweight resemblance layer detecting near-duplicate blocks and serializing delta chains.",
+      "Mathematically bounded reference selection balancing density, memory footprint, and access locality.",
+      "Empirical ablation benchmarking identifying exact throughput/dedup tradeoffs across diverse real corpora."
+    ],
+    fundingNeed: "High-memory compute instances for clustering similarity matrix graphs on 100GB+ datasets."
+  },
+  {
+    num: "02",
+    tag: "Lossless Transcoding",
+    title: "Safe Reversible Recompression for Already-Compressed Data",
+    subtitle: "Extracting deep redundancy from mixed real-world containers with bit-level mathematical guarantees.",
+    why: "Over 70% of modern stored and archived data is already compressed or packaged within container formats: .zip, .png, .jpeg, .pdf, .jar, .docx, and multimedia wrappers. Generic compressors waste CPU cycles yielding negligible or negative compression gains. The frontier is format-aware semantic recognition with provable round-trip bit-level reversibility.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Automated stream inspection identifying embedded payloads without decompressing surrounding wrappers.",
+      "Lossless reversible transcoding of Deflate streams, JPEG DCT coefficients, and PNG scanline filters.",
+      "Dynamic cost-benefit evaluation determining per-file and per-block recompression profitability.",
+      "Zero-risk immediate raw byte passthrough whenever cryptographic verification invariants fail."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "PRONOM technical registry integration from the UK National Archives for deterministic file format routing.",
+      "Dedicated reversible transcoding pipelines for high-value formats with bit-for-bit checksum verification.",
+      "Real-world empirical validation on messy, mixed production archives rather than sanitized synthetic files."
+    ],
+    fundingNeed: "Corpus licensing and validation testing on hundreds of legacy document and image container formats."
+  },
+  {
+    num: "03",
+    tag: "AI & Numerical Tensors",
+    title: "Tensor, Model, and Numerical Data Compression",
+    subtitle: "Domain-optimized layout transforms and delta modeling for machine learning checkpoints and scientific arrays.",
+    why: "Machine learning models, dense vector embeddings, training checkpoints, and numerical simulations store massive arrays of floating-point data (FP32, FP16, BF16). Generic dictionary compressors fail on floating-point data because IEEE-754 mantissa bits resemble pseudo-random noise, obscuring structural redundancy.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Bit-plane and byte-grouping strategies segregating structured exponent bits from noisy mantissas.",
+      "Tensor-aware version deltas exploiting fine-tuning resemblance (LoRA weights, optimizer states).",
+      "Columnar numerical encodings (FastLanes/Vortex, FSST, ALP, bit-packing) for multidimensional scientific matrices.",
+      "Tiled compression blocks matching spatial tensor slice access patterns."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Multi-precision tensor profiles yielding competitive compression ratios without lossy degradation.",
+      "Checkpoint delta modeling tailored for versioned neural network weights and training snapshots.",
+      "Honest comparisons against baselines (ZFP, Blosc, SZ3, Safetensors) with open reproducible benchmarks."
+    ],
+    fundingNeed: "GPU/TPU cloud credits for testing compression and streaming inference directly from .ZUR archives."
+  },
+  {
+    num: "04",
+    tag: "Cryptographic Provability",
+    title: "Verifiable Storage and Provable Retrievability",
+    subtitle: "Cryptographic integrity, sampled audit proofs, and bitrot self-healing for untrusted and remote custody.",
+    why: "As archival custody transitions to remote cloud tiers (AWS S3 Glacier, GCP Coldline) and distributed networks, archive owners require mathematical proof that remote bytes remain uncorrupted, untampered, and fully retrievable. Traditional whole-file hashes require reading entire terabytes and offer zero repair capability.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Hierarchical hash trees supporting instantaneous cryptographic verification of partial ranges.",
+      "Probabilistic challenge-response audits with explicit confidence intervals without full reads.",
+      "Client-side verified range reads that independently verify arbitrary sub-slices.",
+      "In-band forward error correction providing self-healing resilience against silent sector decay."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Hierarchical BLAKE3 Merkle structures enabling verified streaming checks down to 64 KB leaf blocks.",
+      "Sampled audit engine formulating cold-storage challenge-response verification with quantified confidence.",
+      "Reed-Solomon Cauchy GF(2^8) forward error correction embedded directly in container blocks for self-healing."
+    ],
+    fundingNeed: "Independent third-party cryptographic code audits and formal mathematical verification proofs."
+  },
+  {
+    num: "05",
+    tag: "Federated Fabrics",
+    title: "Federated, Content-Addressed, and Durable Sharing Fabrics",
+    subtitle: "Peer-to-peer distribution and resilient replication of massive archives across independent failure domains.",
+    why: "Centralized distribution of multi-terabyte datasets, open-access research corpora, and public preservation mirrors is prohibitively expensive for independent labs and non-profits. Teams need decentralized caching, seeding, and interchange protocols tailored for archival durability rather than transient peer-to-peer swarms.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Streaming out-of-order BLAKE3 / Bao verification during peer network transmission.",
+      "High-throughput multiplexed blob transport over modern QUIC streams.",
+      "Content-addressed archival mapping reconciling chunk hashes with archival provenance manifests.",
+      "Geographic replication policies coordinated with periodic autonomous scrub cadences."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Container structure compatibility mapping .ZUR chunk layouts directly to content-addressed abstractions.",
+      "Lightweight transport protocols designed specifically for multi-terabyte archival synchronization.",
+      "Automated scrub cycles and repair policies operating seamlessly across distributed storage nodes."
+    ],
+    fundingNeed: "Global geo-distributed VPS nodes across 5 continents to test low-bandwidth high-latency peer fabrics."
+  },
+  {
+    num: "06",
+    tag: "Adaptive Intelligence",
+    title: "Adaptive, Workload-Aware, and Hybrid Compression Strategies",
+    subtitle: "Dynamic stream classification and runtime-aware codec routing with thermal governors.",
+    why: "Production workloads are heterogeneous: text source code sits next to compressed videos, and battery-powered mobile devices operate alongside 128-core servers. No single compression algorithm dominates across all metrics. Archivers must classify incoming streams on-the-fly and adapt to device thermal states.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Near-zero overhead stream entropy classification routing payloads to optimal algorithmic pipelines.",
+      "Hybrid tiering combining SIMD frontends (LZ4, Zstandard) with dense background entropy coders.",
+      "Multi-objective cost policies factoring CPU cycles, memory pressure, and battery state into codec selection.",
+      "Hardware-aware throttling automatically scaling intensity in response to thermal thresholds."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Dual-track engine: rock-solid Proven defaults and cutting-edge Experimental algorithms in one container.",
+      "Stream entropy classifier that routes incompressible payloads to raw bypass streams instantly.",
+      "Dynamic thermal & power governor stepping down compression intensity under high thermal loads."
+    ],
+    fundingNeed: "Dedicated multi-architecture physical testbeds (ARM64, RISC-V, low-power laptops, server blades)."
+  },
+  {
+    num: "07",
+    tag: "Direct Mount & Query",
+    title: "Compression-for-Access: Querying Without Unpacking",
+    subtitle: "Transforming compression from a byte-reduction tool into a high-performance system access primitive.",
+    why: "If compressed storage reduces I/O latency, byte density is only half the story. The true value emerges when applications can directly query, stream, and selectively read data from inside compressed containers without decompressing gigabytes of surrounding files.",
+    fieldHeading: "Where the Field is Heading",
+    directions: [
+      "Tail-indexed and range-addressable layouts with metadata indexes enabling single-seek directory traversal.",
+      "Selective block fetching over cloud HTTP range requests for arbitrary sub-files.",
+      "Balanced index structures supporting instant random access without inflating container footprint.",
+      "Holistic metrics measuring read amplification and time-to-first-byte alongside compression ratios."
+    ],
+    contributionsHeading: "Concrete URU / ZUR Contributions",
+    contributions: [
+      "Tail-indexed .ZUR format architecture supporting instantaneous directory parsing via a single range read.",
+      "Driverless virtual filesystem mount serving records directly to applications with minimal read amplification.",
+      "Comprehensive benchmark reports detailing end-to-end access latency and random-seek throughput."
+    ],
+    fundingNeed: "Cloud egress bandwidth and S3/GCS test buckets to benchmark distributed HTTP range streaming."
+  }
+];
+
+const fundingPillars = [
+  {
+    title: "NVMe Flash Endurance Testbeds",
+    cost: "$150 / mo",
+    desc: "Continuous high-cycle write amplification verification (WAF=1.0) on enterprise solid-state media.",
+    icon: "⚡"
+  },
+  {
+    title: "DungBeetle26 Tier 3 Extended (50GB)",
+    cost: "$80 / mo",
+    desc: "Ingesting, hosting, and seeding the massive real-world non-synthetic test corpus for global benchmarking.",
+    icon: "🗄️"
+  },
+  {
+    title: "Multi-Architecture CI Hardware",
+    cost: "$120 / mo",
+    desc: "Dedicated hardware nodes for AVX-512, ARM SVE, and RISC-V vector acceleration testing.",
+    icon: "🖥️"
+  },
+  {
+    title: "Cryptographic Audits & Preprints",
+    cost: "Milestone-based",
+    desc: "Independent peer verification of Merkle tree structures, RS-FEC parameters, and open-access publications.",
+    icon: "🛡️"
+  }
+];
+---
+
+<UruLayout
+  title="Frontier Systems R&D & Strategic Research Priorities | ZUR-URU"
+  description="Explore the 7 Core R&D Frontiers of the ZUR-URU storage and compression paradigm: Near-duplicate dedup, reversible recompression, tensor numerical transforms, verifiable Merkle storage, federated sharing fabrics, adaptive stream classifiers, and compression-for-access. Support our independent systems laboratory."
+>
+  <!-- Hero Section -->
+  <section class="py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden border-b border-white/5">
+    <div class="absolute inset-0 bg-gradient-to-b from-amber-500/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <a href="/" class="text-xs font-mono text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600 font-mono text-xs">/</span>
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold">
+          Sumatra Singularity Applied R&amp;D
+        </span>
+        <span class="text-xs font-mono text-slate-500">Keralam, India</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
+        Frontier Systems R&amp;D &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400">Strategic Priorities</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed mb-8">
+        URU and the <span class="font-mono text-amber-300">.ZUR</span> container format are not standing still. Rather than treating archiving as a simple byte-shrinkage contest, our research treats storage as a <strong class="text-white">first-class systems primitive</strong> combining memory safety, SIMD vectorization, and provable mathematical verification.
+      </p>
+
+      <!-- The Core Systems Equation Callout -->
+      <div class="p-6 rounded-2xl bg-[#0e1320] border border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.1)] relative">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-semibold mb-2 flex items-center gap-2">
+          <span>📐 The Architectural Equation</span>
+          <span class="h-px flex-grow bg-amber-500/20"></span>
+        </div>
+        <div class="text-base sm:text-xl md:text-2xl font-mono text-white font-bold tracking-tight">
+          Modern Archival Storage = <span class="text-sky-400">Adaptive Compression</span> + <span class="text-emerald-400">Deduplication</span> + <span class="text-amber-400">Provable Integrity</span> + <span class="text-purple-400">Instant Access</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2 font-mono">
+          Every one of our 7 R&amp;D tracks contributes directly to this invariant. Open-source, non-corporate, independently funded systems research.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPONSORSHIP & FUNDING EMPHASIS HERO CARD -->
+  <section class="py-10 px-4 sm:px-6 bg-[#0c101a] border-b border-amber-500/20 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#121829] to-[#0d121f] border border-amber-500/40 shadow-[0_0_40px_rgba(245,158,11,0.15)] relative overflow-hidden">
+        
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-mono font-medium">
+              <span>❤️ Direct Open Systems Sponsorship</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Why Your Sponsorship Directly Accelerates This Work
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Sumatra Singularity is an independent, self-directed research studio based in Keralam, India. We take zero venture capital and host zero user surveillance. Every dollar donated directly funds continuous benchmark hardware, large-scale empirical storage, and multi-architecture verification testbeds.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto shrink-0">
+            <a
+              href="https://github.com/sponsors/saleesh4u"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-bold text-sm font-mono shadow-[0_0_25px_rgba(245,158,11,0.35)] transition-all transform hover:-translate-y-0.5"
+            >
+              <span>❤️</span>
+              <span>Sponsor on GitHub Sponsors</span>
+            </a>
+            <a
+              href="mailto:contact@sumatrasys.com?subject=Institutional%20R%26D%20Collaboration%20or%20Compute%20Grant"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#141a29] hover:bg-[#1a2236] text-slate-300 hover:text-white border border-white/10 text-xs font-mono transition-all text-center"
+            >
+              <span>🏛️ Institutional / Compute Grant</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Concrete Resource Allocation Grid -->
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4 font-semibold">
+            Where Sponsor Funding is Allocated:
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {fundingPillars.map((p) => (
+              <div class="p-4 rounded-xl bg-[#090b10] border border-white/10 hover:border-amber-500/30 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">{p.icon}</span>
+                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">{p.cost}</span>
+                </div>
+                <h3 class="text-xs font-bold text-white mb-1">{p.title}</h3>
+                <p class="text-[11px] text-slate-400 leading-normal">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- THE 7 CORE R&D FRONTIERS -->
+  <section class="py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto space-y-10">
+      
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">In-Flight Research Programs</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">The 7 Core R&amp;D Frontiers</h2>
+        <p class="text-sm text-slate-400 mt-2">
+          Detailed technical specifications, theoretical motivations, and concrete URU implementations for each open research vector.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        {frontiers.map((f) => (
+          <div class="p-6 sm:p-8 rounded-2xl bg-[#0f1422] border border-white/10 hover:border-amber-500/40 transition-all duration-200 shadow-lg">
+            
+            <!-- Header Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="text-xl sm:text-2xl font-black font-mono text-amber-400 bg-amber-500/10 px-3 py-1 rounded-xl border border-amber-500/20">
+                  {f.num}
+                </span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 font-semibold uppercase tracking-wider">
+                  {f.tag}
+                </span>
+              </div>
+              <div class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Active Research Track</span>
+              </div>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">
+              {f.title}
+            </h3>
+            <p class="text-xs sm:text-sm font-mono text-amber-300/90 mb-4">
+              {f.subtitle}
+            </p>
+
+            <!-- Why it matters -->
+            <div class="p-4 rounded-xl bg-[#090b10] border border-white/5 mb-6 text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white font-semibold">Why it Matters:</strong> {f.why}
+            </div>
+
+            <!-- Two-Column Breakdown: Field Directions vs Concrete URU Contributions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Column 1: Field Trajectory -->
+              <div class="space-y-2">
+                <div class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold flex items-center gap-1.5">
+                  <span>🔭</span>
+                  <span>{f.fieldHeading}</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-400">
+                  {f.directions.map((d) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-sky-400 font-bold mt-0.5">&bull;</span>
+                      <span class="leading-relaxed">{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Column 2: URU Implementations -->
+              <div class="space-y-2">
+                <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1.5">
+                  <span>⚙️</span>
+                  <span>{f.contributionsHeading}</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-300">
+                  {f.contributions.map((c) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-emerald-400 font-bold mt-0.5">&check;</span>
+                      <span class="leading-relaxed">{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+            </div>
+
+            <!-- Funding Requirement Tag -->
+            <div class="mt-6 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono">
+              <div class="flex items-center gap-2 text-slate-400">
+                <span class="text-amber-400 font-bold">Funding Need:</span>
+                <span class="text-slate-300">{f.fundingNeed}</span>
+              </div>
+              <a
+                href="https://github.com/sponsors/saleesh4u"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 transition-colors shrink-0 font-semibold"
+              >
+                <span>Support Track on GitHub Sponsors</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WAYS TO SUPPORT & COLLABORATE -->
+  <section class="py-12 px-4 sm:px-6 bg-[#0a0d16] border-t border-white/5">
+    <div class="max-w-6xl mx-auto space-y-8">
+      
+      <div class="max-w-2xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Collaboration Channels</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Ways to Support &amp; Collaborate</h2>
+        <p class="text-sm text-slate-400 mt-2">
+          We welcome technical collaboration, academic research partnerships, and open-source sponsorship from across the global community.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Option 1 -->
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <span class="text-2xl">❤️</span>
+            <h3 class="text-sm font-bold text-white">Individual Sponsorship</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Back our work directly via GitHub Sponsors. Every monthly pledge funds SSD endurance testbeds and reproducible dataset hosting.
+            </p>
+          </div>
+          <a
+            href="https://github.com/sponsors/saleesh4u"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1 text-xs font-mono text-amber-300 hover:text-amber-200 font-semibold"
+          >
+            <span>GitHub Sponsors</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Option 2 -->
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <span class="text-2xl">🏛️</span>
+            <h3 class="text-sm font-bold text-white">Academic Partnerships</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Universities and research labs: collaborate on evaluating deduplication models, tensor compaction, and co-authoring peer-reviewed preprints.
+            </p>
+          </div>
+          <a
+            href="mailto:contact@sumatrasys.com?subject=Academic%20Research%20Partnership"
+            class="mt-4 inline-flex items-center gap-1 text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold"
+          >
+            <span>Initiate Inquiry</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Option 3 -->
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <span class="text-2xl">🖥️</span>
+            <h3 class="text-sm font-bold text-white">Compute &amp; Hardware Testing</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Donate CI runner access for AVX-512, ARM SVE, or RISC-V architectures to benchmark compression pipelines under realistic constraints.
+            </p>
+          </div>
+          <a
+            href="mailto:contact@sumatrasys.com?subject=Compute%20Resource%20Donation"
+            class="mt-4 inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold"
+          >
+            <span>Provide Compute</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Option 4 -->
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <span class="text-2xl">🧩</span>
+            <h3 class="text-sm font-bold text-white">Community &amp; Frontends</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Developers: build specialized desktop GUIs (macOS, Linux), file manager plugins, and cloud integrations using the stable C-ABI (<code class="text-amber-300">uru_api.h</code>).
+            </p>
+          </div>
+          <a
+            href="https://github.com/sumatrasys/ZUR-URU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1 text-xs font-mono text-purple-400 hover:text-purple-300 font-semibold"
+          >
+            <span>Read C-ABI Guide</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</UruLayout>

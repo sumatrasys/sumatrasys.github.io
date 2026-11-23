@@ -98,16 +98,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
     <!-- URU App Navigation Header -->
     <header class="sticky top-0 z-40 bg-[#090b10]/90 backdrop-blur-md border-b border-white/5 py-2 px-4 sm:px-6">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <a href="#top" class="flex items-center gap-3 group">
+        <a href="/" class="flex items-center gap-3 group">
           <img
             src="/brand/uru-logo-64.png"
             alt="URU Logo"
             class="w-8 h-8 rounded-lg object-contain bg-[#121624] p-1 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.25)] group-hover:border-amber-400 transition-colors"
           />
           <div class="flex flex-col">
-            <span class="font-bold text-sm tracking-wider text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
-              <span>ZUR-URU</span>
-              <span class="text-amber-400 font-mono text-[11px] font-normal px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-500/20">v0.4.2-beta1</span>
+            <span class="font-bold text-sm tracking-wider text-white group-hover:text-amber-300 transition-colors">
+              ZUR-URU
             </span>
             <span class="text-[10px] text-slate-400 font-mono tracking-tight">Systems Archiving &amp; Storage Paradigm</span>
           </div>
@@ -115,16 +114,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
 
         <!-- Main Nav Links -->
         <nav class="hidden md:flex items-center gap-4 text-xs font-mono">
-          <a href="#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
-          <a href="#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
-          <a href="#benchmarks" class="text-slate-400 hover:text-white transition-colors">Benchmarks</a>
-          <a href="#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
+          <a href="/rnd" class="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1 font-semibold">
+            <span>🔬 R&amp;D Focus</span>
+          </a>
+          <a href="/#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
+          <a href="/#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
+          <a href="/#benchmarks" class="text-slate-400 hover:text-white transition-colors">Benchmarks</a>
+          <a href="/#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span>Inspector</span>
           </a>
-          <a href="#spec" class="text-slate-400 hover:text-white transition-colors">ZUR Spec</a>
-          <a href="#downloads" class="text-slate-400 hover:text-white transition-colors">Downloads</a>
-          <a href="#forum" class="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+          <a href="/#spec" class="text-slate-400 hover:text-white transition-colors">ZUR Spec</a>
+          <a href="/#downloads" class="text-slate-400 hover:text-white transition-colors">Downloads</a>
+          <a href="/#forum" class="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
             <span>💬 Discussions</span>
           </a>
         </nav>
@@ -133,10 +135,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         <div class="flex items-center gap-3">
           <!-- Palette Dots -->
           <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#111420] border border-white/10" title="Select UI Accent Theme">
-            <button id="tdot-sky" class="w-3 h-3 rounded-full bg-sky-400 hover:scale-125 transition-all" onclick="setTheme('sky')" aria-label="Sky Blue Accent"></button>
-            <button id="tdot-emerald" class="w-3 h-3 rounded-full bg-emerald-400 hover:scale-125 transition-all" onclick="setTheme('emerald')" aria-label="Emerald Green Accent"></button>
-            <button id="tdot-gold" class="w-3 h-3 rounded-full bg-amber-400 hover:scale-125 transition-all" onclick="setTheme('gold')" aria-label="Gold Accent"></button>
-            <button id="tdot-purple" class="w-3 h-3 rounded-full bg-purple-400 hover:scale-125 transition-all" onclick="setTheme('purple')" aria-label="Purple Accent"></button>
+            <button id="tdot-sky" class="w-3 h-3 rounded-full bg-sky-400 hover:scale-125 transition-all" onclick="setTheme('sky')" aria-label="Sky Blue Accent" title="Sky Blue"></button>
+            <button id="tdot-emerald" class="w-3 h-3 rounded-full bg-emerald-400 hover:scale-125 transition-all" onclick="setTheme('emerald')" aria-label="Emerald Green Accent" title="Emerald Green"></button>
+            <button id="tdot-gold" class="w-3 h-3 rounded-full bg-amber-400 hover:scale-125 transition-all" onclick="setTheme('gold')" aria-label="Gold Accent" title="Amber Gold"></button>
+            <button id="tdot-purple" class="w-3 h-3 rounded-full bg-purple-400 hover:scale-125 transition-all" onclick="setTheme('purple')" aria-label="Purple Accent" title="Purple"></button>
+            <button id="tdot-light" class="w-3 h-3 rounded-full bg-slate-100 hover:scale-125 border border-slate-300 transition-all shadow-sm" onclick="setTheme('light')" aria-label="Light Theme" title="Clean Light Theme"></button>
           </div>
 
           <a
@@ -185,17 +188,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
           <div>
             <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Core Architecture</h5>
             <ul class="space-y-2 text-[11px]">
-              <li><a href="#triad" class="hover:text-amber-300 transition-colors">URU Utility Engine</a></li>
-              <li><a href="#triad" class="hover:text-amber-300 transition-colors">ZUR Container Standard (.zur)</a></li>
-              <li><a href="#benchmarks" class="hover:text-amber-300 transition-colors">DungBeetle26 Corpus</a></li>
-              <li><a href="#terminal" class="hover:text-amber-300 transition-colors">Live Virtual Mount (VFS)</a></li>
-              <li><a href="#benchmarks" class="hover:text-amber-300 transition-colors">WAF=1.00 Flash Preservation</a></li>
+              <li><a href="/#triad" class="hover:text-amber-300 transition-colors">URU Utility Engine</a></li>
+              <li><a href="/#triad" class="hover:text-amber-300 transition-colors">ZUR Container Standard (.zur)</a></li>
+              <li><a href="/#benchmarks" class="hover:text-amber-300 transition-colors">DungBeetle26 Corpus</a></li>
+              <li><a href="/#terminal" class="hover:text-amber-300 transition-colors">Live Virtual Mount (VFS)</a></li>
+              <li><a href="/#benchmarks" class="hover:text-amber-300 transition-colors">WAF=1.00 Flash Preservation</a></li>
             </ul>
           </div>
 
           <div>
-            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Research & Specs</h5>
+            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Research &amp; Specs</h5>
             <ul class="space-y-2 text-[11px]">
+              <li><a href="/rnd" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors flex items-center gap-1"><span>🔬 7 R&amp;D Frontiers</span><span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300">NEW</span></a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/ZUR_CONTAINER_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ZUR Spec Draft 4</a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/CRYPTOGRAPHIC_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ML-KEM-1024 Security</a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">JOSS Software Paper</a></li>
@@ -234,7 +238,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         sky: { r: 56, g: 189, b: 248 },
         emerald: { r: 16, g: 185, b: 129 },
         gold: { r: 245, g: 158, b: 11 },
-        purple: { r: 168, g: 85, b: 247 }
+        purple: { r: 168, g: 85, b: 247 },
+        light: { r: 2, g: 132, b: 199 }
       };
 
       let activeThemeRgb = THEME_COLORS.gold;
@@ -244,6 +249,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         if (t === 'emerald') return 'bg-emerald-400';
         if (t === 'gold') return 'bg-amber-400';
         if (t === 'purple') return 'bg-purple-400';
+        if (t === 'light') return 'bg-slate-100 border border-slate-300';
         return 'bg-amber-400';
       }
 
@@ -253,7 +259,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         localStorage.setItem('uru-theme', theme);
         activeThemeRgb = THEME_COLORS[theme] || THEME_COLORS.gold;
 
-        ['sky', 'emerald', 'gold', 'purple'].forEach(t => {
+        ['sky', 'emerald', 'gold', 'purple', 'light'].forEach(t => {
           const dot = document.getElementById('tdot-' + t);
           if (dot) {
             if (t === theme) {
