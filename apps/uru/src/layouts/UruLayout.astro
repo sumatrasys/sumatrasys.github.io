@@ -132,11 +132,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         <!-- Right Side Actions & Palette Switcher -->
         <div class="flex items-center gap-3">
           <!-- Palette Dots -->
-          <div class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#111420] border border-white/10" title="Select UI Accent Theme">
-            <button class="w-2.5 h-2.5 rounded-full bg-sky-400 hover:scale-125 transition-transform" onclick="setTheme('sky')" aria-label="Sky Theme"></button>
-            <button class="w-2.5 h-2.5 rounded-full bg-emerald-400 hover:scale-125 transition-transform" onclick="setTheme('emerald')" aria-label="Emerald Theme"></button>
-            <button class="w-2.5 h-2.5 rounded-full bg-amber-400 hover:scale-125 transition-transform" onclick="setTheme('gold')" aria-label="Gold Theme"></button>
-            <button class="w-2.5 h-2.5 rounded-full bg-purple-400 hover:scale-125 transition-transform" onclick="setTheme('purple')" aria-label="Purple Theme"></button>
+          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#111420] border border-white/10" title="Select UI Accent Theme">
+            <button id="tdot-sky" class="w-3 h-3 rounded-full bg-sky-400 hover:scale-125 transition-all" onclick="setTheme('sky')" aria-label="Sky Blue Accent"></button>
+            <button id="tdot-emerald" class="w-3 h-3 rounded-full bg-emerald-400 hover:scale-125 transition-all" onclick="setTheme('emerald')" aria-label="Emerald Green Accent"></button>
+            <button id="tdot-gold" class="w-3 h-3 rounded-full bg-amber-400 hover:scale-125 transition-all" onclick="setTheme('gold')" aria-label="Gold Accent"></button>
+            <button id="tdot-purple" class="w-3 h-3 rounded-full bg-purple-400 hover:scale-125 transition-all" onclick="setTheme('purple')" aria-label="Purple Accent"></button>
           </div>
 
           <a
@@ -151,7 +151,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
 
           <a
             href="#downloads"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-xs font-mono shadow-[0_0_12px_rgba(245,158,11,0.3)] transition-all"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg theme-btn-primary text-black font-semibold text-xs font-mono transition-all"
           >
             <span>Get URU</span>
             <span>&darr;</span>
@@ -228,15 +228,46 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
       </div>
     </footer>
 
-    <!-- Background Particle Simulation Script -->
+    <!-- Background Particle Simulation & Theme Switcher Script -->
     <script is:inline>
-      function setTheme(theme) {
-        if (theme === 'sky') {
-          document.documentElement.removeAttribute('data-theme');
-        } else {
-          document.documentElement.setAttribute('data-theme', theme);
-        }
+      const THEME_COLORS = {
+        sky: { r: 56, g: 189, b: 248 },
+        emerald: { r: 16, g: 185, b: 129 },
+        gold: { r: 245, g: 158, b: 11 },
+        purple: { r: 168, g: 85, b: 247 }
+      };
+
+      let activeThemeRgb = THEME_COLORS.gold;
+
+      function getDotBg(t) {
+        if (t === 'sky') return 'bg-sky-400';
+        if (t === 'emerald') return 'bg-emerald-400';
+        if (t === 'gold') return 'bg-amber-400';
+        if (t === 'purple') return 'bg-purple-400';
+        return 'bg-amber-400';
       }
+
+      function setTheme(theme) {
+        if (!theme || !THEME_COLORS[theme]) theme = 'gold';
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('uru-theme', theme);
+        activeThemeRgb = THEME_COLORS[theme] || THEME_COLORS.gold;
+
+        ['sky', 'emerald', 'gold', 'purple'].forEach(t => {
+          const dot = document.getElementById('tdot-' + t);
+          if (dot) {
+            if (t === theme) {
+              dot.className = "w-3.5 h-3.5 rounded-full ring-2 ring-white ring-offset-2 ring-offset-[#090b10] scale-125 transition-all shadow-lg " + getDotBg(t);
+            } else {
+              dot.className = "w-3 h-3 rounded-full hover:scale-125 opacity-70 hover:opacity-100 transition-all " + getDotBg(t);
+            }
+          }
+        });
+      }
+
+      // Initialize saved theme on page script execution
+      const savedTheme = localStorage.getItem('uru-theme') || 'gold';
+      setTheme(savedTheme);
 
       // Minimalistic vector particle background
       (function() {
@@ -266,8 +297,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
 
         function render() {
           ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
+          ctx.fillStyle = `rgba(${activeThemeRgb.r}, ${activeThemeRgb.g}, ${activeThemeRgb.b}, 0.35)`;
+          ctx.strokeStyle = `rgba(${activeThemeRgb.r}, ${activeThemeRgb.g}, ${activeThemeRgb.b}, 0.05)`;
 
           for (let i = 0; i < count; i++) {
             const p = particles[i];
