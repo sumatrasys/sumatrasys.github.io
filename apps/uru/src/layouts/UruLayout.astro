@@ -43,7 +43,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
     <meta property="twitter:image" content="https://sumatrasys.com/brand/brand-banner.png" />
 
     <!-- Favicon & Fonts -->
-    <link rel="icon" type="image/png" href="/brand/brand-banner.png" />
+    <link rel="icon" type="image/png" href="/brand/uru-logo-64.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -99,29 +99,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
     <header class="sticky top-0 z-40 bg-[#090b10]/90 backdrop-blur-md border-b border-white/5 py-2 px-4 sm:px-6">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 font-mono font-bold text-sm shadow-[0_0_12px_rgba(245,158,11,0.2)]">
-            U
-          </div>
+          <img
+            src="/brand/uru-logo-64.png"
+            alt="URU Logo"
+            class="w-8 h-8 rounded-lg object-contain bg-[#121624] p-1 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.25)] group-hover:border-amber-400 transition-colors"
+          />
           <div class="flex flex-col">
-            <span class="font-bold text-sm tracking-wider text-white group-hover:text-amber-300 transition-colors">
-              ZUR-URU <span class="text-amber-400 font-mono text-xs font-normal">v0.4.2-beta1</span>
+            <span class="font-bold text-sm tracking-wider text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
+              <span>ZUR-URU</span>
+              <span class="text-amber-400 font-mono text-[11px] font-normal px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-500/20">v0.4.2-beta1</span>
             </span>
-            <span class="text-[10px] text-slate-400 font-mono tracking-tight">Systems Archiving & Storage Paradigm</span>
+            <span class="text-[10px] text-slate-400 font-mono tracking-tight">Systems Archiving &amp; Storage Paradigm</span>
           </div>
         </a>
 
         <!-- Main Nav Links -->
-        <nav class="hidden md:flex items-center gap-5 text-xs font-mono">
+        <nav class="hidden md:flex items-center gap-4 text-xs font-mono">
           <a href="#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
-          <a href="#terminal" class="text-slate-400 hover:text-white transition-colors">Interactive Cockpit</a>
-          <a href="#benchmarks" class="text-slate-400 hover:text-white transition-colors">DungBeetle26 Benchmarks</a>
+          <a href="#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
+          <a href="#benchmarks" class="text-slate-400 hover:text-white transition-colors">Benchmarks</a>
           <a href="#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span>Inspector</span>
           </a>
           <a href="#spec" class="text-slate-400 hover:text-white transition-colors">ZUR Spec</a>
-          <a href="#verification" class="text-slate-400 hover:text-white transition-colors">Verify</a>
           <a href="#downloads" class="text-slate-400 hover:text-white transition-colors">Downloads</a>
+          <a href="#forum" class="text-amber-300 hover:text-amber-200 transition-colors flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+            <span>💬 Discussions</span>
+          </a>
         </nav>
 
         <!-- Right Side Actions & Palette Switcher -->
