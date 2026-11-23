@@ -3,21 +3,21 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Product Ecosystem" description="Architectural matrix and interoperability between URU, BORNEO, and BONAIRE." currentRoute="/ecosystem">
-  <div class="py-20 px-6 sm:px-8 max-w-7xl mx-auto space-y-24">
+  <div class="py-10 px-4 sm:px-8 max-w-7xl mx-auto space-y-10">
     <!-- Header -->
-    <div class="max-w-3xl space-y-4">
+    <div class="max-w-3xl space-y-2.5">
       <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Architectural Overview</div>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">The Product Ecosystem</h1>
-      <p class="text-base text-slate-400 leading-relaxed font-sans">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">The Product Ecosystem</h1>
+      <p class="text-sm sm:text-base text-slate-400 leading-relaxed font-sans">
         Sumatra Singularity engineers a cohesive trinity of foundational systems software: an operating platform, a deterministic storage/archival layer, and a high-performance media transcoding engine.
       </p>
     </div>
 
     <!-- Interoperability Diagram Card -->
-    <div class="p-8 sm:p-12 rounded-2xl bg-[#11131C] border border-white/10 space-y-10">
-      <div class="space-y-2">
+    <div class="p-6 rounded-2xl bg-[#11131C] border border-white/10 space-y-5">
+      <div class="space-y-1">
         <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">System Architecture</div>
-        <h2 class="text-xl font-bold text-white flex items-center gap-2 font-mono">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2 font-mono">
           <span class="text-cyan-400">//</span> System Interoperability Architecture
         </h2>
         <p class="text-xs font-mono text-slate-400">
@@ -28,13 +28,13 @@ import Layout from '../layouts/Layout.astro';
       <!-- Pipeline flow with arrows -->
       <div class="flex flex-col md:flex-row items-stretch gap-0 font-mono text-xs">
         <!-- BONAIRE -->
-        <div class="flex-1 p-6 rounded-xl md:rounded-r-none bg-[#090A0F] border border-indigo-500/30 space-y-3 relative">
-          <div class="text-indigo-400 font-bold uppercase tracking-wider text-sm flex items-center gap-2">
+        <div class="flex-1 p-5 rounded-xl md:rounded-r-none bg-[#090A0F] border border-indigo-500/30 space-y-2 relative">
+          <div class="text-indigo-400 font-bold uppercase tracking-wider text-xs flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-indigo-400 flex-shrink-0"></span>
             <span>1. Foundation: BONAIRE</span>
           </div>
           <p class="text-slate-400 leading-relaxed font-sans text-xs">
-            Provides the minimal, hardened Linux base. Hardened kernel with zero background tracking daemons, optimised hardware drivers, and reproducible userspace.
+            Minimal, hardened Linux base. Hardened kernel with zero background tracking daemons, optimised hardware drivers, and reproducible userspace.
           </p>
           <div class="text-[11px] text-slate-500">Live target: <code class="text-indigo-300">bonaire.sumatrasys.com</code></div>
         </div>
@@ -42,17 +42,17 @@ import Layout from '../layouts/Layout.astro';
         <!-- Arrow -->
         <div class="hidden md:flex items-center justify-center px-0 z-10 -mx-px">
           <div class="flex flex-col items-center">
-            <div class="w-8 h-px bg-gradient-to-r from-indigo-500/40 to-amber-500/40"></div>
-            <svg class="w-5 h-5 text-slate-500 -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+            <div class="w-6 h-px bg-gradient-to-r from-indigo-500/40 to-amber-500/40"></div>
+            <svg class="w-4 h-4 text-slate-500 -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
           </div>
         </div>
-        <div class="md:hidden flex items-center justify-center py-2">
-          <svg class="w-5 h-5 text-slate-500 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+        <div class="md:hidden flex items-center justify-center py-1">
+          <svg class="w-4 h-4 text-slate-500 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
         </div>
 
         <!-- URU -->
-        <div class="flex-1 p-6 md:rounded-none bg-[#090A0F] border border-amber-500/30 space-y-3">
-          <div class="text-amber-400 font-bold uppercase tracking-wider text-sm flex items-center gap-2">
+        <div class="flex-1 p-5 md:rounded-none bg-[#090A0F] border border-amber-500/30 space-y-2">
+          <div class="text-amber-400 font-bold uppercase tracking-wider text-xs flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"></span>
             <span>2. Storage: URU</span>
           </div>
@@ -65,17 +65,17 @@ import Layout from '../layouts/Layout.astro';
         <!-- Arrow -->
         <div class="hidden md:flex items-center justify-center px-0 z-10 -mx-px">
           <div class="flex flex-col items-center">
-            <div class="w-8 h-px bg-gradient-to-r from-amber-500/40 to-emerald-500/40"></div>
-            <svg class="w-5 h-5 text-slate-500 -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+            <div class="w-6 h-px bg-gradient-to-r from-amber-500/40 to-emerald-500/40"></div>
+            <svg class="w-4 h-4 text-slate-500 -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
           </div>
         </div>
-        <div class="md:hidden flex items-center justify-center py-2">
-          <svg class="w-5 h-5 text-slate-500 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+        <div class="md:hidden flex items-center justify-center py-1">
+          <svg class="w-4 h-4 text-slate-500 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
         </div>
 
         <!-- BORNEO -->
-        <div class="flex-1 p-6 rounded-xl md:rounded-l-none bg-[#090A0F] border border-emerald-500/30 space-y-3">
-          <div class="text-emerald-400 font-bold uppercase tracking-wider text-sm flex items-center gap-2">
+        <div class="flex-1 p-5 rounded-xl md:rounded-l-none bg-[#090A0F] border border-emerald-500/30 space-y-2">
+          <div class="text-emerald-400 font-bold uppercase tracking-wider text-xs flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
             <span>3. Processing: BORNEO</span>
           </div>
@@ -88,30 +88,30 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
     <!-- Detailed Comparison Matrix -->
-    <div class="space-y-6">
-      <div class="space-y-2">
+    <div class="space-y-4">
+      <div class="space-y-1">
         <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Feature Breakdown</div>
-        <h2 class="text-2xl font-bold text-white">Full Platform Comparison Matrix</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Full Platform Comparison Matrix</h2>
       </div>
 
       <div class="overflow-x-auto rounded-xl border border-white/5 bg-[#11131C]">
         <table class="w-full text-left text-xs font-mono">
-          <thead class="bg-white/[0.03] border-b border-white/5 text-slate-300 uppercase text-[11px]">
+          <thead class="bg-white/[0.03] border-b border-white/5 text-slate-300 uppercase text-[10px]">
             <tr>
-              <th class="py-4 px-6 text-slate-400">Specification</th>
-              <th class="py-4 px-6">
+              <th class="py-3 px-4 text-slate-400">Specification</th>
+              <th class="py-3 px-4">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"></span>
                   <span class="text-amber-300">URU</span>
                 </div>
               </th>
-              <th class="py-4 px-6">
+              <th class="py-3 px-4">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                   <span class="text-emerald-300">BORNEO</span>
                 </div>
               </th>
-              <th class="py-4 px-6">
+              <th class="py-3 px-4">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-indigo-400 flex-shrink-0"></span>
                   <span class="text-indigo-300">BONAIRE</span>
@@ -119,46 +119,46 @@ import Layout from '../layouts/Layout.astro';
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-white/5 text-slate-400">
+          <tbody class="divide-y divide-white/5 text-slate-400 text-xs">
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Primary Purpose</td>
-              <td class="py-4 px-6">Archiving, Bit-Rot Defense, File Identification</td>
-              <td class="py-4 px-6">Media Transcoding, Spectral DSP Analysis</td>
-              <td class="py-4 px-6">Reproducible Minimalist Linux OS</td>
+              <td class="py-3 px-4 text-white font-semibold">Primary Purpose</td>
+              <td class="py-3 px-4">Archiving, Bit-Rot Defense, File Identification</td>
+              <td class="py-3 px-4">Media Transcoding, Spectral DSP Analysis</td>
+              <td class="py-3 px-4">Reproducible Minimalist Linux OS</td>
             </tr>
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Implementation Language</td>
-              <td class="py-4 px-6 text-slate-200">Rust (Memory Safe)</td>
-              <td class="py-4 px-6 text-slate-200">C++20 / SIMD / Vulkan</td>
-              <td class="py-4 px-6 text-slate-200">C / Rust (Kernel Modules &amp; Tooling)</td>
+              <td class="py-3 px-4 text-white font-semibold">Implementation Language</td>
+              <td class="py-3 px-4 text-slate-200">Rust (Memory Safe)</td>
+              <td class="py-3 px-4 text-slate-200">C++20 / SIMD / Vulkan</td>
+              <td class="py-3 px-4 text-slate-200">C / Rust (Kernel Modules &amp; Tooling)</td>
             </tr>
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Supported Platforms</td>
-              <td class="py-4 px-6">Linux, macOS, Windows, WASM</td>
-              <td class="py-4 px-6">Linux, macOS, Windows</td>
-              <td class="py-4 px-6">x86_64, aarch64 (ARM64) Bare Metal</td>
+              <td class="py-3 px-4 text-white font-semibold">Supported Platforms</td>
+              <td class="py-3 px-4">Linux, macOS, Windows, WASM</td>
+              <td class="py-3 px-4">Linux, macOS, Windows</td>
+              <td class="py-3 px-4">x86_64, aarch64 (ARM64) Bare Metal</td>
             </tr>
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Licence Model</td>
-              <td class="py-4 px-6">MIT / Apache 2.0 Dual Licence</td>
-              <td class="py-4 px-6">MPL-2.0 (Mozilla Public Licence)</td>
-              <td class="py-4 px-6">GPL-3.0 (Copyleft Distribution)</td>
+              <td class="py-3 px-4 text-white font-semibold">Licence Model</td>
+              <td class="py-3 px-4">MIT / Apache 2.0 Dual Licence</td>
+              <td class="py-3 px-4">MPL-2.0 (Mozilla Public Licence)</td>
+              <td class="py-3 px-4">GPL-3.0 (Copyleft Distribution)</td>
             </tr>
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Binary Distribution</td>
-              <td class="py-4 px-6">GitHub Releases + Winget + Homebrew</td>
-              <td class="py-4 px-6">GitHub Releases + Scoop + Static Bin</td>
-              <td class="py-4 px-6">Minimal Hybrid ISO + Torrent P2P</td>
+              <td class="py-3 px-4 text-white font-semibold">Binary Distribution</td>
+              <td class="py-3 px-4">GitHub Releases + Winget + Homebrew</td>
+              <td class="py-3 px-4">GitHub Releases + Scoop + Static Bin</td>
+              <td class="py-3 px-4">Minimal Hybrid ISO + Torrent P2P</td>
             </tr>
             <tr class="hover:bg-white/[0.015] transition-colors">
-              <td class="py-4 px-6 text-white font-semibold">Repository</td>
-              <td class="py-4 px-6">
+              <td class="py-3 px-4 text-white font-semibold">Repository</td>
+              <td class="py-3 px-4">
                 <a href="https://github.com/sumatrasys/uru" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">github.com/sumatrasys/uru &rarr;</a>
               </td>
-              <td class="py-4 px-6">
+              <td class="py-3 px-4">
                 <a href="https://github.com/sumatrasys/borneo" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">github.com/sumatrasys/borneo &rarr;</a>
               </td>
-              <td class="py-4 px-6">
+              <td class="py-3 px-4">
                 <a href="https://github.com/sumatrasys/bonaire" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">github.com/sumatrasys/bonaire &rarr;</a>
               </td>
             </tr>
@@ -168,28 +168,28 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
     <!-- Future Roadmap -->
-    <div class="space-y-8">
-      <div class="space-y-2">
+    <div class="space-y-4">
+      <div class="space-y-1">
         <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Development Timeline</div>
-        <h2 class="text-2xl font-bold text-white">Ecosystem Roadmap</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Ecosystem Roadmap</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-        <div class="p-6 rounded-xl bg-[#11131C] border-l-4 border-l-amber-500/50 border border-white/5 space-y-2 hover:border-white/10 transition-colors">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="p-4 rounded-xl bg-[#11131C] border-l-4 border-l-amber-500/50 border border-white/5 space-y-1.5 hover:border-white/10 transition-colors">
           <span class="text-amber-400 uppercase tracking-widest text-[10px] font-bold">Q1 2027</span>
           <h3 class="text-sm font-bold text-white">Core Specification Lock</h3>
           <p class="text-slate-400 font-sans text-xs leading-relaxed">
             Finalisation of the URU <code class="text-amber-300">.ur</code> container format RFC and public test vector suite.
           </p>
         </div>
-        <div class="p-6 rounded-xl bg-[#11131C] border-l-4 border-l-indigo-500/50 border border-white/5 space-y-2 hover:border-white/10 transition-colors">
+        <div class="p-4 rounded-xl bg-[#11131C] border-l-4 border-l-indigo-500/50 border border-white/5 space-y-1.5 hover:border-white/10 transition-colors">
           <span class="text-indigo-400 uppercase tracking-widest text-[10px] font-bold">Q2 2027</span>
           <h3 class="text-sm font-bold text-white">Bonaire Alpha 0.2 ISO</h3>
           <p class="text-slate-400 font-sans text-xs leading-relaxed">
             Public netinstaller image release with native URU package verification and torrent seeding mirrors.
           </p>
         </div>
-        <div class="p-6 rounded-xl bg-[#11131C] border-l-4 border-l-emerald-500/50 border border-white/5 space-y-2 hover:border-white/10 transition-colors">
+        <div class="p-4 rounded-xl bg-[#11131C] border-l-4 border-l-emerald-500/50 border border-white/5 space-y-1.5 hover:border-white/10 transition-colors">
           <span class="text-emerald-400 uppercase tracking-widest text-[10px] font-bold">Q3 2027</span>
           <h3 class="text-sm font-bold text-white">Borneo Hardware Acceleration</h3>
           <p class="text-slate-400 font-sans text-xs leading-relaxed">

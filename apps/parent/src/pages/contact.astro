@@ -3,66 +3,66 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Contact &amp; Triage Desk" description="Privacy-preserving contact form and bug reporting triage router for Sumatra Singularity." currentRoute="/contact">
-  <div class="py-20 px-6 sm:px-8 max-w-5xl mx-auto space-y-16">
+  <div class="py-10 px-4 sm:px-8 max-w-4xl mx-auto space-y-8">
     <!-- Header -->
-    <div class="space-y-4">
+    <div class="space-y-2">
       <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Communication &amp; Triage</div>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">Contact &amp; Support Router</h1>
-      <p class="text-base text-slate-400 leading-relaxed max-w-2xl font-sans">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">Contact &amp; Support Router</h1>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-sans max-w-2xl">
         To ensure prompt handling, our triage system directs software bug reports to dedicated repository issue trackers, while keeping corporate, research, and enterprise communications privacy-shielded.
       </p>
     </div>
 
     <!-- Triage Selection Tabs -->
-    <div class="p-8 sm:p-10 rounded-2xl bg-[#11131C] border border-white/10 space-y-8">
-      <div class="space-y-3">
+    <div class="p-6 rounded-2xl bg-[#11131C] border border-white/10 space-y-6">
+      <div class="space-y-2">
         <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider">
           Step 1: Select Inquiry Category
         </label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             id="tab-product-bugs"
-            class="p-4 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-3 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+            class="p-3.5 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
           >
-            <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-cyan-400 flex-shrink-0"></span>
+            <span class="mt-0.5 w-2 h-2 rounded-full bg-cyan-400 flex-shrink-0"></span>
             <span class="flex flex-col gap-0.5">
-              <span class="font-bold text-sm text-cyan-300">Software Bug / Feature Request</span>
-              <span class="text-slate-400 font-sans text-xs">Direct to URU, BORNEO, or BONAIRE trackers</span>
+              <span class="font-bold text-xs text-cyan-300">Software Bug / Feature Request</span>
+              <span class="text-slate-400 font-sans text-[11px]">Direct to URU, BORNEO, or BONAIRE trackers</span>
             </span>
           </button>
 
           <button
             id="tab-corporate"
-            class="p-4 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-3 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+            class="p-3.5 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
           >
-            <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+            <span class="mt-0.5 w-2 h-2 rounded-full bg-slate-600 flex-shrink-0"></span>
             <span class="flex flex-col gap-0.5">
-              <span class="font-bold text-sm text-slate-200">General / Academic / Enterprise</span>
-              <span class="text-slate-400 font-sans text-xs">Privacy-shielded direct studio transmission</span>
+              <span class="font-bold text-xs text-slate-200">General / Academic / Enterprise</span>
+              <span class="text-slate-400 font-sans text-[11px]">Privacy-shielded direct studio transmission</span>
             </span>
           </button>
         </div>
       </div>
 
       <!-- View A: Product Issue Tracker Router -->
-      <div id="view-product-bugs" class="space-y-6 pt-4 border-t border-white/5">
-        <div class="space-y-2">
-          <h3 class="text-base font-bold text-white">Select the Product Line:</h3>
-          <p class="text-xs text-slate-400">
+      <div id="view-product-bugs" class="space-y-4 pt-3 border-t border-white/5">
+        <div class="space-y-1">
+          <h3 class="text-sm font-bold text-white">Select the Product Line:</h3>
+          <p class="text-xs text-slate-400 font-sans">
             For fastest resolution, submit issues directly to the maintainer repositories on GitHub:
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
           <a
             href="https://github.com/sumatrasys/uru/issues"
             target="_blank"
             rel="noopener noreferrer"
-            class="p-5 rounded-xl bg-[#090A0F] border border-amber-500/30 hover:border-amber-400 transition-all space-y-2 group focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+            class="p-4 rounded-xl bg-[#090A0F] border border-amber-500/30 hover:border-amber-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-amber-400/40"
           >
-            <div class="text-amber-400 font-bold flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <div class="text-amber-400 font-bold flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                 <span>URU Tracker</span>
               </div>
               <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -76,11 +76,11 @@ import Layout from '../layouts/Layout.astro';
             href="https://github.com/sumatrasys/borneo/issues"
             target="_blank"
             rel="noopener noreferrer"
-            class="p-5 rounded-xl bg-[#090A0F] border border-emerald-500/30 hover:border-emerald-400 transition-all space-y-2 group focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
+            class="p-4 rounded-xl bg-[#090A0F] border border-emerald-500/30 hover:border-emerald-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
           >
-            <div class="text-emerald-400 font-bold flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <div class="text-emerald-400 font-bold flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span>BORNEO Tracker</span>
               </div>
               <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -94,11 +94,11 @@ import Layout from '../layouts/Layout.astro';
             href="https://github.com/sumatrasys/bonaire/issues"
             target="_blank"
             rel="noopener noreferrer"
-            class="p-5 rounded-xl bg-[#090A0F] border border-indigo-500/30 hover:border-indigo-400 transition-all space-y-2 group focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
+            class="p-4 rounded-xl bg-[#090A0F] border border-indigo-500/30 hover:border-indigo-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
           >
-            <div class="text-indigo-400 font-bold flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <div class="text-indigo-400 font-bold flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
                 <span>BONAIRE Tracker</span>
               </div>
               <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -111,53 +111,51 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <!-- View B: Privacy-Shielded Studio Contact Form -->
-      <div id="view-corporate" class="hidden space-y-6 pt-4 border-t border-white/5">
-        <div class="space-y-1">
-          <h3 class="text-base font-bold text-white">Direct Studio Message</h3>
-          <p class="text-xs text-slate-400">
-            Submissions are transmitted securely via privacy-safe relay. Your message reaches our engineering desk without exposing contact addresses in code.
+      <div id="view-corporate" class="hidden space-y-4 pt-3 border-t border-white/5">
+        <div class="space-y-0.5">
+          <h3 class="text-sm font-bold text-white">Direct Studio Message</h3>
+          <p class="text-xs text-slate-400 font-sans">
+            Submissions are transmitted securely via privacy-safe relay without exposing contact addresses in code.
           </p>
         </div>
 
-        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5 font-mono text-xs">
-          <!-- Web3Forms Access Key (Placeholder safe for public repo) -->
+        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4 font-mono text-xs">
           <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
           <input type="hidden" name="subject" value="[SUMATRASYS Inquiry] New Message from sumatrasys.com" />
           <input type="hidden" name="from_name" value="Sumatra Web Contact Desk" />
-
-          <!-- Anti-spam Honeypot -->
           <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
               <label class="block text-slate-300">Your Name / Organisation</label>
               <input
                 type="text"
                 name="name"
                 required
                 placeholder="Ada Lovelace / Academic Lab"
-                class="w-full px-4 py-2.5 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+                class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
               />
             </div>
-            <div class="space-y-2">
+            <div class="space-y-1">
               <label class="block text-slate-300">Your Email (for response)</label>
               <input
                 type="email"
                 name="email"
                 required
                 placeholder="ada@example.org"
-                class="w-full px-4 py-2.5 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+                class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
               />
             </div>
           </div>
 
-          <div class="space-y-2">
+          <div class="space-y-1">
             <label class="block text-slate-300">Inquiry Topic</label>
             <select
               name="category"
-              class="w-full px-4 py-2.5 rounded-lg bg-[#090A0F] border border-white/10 text-slate-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+              class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-slate-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
             >
               <option value="Research &amp; Monograph Preprint">Research &amp; Monograph Preprint Request</option>
+              <option value="Scientific Publishing &amp; Books">Scientific Publishing &amp; Books Review</option>
               <option value="Enterprise / Industrial Collaboration">Enterprise / Industrial Systems Collaboration</option>
               <option value="Biotech / Genomics Systems">Biotechnology / Genomics Pipeline Inquiry</option>
               <option value="Logistics / ERP State Engine">Logistics / Autonomous ERP Inquiry</option>
@@ -166,25 +164,25 @@ import Layout from '../layouts/Layout.astro';
             </select>
           </div>
 
-          <div class="space-y-2">
+          <div class="space-y-1">
             <label class="block text-slate-300">Message</label>
             <textarea
               name="message"
-              rows="5"
+              rows="4"
               required
               placeholder="Outline your inquiry, research proposal, or system engineering specifications..."
-              class="w-full px-4 py-2.5 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all font-sans text-sm resize-y"
+              class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all font-sans text-xs resize-y"
             ></textarea>
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
-              Encrypted in transit · Zero tracking data saved
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] text-slate-500 flex items-center gap-1">
+              <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
+              Zero tracking data saved
             </span>
             <button
               type="submit"
-              class="px-6 py-2.5 rounded-lg font-semibold text-xs bg-cyan-400 hover:bg-cyan-300 text-[#090A0F] transition-all font-mono focus:outline-none focus:ring-2 focus:ring-cyan-400/40 focus:ring-offset-2 focus:ring-offset-[#11131C]"
+              class="px-5 py-2 rounded-lg font-semibold text-xs bg-cyan-400 hover:bg-cyan-300 text-[#090A0F] transition-all font-mono focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
             >
               Transmit Message &rarr;
             </button>
@@ -200,13 +198,15 @@ import Layout from '../layouts/Layout.astro';
     const viewBugs = document.getElementById('view-product-bugs');
     const viewCorp = document.getElementById('view-corporate');
 
-    const activeTabClass = 'p-4 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-3 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
-    const inactiveTabClass = 'p-4 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-3 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
+    const activeTabClass = 'p-3.5 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
+    const inactiveTabClass = 'p-3.5 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
 
     if (tabBugs && tabCorp && viewBugs && viewCorp) {
       tabBugs.addEventListener('click', () => {
         tabBugs.className = activeTabClass;
         tabCorp.className = inactiveTabClass;
+        tabBugs.querySelector('span')?.classList.replace('bg-slate-600', 'bg-cyan-400');
+        tabCorp.querySelector('span')?.classList.replace('bg-cyan-400', 'bg-slate-600');
         viewBugs.classList.remove('hidden');
         viewCorp.classList.add('hidden');
       });
