@@ -1,0 +1,72 @@
+---
+// CryptoVerification.astro
+---
+<section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-[#0b0e17]" id="verification">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <div class="text-center sm:text-left space-y-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300">
+        <span>SECURITY ATTESTATION</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        Cryptographic Integrity &amp; Verification
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+        Every URU release binary and container is deterministically compiled and signed with cryptographic attestations. Verify your downloads using SHA-256, Sigstore Cosign, or PGP.
+      </p>
+    </div>
+
+    <!-- Verification Commands Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- 1. SHA-256 Checksum -->
+      <div class="bg-[#101422] border border-white/10 rounded-xl p-4 sm:p-5 space-y-3 font-mono text-xs shadow-lg">
+        <div class="flex items-center justify-between text-slate-400 border-b border-white/5 pb-2">
+          <span class="font-bold text-white">1. SHA-256 Checksum</span>
+          <span class="text-emerald-400 text-[10px]">Instant</span>
+        </div>
+        <p class="text-slate-400 text-[11px] leading-relaxed">
+          Verify local binary bitstream against the published release manifest:
+        </p>
+        <div class="bg-[#06080e] p-2.5 rounded border border-white/5 text-amber-300 overflow-x-auto text-[11px]">
+          <code>sha256sum -c uru-v0.4.2-beta1.sha256</code>
+        </div>
+        <div class="text-[10px] text-slate-500">
+          PowerShell: <code class="text-slate-400">Get-FileHash &lt;binary&gt; -Algorithm SHA256</code>
+        </div>
+      </div>
+
+      <!-- 2. Sigstore Cosign Verification -->
+      <div class="bg-[#101422] border border-white/10 rounded-xl p-4 sm:p-5 space-y-3 font-mono text-xs shadow-lg">
+        <div class="flex items-center justify-between text-slate-400 border-b border-white/5 pb-2">
+          <span class="font-bold text-white">2. Sigstore Cosign Attestation</span>
+          <span class="text-sky-400 text-[10px]">Keyless OIDC</span>
+        </div>
+        <p class="text-slate-400 text-[11px] leading-relaxed">
+          Verify build provenance from GitHub Actions CI runners:
+        </p>
+        <div class="bg-[#06080e] p-2.5 rounded border border-white/5 text-sky-300 overflow-x-auto text-[11px]">
+          <code>cosign verify-blob \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp "https://github.com/sumatrasys/ZUR-URU/.*" \
+  --bundle uru-v0.4.2-beta1.bundle &lt;binary&gt;</code>
+        </div>
+      </div>
+
+      <!-- 3. Official Release PGP Verification -->
+      <div class="bg-[#101422] border border-white/10 rounded-xl p-4 sm:p-5 space-y-3 font-mono text-xs shadow-lg">
+        <div class="flex items-center justify-between text-slate-400 border-b border-white/5 pb-2">
+          <span class="font-bold text-white">3. Official PGP Signature</span>
+          <span class="text-amber-400 text-[10px]">GnuPG</span>
+        </div>
+        <p class="text-slate-400 text-[11px] leading-relaxed">
+          Verify the release engineer signature using Sumatra Singularity's Master Key:
+        </p>
+        <div class="bg-[#06080e] p-2.5 rounded border border-white/5 text-amber-300 overflow-x-auto text-[11px]">
+          <code>gpg --verify uru-v0.4.2-beta1-windows-x64-setup.exe.asc</code>
+        </div>
+        <div class="text-[10px] text-slate-500">
+          Key Fingerprint: <span class="text-slate-400">9E41 B82C 7D10 4A55 83F2 1904 ...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

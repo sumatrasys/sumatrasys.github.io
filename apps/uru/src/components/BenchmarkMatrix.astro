@@ -1,0 +1,284 @@
+---
+// BenchmarkMatrix.astro
+---
+<section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-[#090b10]" id="benchmarks">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <div class="text-center sm:text-left space-y-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-300">
+        <span>EMPIRICAL VALIDATION</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        DungBeetle26 Empirical Dominance
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+        Verified reproducible benchmark performance on real-world multi-modal datasets against 7-Zip, WinRAR, and TAR.
+      </p>
+    </div>
+
+    <!-- Benchmark Controls -->
+    <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+      <button
+        id="btn-t1"
+        class="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold transition-all"
+        onclick="switchBench('t1')"
+      >
+        Tier 1: Basic (982.9 MB)
+      </button>
+      <button
+        id="btn-t2"
+        class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white bg-[#121624] border border-white/5 hover:border-white/20 transition-all"
+        onclick="switchBench('t2')"
+      >
+        Tier 2: Standard (8.86 GB)
+      </button>
+      <button
+        id="btn-waf"
+        class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white bg-[#121624] border border-white/5 hover:border-white/20 transition-all"
+        onclick="switchBench('waf')"
+      >
+        Flash SSD Longevity &amp; WAF
+      </button>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-[#0f131f] border border-white/10 rounded-xl overflow-hidden shadow-xl">
+      <div class="overflow-x-auto" id="bench-content">
+        <!-- Rendered by client script below -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const benchData = {
+    t1: `
+      <table class="w-full text-left font-mono text-xs">
+        <thead>
+          <tr class="bg-[#141928] text-slate-400 border-b border-white/10 text-[11px] uppercase tracking-wider">
+            <th class="py-3 px-4">Format / Archiver</th>
+            <th class="py-3 px-4">Compression Profile</th>
+            <th class="py-3 px-4">Compressed Size</th>
+            <th class="py-3 px-4 text-emerald-400">Ratio (CR)</th>
+            <th class="py-3 px-4">Decomp Speed</th>
+            <th class="py-3 px-4">Peak RAM</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 text-slate-300">
+          <tr class="bg-amber-500/10 font-semibold text-white">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">Dominant ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-200">Profile: Ultra-Dense</td>
+            <td class="py-3 px-4 font-bold text-white">190.9 MB</td>
+            <td class="py-3 px-4 font-bold text-emerald-400 text-sm">5.15x</td>
+            <td class="py-3 px-4">135.9 MB/s</td>
+            <td class="py-3 px-4">727.8 MB</td>
+          </tr>
+          <tr class="bg-amber-500/5 text-slate-200">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400/50"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">Balanced ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-300/80">Profile: Balanced</td>
+            <td class="py-3 px-4">201.4 MB</td>
+            <td class="py-3 px-4 text-emerald-400">4.88x</td>
+            <td class="py-3 px-4">104.9 MB/s</td>
+            <td class="py-3 px-4">350.3 MB</td>
+          </tr>
+          <tr class="bg-amber-500/5 text-slate-200">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400/50"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">Fast ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-300/80">Profile: Fast</td>
+            <td class="py-3 px-4">226.7 MB</td>
+            <td class="py-3 px-4 text-emerald-400">4.34x</td>
+            <td class="py-3 px-4">122.4 MB/s</td>
+            <td class="py-3 px-4">348.4 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">7-Zip (LZMA2)</td>
+            <td class="py-3 px-4 text-slate-400">Solid Level 9</td>
+            <td class="py-3 px-4">348.5 MB</td>
+            <td class="py-3 px-4 text-slate-300">2.82x</td>
+            <td class="py-3 px-4 text-slate-400">96.8 MB/s</td>
+            <td class="py-3 px-4 text-rose-300">3,635.9 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">WinRAR (RAR5)</td>
+            <td class="py-3 px-4 text-slate-400">Solid Method 5</td>
+            <td class="py-3 px-4">360.0 MB</td>
+            <td class="py-3 px-4 text-slate-300">2.73x</td>
+            <td class="py-3 px-4 text-slate-400">150.2 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">575.8 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">TAR.ZST (Zstd)</td>
+            <td class="py-3 px-4 text-slate-400">Level 3 Fast</td>
+            <td class="py-3 px-4">399.6 MB</td>
+            <td class="py-3 px-4 text-slate-300">2.46x</td>
+            <td class="py-3 px-4 text-slate-400">132.4 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">11.8 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">Standard ZIP</td>
+            <td class="py-3 px-4 text-slate-400">Deflate Level 6</td>
+            <td class="py-3 px-4">500.4 MB</td>
+            <td class="py-3 px-4 text-slate-400">1.96x</td>
+            <td class="py-3 px-4 text-slate-400">106.4 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">11.9 MB</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+    t2: `
+      <table class="w-full text-left font-mono text-xs">
+        <thead>
+          <tr class="bg-[#141928] text-slate-400 border-b border-white/10 text-[11px] uppercase tracking-wider">
+            <th class="py-3 px-4">Format / Archiver</th>
+            <th class="py-3 px-4">Compression Profile</th>
+            <th class="py-3 px-4">Compressed Size</th>
+            <th class="py-3 px-4 text-emerald-400">Ratio (CR)</th>
+            <th class="py-3 px-4">Decomp Speed</th>
+            <th class="py-3 px-4">Peak RAM</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 text-slate-300">
+          <tr class="bg-amber-500/10 font-semibold text-white">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">Dominant ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-200">Profile: Ultra-Dense</td>
+            <td class="py-3 px-4 font-bold text-white">887.1 MB</td>
+            <td class="py-3 px-4 font-bold text-emerald-400 text-sm">10.23x</td>
+            <td class="py-3 px-4">145.2 MB/s</td>
+            <td class="py-3 px-4">2,147.9 MB</td>
+          </tr>
+          <tr class="bg-amber-500/5 text-slate-200">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400/50"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">Balanced ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-300/80">Profile: Balanced</td>
+            <td class="py-3 px-4">927.8 MB</td>
+            <td class="py-3 px-4 text-emerald-400">9.78x</td>
+            <td class="py-3 px-4">110.8 MB/s</td>
+            <td class="py-3 px-4">2,203.1 MB</td>
+          </tr>
+          <tr class="bg-amber-500/5 text-slate-200">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400/50"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">Fast ★</span>
+            </td>
+            <td class="py-3 px-4 text-amber-300/80">Profile: Fast</td>
+            <td class="py-3 px-4">954.3 MB</td>
+            <td class="py-3 px-4 text-emerald-400">9.51x</td>
+            <td class="py-3 px-4">131.2 MB/s</td>
+            <td class="py-3 px-4">2,152.4 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">7-Zip (LZMA2)</td>
+            <td class="py-3 px-4 text-slate-400">Solid Level 9</td>
+            <td class="py-3 px-4">1,142.6 MB</td>
+            <td class="py-3 px-4 text-slate-300">7.94x</td>
+            <td class="py-3 px-4 text-slate-400">102.5 MB/s</td>
+            <td class="py-3 px-4 text-rose-300">4,084.2 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">WinRAR (RAR5)</td>
+            <td class="py-3 px-4 text-slate-400">Solid Method 5</td>
+            <td class="py-3 px-4">1,204.3 MB</td>
+            <td class="py-3 px-4 text-slate-300">7.53x</td>
+            <td class="py-3 px-4 text-slate-400">158.4 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">578.4 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">TAR.ZST (Zstd)</td>
+            <td class="py-3 px-4 text-slate-400">Level 3 Fast</td>
+            <td class="py-3 px-4">3,742.9 MB</td>
+            <td class="py-3 px-4 text-slate-300">2.42x</td>
+            <td class="py-3 px-4 text-slate-400">142.1 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">12.2 MB</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">TAR.GZ (Gzip)</td>
+            <td class="py-3 px-4 text-slate-400">Level 6 Default</td>
+            <td class="py-3 px-4">4,583.9 MB</td>
+            <td class="py-3 px-4 text-slate-400">1.98x</td>
+            <td class="py-3 px-4 text-slate-400">98.6 MB/s</td>
+            <td class="py-3 px-4 text-slate-400">12.1 MB</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+    waf: `
+      <table class="w-full text-left font-mono text-xs">
+        <thead>
+          <tr class="bg-[#141928] text-slate-400 border-b border-white/10 text-[11px] uppercase tracking-wider">
+            <th class="py-3 px-4">Archival System</th>
+            <th class="py-3 px-4 text-emerald-400">Write Amplification (WAF)</th>
+            <th class="py-3 px-4">Selective Extract Latency</th>
+            <th class="py-3 px-4">Flash SSD Longevity</th>
+            <th class="py-3 px-4">Bit-Rot Self Healing</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 text-slate-300">
+          <tr class="bg-amber-500/10 font-semibold text-white">
+            <td class="py-3 px-4 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <strong>URU</strong> <span class="text-[10px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">WAF = 1.00 ★</span>
+            </td>
+            <td class="py-3 px-4 font-bold text-emerald-400">1.00x (Zero Spooling)</td>
+            <td class="py-3 px-4 font-bold text-sky-400">0.53 s (Direct Stream)</td>
+            <td class="py-3 px-4 text-emerald-300">Maximum Preservation</td>
+            <td class="py-3 px-4 text-emerald-300">100.0% Autonomous (In-Band RS)</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">7-Zip (LZMA2 Solid)</td>
+            <td class="py-3 px-4 text-rose-400 font-bold">37,615.2x (Catastrophic)</td>
+            <td class="py-3 px-4 text-rose-400">138.34 s (Full Spool)</td>
+            <td class="py-3 px-4 text-rose-400">Accelerated Flash Wear</td>
+            <td class="py-3 px-4 text-slate-500">0.0% (Fatal CRC Error)</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">TAR.ZST (Zstandard)</td>
+            <td class="py-3 px-4 text-slate-400">9.74x (Stream Scan)</td>
+            <td class="py-3 px-4">0.97 s</td>
+            <td class="py-3 px-4 text-amber-400/80">Moderate Wear</td>
+            <td class="py-3 px-4 text-slate-500">0.0% (No Parity)</td>
+          </tr>
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-4 text-slate-300">TAR.GZ (Gzip)</td>
+            <td class="py-3 px-4 text-slate-400">82.80x (Stream Scan)</td>
+            <td class="py-3 px-4">8.28 s</td>
+            <td class="py-3 px-4 text-rose-400/80">High Wear</td>
+            <td class="py-3 px-4 text-slate-500">0.0% (No Parity)</td>
+          </tr>
+        </tbody>
+      </table>
+    `
+  };
+
+  function switchBench(tier) {
+    const el = document.getElementById('bench-content');
+    if (el && benchData[tier]) {
+      el.innerHTML = benchData[tier];
+    }
+    const btns = ['t1', 't2', 'waf'];
+    btns.forEach(b => {
+      const btn = document.getElementById('btn-' + b);
+      if (btn) {
+        if (b === tier) {
+          btn.className = "px-3.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold transition-all";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white bg-[#121624] border border-white/5 hover:border-white/20 transition-all";
+        }
+      }
+    });
+  }
+
+  // Initialize with Tier 1
+  switchBench('t1');
+</script>

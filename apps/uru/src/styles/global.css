@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "@sumatra/ui/tokens";
+
+:root {
+  --bg: #090b10;
+  --bg-surface: #0f131c;
+  --bg-card: rgba(17, 21, 31, 0.85);
+  --bg-card-border: rgba(255, 255, 255, 0.08);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0284c7;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --gold: #f59e0b;
+  --rose: #f43f5e;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="emerald"] {
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="gold"] {
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --accent-glow: rgba(245, 158, 11, 0.25);
+}
+
+[data-theme="purple"] {
+  --accent: #a855f7;
+  --accent-hover: #9333ea;
+  --accent-glow: rgba(168, 85, 247, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom terminal styling */
+.term-prompt { color: #f43f5e; font-weight: 700; }
+.term-cmd { color: #f1f5f9; font-weight: 600; }
+.term-gold { color: #fbbf24; }
+.term-emerald { color: #34d399; }
+.term-sky { color: #38bdf8; }
+.term-muted { color: #64748b; }
+.term-rose { color: #fb7185; }
+
+/* Custom scrollbars for code & tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

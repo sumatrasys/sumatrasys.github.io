@@ -1,0 +1,554 @@
+---
+// DownloadSelector.astro
+---
+<section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-[#090b10]" id="downloads">
+  <div class="max-w-7xl mx-auto space-y-8">
+    <div class="text-center sm:text-left space-y-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300">
+        <span>OFFICIAL RELEASES</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        Production Release Packages
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+        Verified, cryptographically signed release packages hosted on GitHub Releases for suite release v0.4.2-beta1 across Windows, Linux, and macOS (ZUR Format: v0.8.3-beta.1, DungBeetle26: v0.7.1).
+      </p>
+    </div>
+
+    <!-- 3-STAGE INTERACTIVE DOWNLOAD SELECTOR -->
+    <div class="bg-[#0f1422] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
+        <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <span class="text-amber-400">🎯</span>
+          <span>3-Stage Interactive Download Selector</span>
+        </h3>
+        <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-500/10 text-sky-300 border border-sky-500/20">
+          Dynamic Matrix (v0.4.2-beta1)
+        </span>
+      </div>
+
+      <!-- 3 Stage Dropdowns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="space-y-1.5">
+          <label for="picker-os" class="text-slate-400 text-[11px] uppercase tracking-wider block">1. Choose Operating System:</label>
+          <select id="picker-os" onchange="onOsChanged()" class="w-full bg-[#080b12] border border-white/10 text-white rounded-lg p-2.5 focus:border-amber-400 focus:outline-none">
+            <option value="windows">🪟 Windows (11 / 10)</option>
+            <option value="linux">🐧 Linux (All Distros)</option>
+            <option value="macos">🍎 macOS (Apple / Intel)</option>
+            <option value="others">🔬 Benchmarks &amp; Research</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="picker-arch" class="text-slate-400 text-[11px] uppercase tracking-wider block">2. Choose Architecture / Edition:</label>
+          <select id="picker-arch" onchange="onArchChanged()" class="w-full bg-[#080b12] border border-white/10 text-white rounded-lg p-2.5 focus:border-amber-400 focus:outline-none"></select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="picker-pkg" class="text-slate-400 text-[11px] uppercase tracking-wider block">3. Choose Package Type:</label>
+          <select id="picker-pkg" onchange="onPkgChanged()" class="w-full bg-[#080b12] border border-white/10 text-white rounded-lg p-2.5 focus:border-amber-400 focus:outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="bg-[#080b14] border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 font-mono text-xs">
+        <div class="space-y-2 min-w-0 flex-grow">
+          <div id="res-file" class="text-sm font-bold text-white truncate text-amber-300">
+            uru-v0.4.2-beta1-windows-x64-setup.exe
+          </div>
+          <div id="res-desc" class="text-slate-400 text-[11px]">
+            Full Inno Setup installer: WPF Fluent GUI, Win 11 Explorer Menu, and CLI engine.
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] pt-1">
+            <span id="res-size" class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-semibold">
+              ~64 MB
+            </span>
+            <span class="text-slate-500 truncate max-w-full">
+              SHA-256: <code id="res-hash" class="text-slate-300">6cc2b517801f1040cdefb677d30cd6c1d165bd4624f91429c91a7db0fbc24c93</code>
+            </span>
+          </div>
+          <div id="res-cmd-box" class="pt-1">
+            <div id="res-cmd" class="text-[11px] text-amber-400/90 bg-black/40 p-2 rounded border border-white/5 overflow-x-auto">
+              Double-click uru-v0.4.2-beta1-windows-x64-setup.exe to install
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2 flex-shrink-0 w-full lg:w-auto">
+          <a
+            id="res-btn"
+            href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe"
+            class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-center transition-all shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+          >
+            ⬇️ Download Package
+          </a>
+          <button
+            onclick="copyResultHash()"
+            class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-center transition-colors text-[11px]"
+          >
+            📋 Copy SHA-256 Checksum
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRECT RELEASE CARDS GRID -->
+    <div class="space-y-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center justify-between border-b border-white/5 pb-2">
+        <span>Direct Platform Release Catalog</span>
+        <span class="text-slate-500">All Platforms</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
+        <!-- Windows x64 InnoSetup -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-amber-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Windows Setup (x86-64)</span>
+              <span class="text-lg">🪟</span>
+            </div>
+            <div class="text-[11px] text-amber-400">Windows 11 / 10 &bull; Recommended</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Full desktop setup with Fluent WPF app, dual COM shell context menu, and CLI engine.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-v0.4.2-beta1-windows-x64-setup.exe</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">64 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download .exe
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows ARM64 InnoSetup -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-amber-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Windows ARM64 Setup</span>
+              <span class="text-lg">📱</span>
+            </div>
+            <div class="text-[11px] text-amber-400">Snapdragon X Elite / Surface</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Native ARM64 Windows desktop app and shell integration without emulation overhead.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-v0.4.2-beta1-windows-arm64-setup.exe</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">61 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-arm64-setup.exe" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download .exe
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows CLI x64 -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-sky-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Windows CLI Engine</span>
+              <span class="text-lg">⚡</span>
+            </div>
+            <div class="text-[11px] text-sky-400">Headless Terminal (x86-64)</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Stand-alone command-line executable (uru.exe) + install.bat for PowerShell and automated CI.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-cli-v0.4.2-beta1-windows-x64.zip</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">5 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli-v0.4.2-beta1-windows-x64.zip" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download .zip
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux AppImage -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-emerald-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Linux Standalone AppImage</span>
+              <span class="text-lg">🐧</span>
+            </div>
+            <div class="text-[11px] text-emerald-400">Universal All Distros (x86_64)</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              One-click desktop binary: Slint native GUI with embedded CLI engine. Zero dependencies.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-v0.4.2-beta1-linux-x86_64.AppImage</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">23 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-linux-x86_64.AppImage" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download AppImage
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux DEB -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-emerald-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Debian / Ubuntu Package</span>
+              <span class="text-lg">📦</span>
+            </div>
+            <div class="text-[11px] text-emerald-400">Debian / Ubuntu / Mint (.deb)</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Standard Debian package registering /usr/bin/uru, man pages, and bash/zsh completions.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-cli_0.4.2~beta1_amd64.deb</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">16 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli_0.4.2~beta1_amd64.deb" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download .deb
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux CLI Tarball -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-emerald-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">Linux CLI Engine Tarball</span>
+              <span class="text-lg">⚙️</span>
+            </div>
+            <div class="text-[11px] text-emerald-400">Headless Engine (x86_64 / glibc)</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Standalone static binary `bin/uru`, shared lib `liburu.so`, and automated install script.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">10 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download .tar.gz
+            </a>
+          </div>
+        </div>
+
+        <!-- macOS ARM64 GUI -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-purple-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">macOS Apple Silicon GUI</span>
+              <span class="text-lg">🍏</span>
+            </div>
+            <div class="text-[11px] text-purple-400">Apple M1 / M2 / M3 / M4</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Native Apple Silicon Uru.app application bundle. Drag directly into /Applications.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>uru-v0.4.2-beta1-macos-arm64-gui.tar.gz</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">21 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-macos-arm64-gui.tar.gz" class="px-3 py-1 rounded bg-purple-500 hover:bg-purple-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download App (.tar.gz)
+            </a>
+          </div>
+        </div>
+
+        <!-- DungBeetle26 Tier 1 -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-amber-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">DungBeetle26: Tier 1 Basic</span>
+              <span class="text-lg">📊</span>
+            </div>
+            <div class="text-[11px] text-amber-400">Standard Test Corpus v0.7.1 [.zip]</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Published exclusively as standard ZIP archive. Non-synthetic real-world test corpus (982.9 MB uncompressed).
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>dungbeetle26_tier1_basic_v0.7.1.zip</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">157 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier1_basic_v0.7.1.zip" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download ZIP
+            </a>
+          </div>
+        </div>
+
+        <!-- DungBeetle26 Tier 2 -->
+        <div class="bg-[#0f1422] border border-white/10 hover:border-sky-400/30 rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors shadow-lg">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-white">DungBeetle26: Tier 2 Standard</span>
+              <span class="text-lg">🔬</span>
+            </div>
+            <div class="text-[11px] text-sky-400">Full Evaluation Corpus v0.7.1 [.zur]</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Full 9.07 GB multi-modal evaluation dataset (4,170 files across 12 modalities) compressed in high-density ZUR format.
+            </p>
+            <div class="text-[10px] text-slate-500 truncate"><code>dungbeetle26_tier2_standard_v0.7.1.zur</code></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/5">
+            <span class="text-slate-400 text-[11px]">921 MB</span>
+            <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier2_standard_v0.7.1.zur" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-black font-semibold text-[11px] transition-colors">
+              ⬇️ Download ZUR
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STAGE INTERACTIVE SELECTOR SCRIPT -->
+<script is:inline>
+  const DOWNLOAD_CATALOG = {
+    windows: {
+      name: "Windows",
+      archs: {
+        "x86-64": {
+          name: "🖥️ x86-64 (Standard Intel / AMD 64-bit PC)",
+          pkgs: {
+            setup: {
+              name: "💾 GUI Installer (Recommended) [.exe]",
+              file: "uru-v0.4.2-beta1-windows-x64-setup.exe",
+              size: "64 MB",
+              desc: "Full Inno Setup installer: WPF Fluent GUI, Win 11 Explorer Context Menu, and CLI engine.",
+              hash: "6cc2b517801f1040cdefb677d30cd6c1d165bd4624f91429c91a7db0fbc24c93",
+              cmd: "Double-click uru-v0.4.2-beta1-windows-x64-setup.exe to install"
+            },
+            cli: {
+              name: "⚡ CLI Only (Headless Terminal Engine) [.zip]",
+              file: "uru-cli-v0.4.2-beta1-windows-x64.zip",
+              size: "5 MB",
+              desc: "Lightweight headless engine (uru.exe) + install.bat for PowerShell / Command Prompt.",
+              hash: "017b79d9ea67b4a1aa6a07477c46422d836497f3da9eadc62e9d848933046cf6",
+              cmd: "Extract zip and run install.bat"
+            }
+          }
+        },
+        arm64: {
+          name: "📱 ARM64 (Qualcomm Snapdragon X Elite / Surface Pro X)",
+          pkgs: {
+            setup: {
+              name: "💾 GUI Installer ARM64 (Recommended) [.exe]",
+              file: "uru-v0.4.2-beta1-windows-arm64-setup.exe",
+              size: "61 MB",
+              desc: "Native ARM64 installer: WPF GUI, Windows 11 ARM64 shell extension, and CLI engine.",
+              hash: "852855bb00f5ab3e2a1387ab55efffb5c727282f7daf16625d1783df49b525bf",
+              cmd: "Double-click uru-v0.4.2-beta1-windows-arm64-setup.exe to install"
+            },
+            cli: {
+              name: "⚡ CLI Only ARM64 [.zip]",
+              file: "uru-cli-v0.4.2-beta1-windows-arm64.zip",
+              size: "4 MB",
+              desc: "Native ARM64 terminal engine (uru.exe) + install.bat.",
+              hash: "804008ad1f4e93025e117f30fc954567fe4c7804a5d73a149fd173591c8eacde",
+              cmd: "Extract zip and run install.bat"
+            }
+          }
+        }
+      }
+    },
+    linux: {
+      name: "Linux",
+      archs: {
+        universal: {
+          name: "🚀 Universal (All Linux Distros: Ubuntu, Fedora, Arch, SUSE)",
+          pkgs: {
+            appimage: {
+              name: "🚀 Standalone AppImage (GUI + CLI) [.AppImage]",
+              file: "uru-v0.4.2-beta1-linux-x86_64.AppImage",
+              size: "23 MB",
+              desc: "One-click universal desktop application with Slint native GUI + embedded CLI.",
+              hash: "ac7c6d1b7f6098f7836f2e706881fac09b7df57783114d4c3d890dd0110f4d57",
+              cmd: "chmod +x uru-*.AppImage && ./uru-*.AppImage"
+            },
+            cli_x64: {
+              name: "⚡ CLI Only Tarball (x86_64) [.tar.gz]",
+              file: "uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz",
+              size: "10 MB",
+              desc: "Headless engine bin/uru, liburu.so, shell completions, and install.sh.",
+              hash: "ecfcee4ee893a39e47763215cd1b4ff484879fcee8377e4a3c72dfd34e4256f9",
+              cmd: "tar -xzf uru-cli-*.tar.gz && sudo ./uru-cli-*/install.sh"
+            },
+            cli_arm64: {
+              name: "⚡ CLI Only Tarball (ARM64 / aarch64) [.tar.gz]",
+              file: "uru-cli-v0.4.2-beta1-linux-arm64.tar.gz",
+              size: "9 MB",
+              desc: "Native ARM64 headless engine bin/uru and install.sh.",
+              hash: "8f97124801353c558f15e624ca7709d6a1dca19fa16bc21d1eddae2497b6dcaa",
+              cmd: "tar -xzf uru-cli-*.tar.gz && sudo ./uru-cli-*/install.sh"
+            }
+          }
+        },
+        debian: {
+          name: "📦 Debian / Ubuntu / Linux Mint / Pop!_OS (.deb)",
+          pkgs: {
+            deb_amd64: {
+              name: "📦 Native .deb Package (x86_64 / amd64)",
+              file: "uru-cli_0.4.2~beta1_amd64.deb",
+              size: "16 MB",
+              desc: "Installs /usr/bin/uru, man pages, and shell completions.",
+              hash: "4d053e732ca74f5edbaf14615666bed2a21f529e2bde299bdfd77af58480799e",
+              cmd: "sudo dpkg -i uru-cli_0.4.2~beta1_amd64.deb"
+            }
+          }
+        }
+      }
+    },
+    macos: {
+      name: "macOS",
+      archs: {
+        arm64: {
+          name: "🍏 Apple Silicon (M1 / M2 / M3 / M4 Macs)",
+          pkgs: {
+            gui: {
+              name: "🖥️ Complete Uru.app GUI Bundle [.tar.gz]",
+              file: "uru-v0.4.2-beta1-macos-arm64-gui.tar.gz",
+              size: "21 MB",
+              desc: "Native macOS application bundle (Uru.app). Drag into /Applications.",
+              hash: "bed7e16886b3abeb924bb17a9d9fea911f098f51920d703d594180b66cebd035",
+              cmd: "tar -xzf uru-*.tar.gz && mv Uru.app /Applications/"
+            },
+            cli: {
+              name: "⚡ Terminal CLI Only [.tar.gz]",
+              file: "uru-cli-v0.4.2-beta1-macos-arm64.tar.gz",
+              size: "5 MB",
+              desc: "Standalone Apple Silicon Mach-O bin/uru + install.sh for /usr/local/bin.",
+              hash: "35c9ab80e0203c3b3f463ba3f507532ded7e7f599949267915e6350bbeaa5c10",
+              cmd: "tar -xzf uru-cli-*.tar.gz && sudo ./uru-cli-*/install.sh"
+            }
+          }
+        },
+        x86_64: {
+          name: "💻 Intel Silicon (x86_64 Intel Macs)",
+          pkgs: {
+            gui: {
+              name: "🖥️ Complete Uru.app GUI Bundle [.tar.gz]",
+              file: "uru-v0.4.2-beta1-macos-x86_64-gui.tar.gz",
+              size: "21 MB",
+              desc: "Native Intel Mac application bundle (Uru.app).",
+              hash: "d72ef517d948196f56b2faa7cff6a4589460488e9527674456502cd9dc5a0b9d",
+              cmd: "tar -xzf uru-*.tar.gz && mv Uru.app /Applications/"
+            },
+            cli: {
+              name: "⚡ Terminal CLI Only [.tar.gz]",
+              file: "uru-cli-v0.4.2-beta1-macos-x86_64.tar.gz",
+              size: "5 MB",
+              desc: "Native Intel Mac headless CLI.",
+              hash: "9a20b33d52b3e2f7426e57bbbfdae1c7e9884252365c1de5ac2e96482cb11661",
+              cmd: "tar -xzf uru-cli-*.tar.gz && sudo ./uru-cli-*/install.sh"
+            }
+          }
+        }
+      }
+    },
+    others: {
+      name: "Others & Benchmarks",
+      archs: {
+        corpora: {
+          name: "🔬 Corpora & Research Assets",
+          pkgs: {
+            tier1: {
+              name: "📊 DungBeetle26 Tier 1 Basic Benchmark [.zip]",
+              file: "dungbeetle26_tier1_basic_v0.7.1.zip",
+              size: "157 MB",
+              desc: "Standard reproducible benchmark corpus across text, binary, media, and logs.",
+              hash: "46aa7e930e04942816a45769fea107dfd21a0e3b4c6a3c103dd1f90ade20ff02",
+              cmd: "unzip dungbeetle26_tier1_basic_v0.7.1.zip"
+            },
+            tier2: {
+              name: "🔬 DungBeetle26 Tier 2 Standard Corpus [.zur]",
+              file: "dungbeetle26_tier2_standard_v0.7.1.zur",
+              size: "921 MB",
+              desc: "Full 9.07 GB multi-modal evaluation corpus (4,170 files across 12 modalities) compressed in ZUR format.",
+              hash: "c670401634c88c9ff53fbb833d84b13cda69d62e86e7568f22b5f017d305e191",
+              cmd: "uru x dungbeetle26_tier2_standard_v0.7.1.zur"
+            },
+            research: {
+              name: "📄 Academic Research Preprints & Papers [.zur]",
+              file: "uru_research_papers_and_benchmarks_v1.2.zur",
+              size: "48 MB",
+              desc: "Academic preprints, Executive Showcase (.pptx), methodology documentation, telemetry, and graphs in ZUR container.",
+              hash: "3a1b6a51956d249606d7ed6adabded9a8e57255b19286bc3438841c412f00e52",
+              cmd: "uru x uru_research_papers_and_benchmarks_v1.2.zur"
+            }
+          }
+        }
+      }
+    }
+  };
+
+  function onOsChanged() {
+    const osSelect = document.getElementById("picker-os");
+    const archSelect = document.getElementById("picker-arch");
+    const osKey = osSelect.value;
+    const osData = DOWNLOAD_CATALOG[osKey];
+
+    archSelect.innerHTML = "";
+    const archKeys = Object.keys(osData.archs);
+    archKeys.forEach(k => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = osData.archs[k].name;
+      archSelect.appendChild(opt);
+    });
+
+    onArchChanged();
+  }
+
+  function onArchChanged() {
+    const osKey = document.getElementById("picker-os").value;
+    const archKey = document.getElementById("picker-arch").value;
+    const pkgSelect = document.getElementById("picker-pkg");
+    const archData = DOWNLOAD_CATALOG[osKey].archs[archKey];
+
+    pkgSelect.innerHTML = "";
+    if (archData && archData.pkgs) {
+      const pkgKeys = Object.keys(archData.pkgs);
+      pkgKeys.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = archData.pkgs[k].name;
+        pkgSelect.appendChild(opt);
+      });
+    }
+
+    onPkgChanged();
+  }
+
+  function onPkgChanged() {
+    const osKey = document.getElementById("picker-os").value;
+    const archKey = document.getElementById("picker-arch").value;
+    const pkgKey = document.getElementById("picker-pkg").value;
+
+    const archData = DOWNLOAD_CATALOG[osKey].archs[archKey];
+    if (!archData || !archData.pkgs || !archData.pkgs[pkgKey]) return;
+    const pkg = archData.pkgs[pkgKey];
+
+    document.getElementById("res-file").textContent = pkg.file;
+    document.getElementById("res-desc").textContent = pkg.desc;
+    document.getElementById("res-size").textContent = "~" + pkg.size;
+    document.getElementById("res-hash").textContent = pkg.hash;
+
+    const btn = document.getElementById("res-btn");
+    let baseReleaseUrl = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/";
+    if (pkg.file.includes("v0.7.1")) {
+      baseReleaseUrl = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/";
+    } else if (pkg.file.includes("v1.2")) {
+      baseReleaseUrl = "https://github.com/sumatrasys/ZUR-URU/releases/download/v1.2/";
+    }
+    btn.href = baseReleaseUrl + pkg.file;
+
+    const cmdBox = document.getElementById("res-cmd");
+    if (pkg.cmd) {
+      cmdBox.textContent = pkg.cmd;
+    } else {
+      cmdBox.textContent = "";
+    }
+  }
+
+  function copyResultHash() {
+    const hashText = document.getElementById("res-hash").innerText;
+    navigator.clipboard.writeText(hashText).then(() => {
+      alert("SHA-256 Checksum copied to clipboard:\n" + hashText);
+    });
+  }
+
+  // Initialize selector
+  onOsChanged();
+</script>

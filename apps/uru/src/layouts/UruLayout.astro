@@ -1,0 +1,299 @@
+---
+import EcosystemTopBar from '@sumatra/ui/components/EcosystemTopBar.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "ZUR-URU — Universal Systems Archiving, ZUR Container & Next-Gen Storage Paradigm",
+  description = "Hardware-saturating systems archiver (URU), content-defined deduplicated container (ZUR), and canonical 20.1 GB empirical benchmark corpus (DungBeetle26). Features FastCDC, WAF=1.0 flash endurance, post-quantum ML-KEM-1024, and driverless virtual filesystem mounting."
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.sumatrasys.com');
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="ZUR-URU, URU, ZUR, DungBeetle26, archiver, data compression, deduplication, FastCDC, Reed-Solomon, post-quantum cryptography, ML-KEM, Cloud Files API, FUSE, ProjFS, 7-Zip alternative, WinRAR alternative, Rust, C99" />
+    <meta name="author" content="Saleesh" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://sumatrasys.com/brand/brand-banner.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="https://sumatrasys.com/brand/brand-banner.png" />
+
+    <!-- Favicon & Fonts -->
+    <link rel="icon" type="image/png" href="/brand/brand-banner.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Schema.org JSON-LD Structured Data for High-Ranking Technical SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "URU Archiving Utility (ZUR-URU)",
+          "operatingSystem": "Windows 11, Windows 10, Linux (Debian, Ubuntu, Fedora, Arch), macOS",
+          "applicationCategory": "SystemApplication",
+          "applicationSubCategory": "File Compression & Storage Virtualization",
+          "downloadUrl": "https://github.com/sumatrasys/ZUR-URU/releases",
+          "softwareVersion": "v0.4.2-beta1",
+          "author": {
+            "@type": "Person",
+            "name": "Saleesh",
+            "identifier": "0009-0009-5026-0306",
+            "url": "https://github.com/saleesh4u"
+          },
+          "license": "https://github.com/sumatrasys/ZUR-URU/blob/main/LICENSE-APACHE",
+          "description": "High-throughput systems archiver combining FastCDC deduplication, post-quantum ML-KEM encryption, Cauchy Reed-Solomon self-healing, and driverless virtual filesystem mounting."
+        },
+        {
+          "@type": "Dataset",
+          "name": "DungBeetle26 Benchmark Corpus",
+          "description": "20.1 GB canonical non-synthetic empirical benchmark dataset spanning 10 modern compute stress categories.",
+          "version": "0.7.1",
+          "distribution": [
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/zip",
+              "contentUrl": "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier1_basic_v0.7.1.zip",
+              "name": "DungBeetle26 Tier 1 Basic"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#090b10] text-slate-100 font-sans selection:bg-amber-500/20 selection:text-amber-300 relative">
+    <!-- Background Canvas for Subtle Vector Grid -->
+    <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-20"></canvas>
+
+    <!-- Global Ecosystem Bar -->
+    <EcosystemTopBar currentSite="uru" />
+
+    <!-- URU App Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#090b10]/90 backdrop-blur-md border-b border-white/5 py-2 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 font-mono font-bold text-sm shadow-[0_0_12px_rgba(245,158,11,0.2)]">
+            U
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-sm tracking-wider text-white group-hover:text-amber-300 transition-colors">
+              ZUR-URU <span class="text-amber-400 font-mono text-xs font-normal">v0.4.2-beta1</span>
+            </span>
+            <span class="text-[10px] text-slate-400 font-mono tracking-tight">Systems Archiving & Storage Paradigm</span>
+          </div>
+        </a>
+
+        <!-- Main Nav Links -->
+        <nav class="hidden md:flex items-center gap-5 text-xs font-mono">
+          <a href="#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
+          <a href="#terminal" class="text-slate-400 hover:text-white transition-colors">Interactive Cockpit</a>
+          <a href="#benchmarks" class="text-slate-400 hover:text-white transition-colors">DungBeetle26 Benchmarks</a>
+          <a href="#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Inspector</span>
+          </a>
+          <a href="#spec" class="text-slate-400 hover:text-white transition-colors">ZUR Spec</a>
+          <a href="#verification" class="text-slate-400 hover:text-white transition-colors">Verify</a>
+          <a href="#downloads" class="text-slate-400 hover:text-white transition-colors">Downloads</a>
+        </nav>
+
+        <!-- Right Side Actions & Palette Switcher -->
+        <div class="flex items-center gap-3">
+          <!-- Palette Dots -->
+          <div class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#111420] border border-white/10" title="Select UI Accent Theme">
+            <button class="w-2.5 h-2.5 rounded-full bg-sky-400 hover:scale-125 transition-transform" onclick="setTheme('sky')" aria-label="Sky Theme"></button>
+            <button class="w-2.5 h-2.5 rounded-full bg-emerald-400 hover:scale-125 transition-transform" onclick="setTheme('emerald')" aria-label="Emerald Theme"></button>
+            <button class="w-2.5 h-2.5 rounded-full bg-amber-400 hover:scale-125 transition-transform" onclick="setTheme('gold')" aria-label="Gold Theme"></button>
+            <button class="w-2.5 h-2.5 rounded-full bg-purple-400 hover:scale-125 transition-transform" onclick="setTheme('purple')" aria-label="Purple Theme"></button>
+          </div>
+
+          <a
+            href="https://github.com/sumatrasys/ZUR-URU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-slate-300 hover:text-white border border-white/10 text-xs font-mono transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href="#downloads"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-xs font-mono shadow-[0_0_12px_rgba(245,158,11,0.3)] transition-all"
+          >
+            <span>Get URU</span>
+            <span>&darr;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main id="top" class="flex-grow z-10 relative">
+      <slot />
+    </main>
+
+    <!-- URU Specialized Footer -->
+    <footer class="z-10 relative bg-[#06080e] border-t border-white/5 py-12 px-4 sm:px-6 text-xs text-slate-400 font-mono">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-white font-bold tracking-wider text-sm">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>SUMATRA SINGULARITY</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed text-[11px]">
+              The next-generation universal systems archiving paradigm. Built with 100% memory-safe Rust, zero-allocation C99, and post-quantum lattice security.
+            </p>
+            <div class="text-[11px] text-slate-500">
+              Showcase: <span class="text-slate-300">uru.sumatrasys.com</span>
+            </div>
+          </div>
+
+          <div>
+            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Core Architecture</h5>
+            <ul class="space-y-2 text-[11px]">
+              <li><a href="#triad" class="hover:text-amber-300 transition-colors">URU Utility Engine</a></li>
+              <li><a href="#triad" class="hover:text-amber-300 transition-colors">ZUR Container Standard (.zur)</a></li>
+              <li><a href="#benchmarks" class="hover:text-amber-300 transition-colors">DungBeetle26 Corpus</a></li>
+              <li><a href="#terminal" class="hover:text-amber-300 transition-colors">Live Virtual Mount (VFS)</a></li>
+              <li><a href="#benchmarks" class="hover:text-amber-300 transition-colors">WAF=1.00 Flash Preservation</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Research & Specs</h5>
+            <ul class="space-y-2 text-[11px]">
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/ZUR_CONTAINER_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ZUR Spec Draft 4</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/CRYPTOGRAPHIC_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ML-KEM-1024 Security</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">JOSS Software Paper</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper_triage_fast.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">FAST Storage Triage</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper_bitshuffle_mlkem.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">IEEE DCC Bitshuffle</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Community & Code</h5>
+            <ul class="space-y-2 text-[11px]">
+              <li><a href="https://github.com/sumatrasys/ZUR-URU" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub Repository</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/releases" target="_blank" rel="noopener" class="hover:text-white transition-colors">All Release Artifacts</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/issues" target="_blank" rel="noopener" class="hover:text-white transition-colors">Issue Tracker</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/discussions" target="_blank" rel="noopener" class="hover:text-white transition-colors">Discussions</a></li>
+              <li><a href="https://github.com/sponsors/saleesh4u" target="_blank" rel="noopener" class="hover:text-rose-400 transition-colors">GitHub Sponsors ❤️</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+          <div>
+            Project Architect: <strong class="text-slate-300">Saleesh</strong> (<a href="https://github.com/saleesh4u" target="_blank" rel="noopener" class="text-amber-400 hover:underline">github.com/saleesh4u</a>, ORCID: <a href="https://orcid.org/0009-0009-5026-0306" target="_blank" rel="noopener" class="text-amber-400 hover:underline">0009-0009-5026-0306</a>) • Studio: <a href="https://sumatrasys.com" class="text-slate-300 hover:underline">Sumatra Singularity</a><br/>
+            &copy; 2026 Saleesh &amp; Sumatra Singularity. Dual-Licensed under Apache-2.0 &amp; GPL-3.0.
+          </div>
+          <div class="text-slate-600">
+            FastCDC &bull; BLAKE3 &bull; Zstandard &bull; Cauchy Reed-Solomon &bull; ML-KEM-1024
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Background Particle Simulation Script -->
+    <script is:inline>
+      function setTheme(theme) {
+        if (theme === 'sky') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      }
+
+      // Minimalistic vector particle background
+      (function() {
+        const canvas = document.getElementById('bg-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        const particles = [];
+        const count = 35;
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            radius: Math.random() * 1.5 + 0.5
+          });
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
+
+          for (let i = 0; i < count; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = w;
+            if (p.x > w) p.x = 0;
+            if (p.y < 0) p.y = h;
+            if (p.y > h) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let j = i + 1; j < count; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>

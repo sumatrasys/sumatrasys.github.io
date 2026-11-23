@@ -1,0 +1,161 @@
+---
+// Hero.astro
+---
+<section class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 px-4 sm:px-6 overflow-hidden">
+  <div class="max-w-7xl mx-auto space-y-6 text-center sm:text-left">
+    <!-- Top Showcase Badge -->
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-mono">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>SUITE RELEASE v0.4.2-beta1</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300">
+        <span>ZUR SPEC: v0.8.3-beta.1</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+        <span>DUNGBEETLE26: v0.7.1</span>
+      </span>
+    </div>
+
+    <!-- Main Headline -->
+    <div class="space-y-3">
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        Next-Generation Storage &amp; Archiving.<br/>
+        <span class="bg-gradient-to-r from-amber-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          Hardware-Saturating &amp; Quantum-Safe.
+        </span>
+      </h1>
+      <p class="text-sm sm:text-base lg:text-lg text-slate-300 max-w-3xl leading-relaxed">
+        The unified triad replacing legacy 1990s archivers: <strong>URU</strong> (Safe-Rust Engine &amp; Desktop GUI),
+        <strong>ZUR</strong> (Content-Addressed Two-Tier Merkle Container), and <strong>DungBeetle26</strong> (20.1 GB Canonical Empirical Corpus).
+      </p>
+    </div>
+
+    <!-- CTA Buttons & Command Preview -->
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
+      <a
+        href="#downloads"
+        class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-xs sm:text-sm font-mono shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-all flex items-center gap-2"
+      >
+        <span>&darr;</span>
+        <span>Download Release Packages</span>
+      </a>
+
+      <a
+        href="#terminal"
+        class="px-5 py-2.5 rounded-lg bg-[#141824] hover:bg-[#1c2233] text-white border border-white/10 text-xs sm:text-sm font-mono transition-all flex items-center gap-2"
+      >
+        <span>&gt;_</span>
+        <span>Interactive Cockpit Simulator</span>
+      </a>
+
+      <a
+        href="https://github.com/sponsors/saleesh4u"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-5 py-2.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-mono transition-all flex items-center gap-2"
+      >
+        <span>&hearts;</span>
+        <span>GitHub Sponsors</span>
+      </a>
+    </div>
+
+    <!-- Smart OS Detection & Quick Install Cards Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4">
+      <!-- Left: Smart OS Auto-Detector Card (8 cols) -->
+      <div id="smart-card" class="lg:col-span-7 bg-[#101420]/90 border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+        <div class="space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Detected Architecture &amp; Operating System</span>
+          </div>
+          <div id="detected-os-name" class="text-base sm:text-lg font-bold text-white">
+            Detecting client platform...
+          </div>
+          <div id="detected-os-meta" class="text-xs text-slate-400 font-mono">
+            Scanning user agent parameters...
+          </div>
+        </div>
+
+        <a
+          id="detected-download-btn"
+          href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe"
+          class="flex-shrink-0 w-full sm:w-auto px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-semibold text-xs font-mono transition-all text-center"
+        >
+          Download Package &darr;
+        </a>
+      </div>
+
+      <!-- Right: Headless Quick Install Snippet (5 cols) -->
+      <div class="lg:col-span-5 bg-[#0b0e17] border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span class="uppercase tracking-wider">Quick Install (CLI Engine)</span>
+          <span class="text-slate-500">Bash / Sh</span>
+        </div>
+        <div class="bg-[#06080e] p-2.5 rounded border border-white/5 font-mono text-xs text-amber-300 overflow-x-auto select-all flex items-center justify-between gap-2">
+          <code>curl -fsSL https://uru.sumatrasys.com/install.sh | sh</code>
+          <button
+            onclick="navigator.clipboard.writeText('curl -fsSL https://uru.sumatrasys.com/install.sh | sh'); alert('Command copied to clipboard!');"
+            class="text-[10px] text-slate-400 hover:text-white px-2 py-0.5 rounded bg-white/5 border border-white/10 transition-colors flex-shrink-0"
+            title="Copy command"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client-side Smart OS Detection Script -->
+<script is:inline>
+  (function() {
+    const ua = navigator.userAgent;
+    let name = "Windows 11 / 10 (x86-64)";
+    let meta = "Recommended: Official InnoSetup Installer (Shell Extensions + Fluent GUI v0.4.2-beta1)";
+    let url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe";
+    let btnText = "Download Installer (.exe)";
+
+    if (/Macintosh|Mac OS X/i.test(ua)) {
+      if (/ARM|Apple/i.test(navigator.platform) || (navigator.userAgentData && navigator.userAgentData.architecture === "arm")) {
+        name = "macOS (Apple Silicon M1/M2/M3/M4)";
+        meta = "Recommended: Native Apple Silicon Uru.app GUI Bundle v0.4.2-beta1";
+        url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-macos-arm64-gui.tar.gz";
+        btnText = "Download macOS App (.tar.gz)";
+      } else {
+        name = "macOS (Intel x86_64)";
+        meta = "Recommended: Native Intel Mac Uru.app GUI Bundle v0.4.2-beta1";
+        url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-macos-x86_64-gui.tar.gz";
+        btnText = "Download macOS App (.tar.gz)";
+      }
+    } else if (/Linux/i.test(ua)) {
+      if (/Ubuntu|Debian|Pop|Mint/i.test(ua)) {
+        name = "Linux (Debian / Ubuntu / Mint)";
+        meta = "Recommended: Native DEB Package or Universal Standalone AppImage";
+        url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli_0.4.2~beta1_amd64.deb";
+        btnText = "Download .deb Package";
+      } else {
+        name = "Linux (Universal x86_64)";
+        meta = "Recommended: One-Click Standalone AppImage (Embedded GUI & CLI)";
+        url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-linux-x86_64.AppImage";
+        btnText = "Download AppImage";
+      }
+    } else if (/Windows/i.test(ua) && /ARM64|WOA/i.test(ua)) {
+      name = "Windows on ARM (Snapdragon X Elite / ARM64)";
+      meta = "Recommended: Native Windows 11 ARM64 InnoSetup Installer";
+      url = "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-arm64-setup.exe";
+      btnText = "Download ARM64 Installer";
+    }
+
+    const nameEl = document.getElementById("detected-os-name");
+    const metaEl = document.getElementById("detected-os-meta");
+    const btnEl = document.getElementById("detected-download-btn");
+
+    if (nameEl) nameEl.textContent = name;
+    if (metaEl) metaEl.textContent = meta;
+    if (btnEl) {
+      btnEl.href = url;
+      btnEl.textContent = btnText;
+    }
+  })();
+</script>

@@ -7,8 +7,10 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:parent": "npm run dev --workspace=@sumatra/parent",
     "build": "npm run build --workspaces --if-present",
-    "build:parent": "npm run build --workspace=@sumatra/parent"
+    "build:parent": "npm run build --workspace=@sumatra/parent",
+    "build:uru": "npm run build --workspace=@sumatra/uru",
+    "dev:parent": "npm run dev --workspace=@sumatra/parent",
+    "dev:uru": "npm run dev --workspace=@sumatra/uru"
   }
 }

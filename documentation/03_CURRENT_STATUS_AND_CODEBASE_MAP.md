@@ -18,7 +18,22 @@ The parent website (`sumatrasys.com`) has been built out across all 6 core route
 * **Robots:** `apps/parent/public/robots.txt` points directly to `https://sumatrasys.com/sitemap-index.xml`.
 * **AI Readiness:** `apps/parent/public/llms.txt` provides clean markdown specifications of the studio and product lines for AI coding tools.
 * **CNAME:** `apps/parent/public/CNAME` contains `sumatrasys.com`.
-* **Subdomain Scaffolds:** `apps/uru`, `apps/borneo`, and `apps/bonaire` have valid Astro setups and compile to their own `dist/` targets.
+### Subdomain Status: URU (`apps/uru` — `uru.sumatrasys.com`)
+* **Status:** ✅ Complete Production Subdomain Portal.
+* **Component Architecture:**
+  - `Hero.astro`: Headline, badging, smart OS detection, quick install snippet.
+  - `AdvisoryBanner.astro`: Pre-1.0 beta warning, zero-telemetry guarantee, 3-2-1 backup hygiene advisory.
+  - `TriadPillars.astro`: Deep architecture breakdown of URU Engine (Pillar 1), ZUR Container (Pillar 2), and DungBeetle26 (Pillar 3).
+  - `TerminalSimulator.astro`: 5 interactive simulated terminal operations (`uru a`, `uru mount`, `uru scrub`, `uru diff`, `uru bench`).
+  - `BenchmarkMatrix.astro`: Tier 1 Basic (982.9 MB), Tier 2 Standard (8.86 GB), and Flash SSD Longevity (WAF=1.00) matrices.
+  - `FileInspector.astro`: In-browser client-side magic-byte header inspection, real-time SHA-256 calculation via Web Crypto API, and FastCDC boundary simulation.
+  - `ContainerSpec.astro`: 64-byte binary header anatomy, Little-Endian layout, Cauchy Reed-Solomon parity stripes, and ML-KEM-1024 quantum seal.
+  - `CryptoVerification.astro`: Verification commands for SHA-256 checksums, Sigstore Cosign attestations, and official GPG/PGP signatures.
+  - `DownloadSelector.astro`: 3-stage cascading download picker (OS -> Arch -> Package) with live hash copying, install command previews, and direct download cards.
+  - `CommunityCall.astro`: Open call for Linux (Slint) & macOS (Cocoa) GUI developers, plus GitHub Sponsors support.
+  - `DownloadPersonaModal.astro`: Frictionless pre-download persona and context selection modal (saved to localStorage with direct bypass option).
+* **CNAME:** `apps/uru/public/CNAME` configured for `uru.sumatrasys.com`.
+* **Build Script:** `npm run build:uru` builds static output to `apps/uru/dist/` with sitemap.
 
 ---
 

@@ -1,52 +1,52 @@
 ---
-import EcosystemTopBar from '../../../../packages/ui/src/components/EcosystemTopBar.astro';
-import GlobalFooter from '../../../../packages/ui/src/components/GlobalFooter.astro';
-import '../../../../packages/ui/src/tokens.css';
+import UruLayout from '../layouts/UruLayout.astro';
+import AdvisoryBanner from '../components/AdvisoryBanner.astro';
+import Hero from '../components/Hero.astro';
+import TriadPillars from '../components/TriadPillars.astro';
+import TerminalSimulator from '../components/TerminalSimulator.astro';
+import BenchmarkMatrix from '../components/BenchmarkMatrix.astro';
+import FileInspector from '../components/FileInspector.astro';
+import ContainerSpec from '../components/ContainerSpec.astro';
+import CryptoVerification from '../components/CryptoVerification.astro';
+import DownloadSelector from '../components/DownloadSelector.astro';
+import CommunityCall from '../components/CommunityCall.astro';
+import DownloadPersonaModal from '../components/DownloadPersonaModal.astro';
 ---
 
-<!doctype html>
-<html lang="en-GB" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>URU | High-Integrity Archiving & File Management</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-      body { background-color: #090A0F; color: #E2E8F0; font-family: 'Space Grotesk', sans-serif; }
-      .font-mono { font-family: 'JetBrains Mono', monospace; }
-    </style>
-  </head>
-  <body class="min-h-screen flex flex-col">
-    <EcosystemTopBar currentSite="uru" />
+<UruLayout
+  title="ZUR-URU — Universal Systems Archiving, ZUR Container & Next-Gen Storage Paradigm"
+  description="Hardware-saturating systems archiver (URU), content-defined deduplicated container (ZUR), and canonical 20.1 GB empirical benchmark corpus (DungBeetle26). Features FastCDC, WAF=1.0 flash endurance, post-quantum ML-KEM-1024, and driverless virtual filesystem mounting."
+>
+  <!-- Public Beta Advisory & Data Hygiene Notice -->
+  <AdvisoryBanner />
 
-    <main class="flex-grow py-24 px-6 sm:px-8 max-w-4xl mx-auto text-center space-y-8 flex flex-col justify-center items-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-        <span>UNDER ACTIVE DEVELOPMENT · PREVIEW SCAFFOLD</span>
-      </div>
+  <!-- Hero Section with Smart OS Detection & CLI Pill -->
+  <Hero />
 
-      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white">
-        URU <span class="text-amber-400 font-mono text-3xl">.ur / ZUR</span>
-      </h1>
+  <!-- Architectural Triad: URU Engine, ZUR Container, DungBeetle26 -->
+  <TriadPillars />
 
-      <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
-        Next-generation deterministic archival formats, bit-rot defense, and high-integrity storage utilities engineered for multi-decade digital preservation.
-      </p>
+  <!-- Interactive Terminal Cockpit Simulator (5 tabs) -->
+  <TerminalSimulator />
 
-      <div class="p-6 rounded-xl bg-[#11131C] border border-white/5 font-mono text-xs text-left max-w-md w-full space-y-2">
-        <div class="text-slate-500 text-[11px] uppercase tracking-wider">Quick Install (Preview)</div>
-        <div class="bg-[#090A0F] p-3 rounded text-amber-300 border border-white/5">
-          curl -fsSL https://uru.sumatrasys.com/install.sh | sh
-        </div>
-      </div>
+  <!-- Empirical Benchmarks: Tier 1, Tier 2, WAF Flash Longevity -->
+  <BenchmarkMatrix />
 
-      <div class="flex items-center gap-4 pt-4 font-mono text-xs">
-        <a href="https://sumatrasys.com" class="text-cyan-400 hover:underline">&larr; Return to Sumatra Parent Hub</a>
-        <span class="text-slate-600">|</span>
-        <a href="https://github.com/sumatrasys" class="text-slate-400 hover:text-white">Watch Repository</a>
-      </div>
-    </main>
+  <!-- In-Browser Forensic File & Cryptographic Inspector -->
+  <FileInspector />
 
-    <GlobalFooter />
-  </body>
-</html>
+  <!-- ZUR Binary Container Specification & Header Anatomy -->
+  <ContainerSpec />
+
+  <!-- Cryptographic Attestation & Verification (SHA-256, Cosign, PGP) -->
+  <CryptoVerification />
+
+  <!-- 3-Stage Cascading Package Selector & Direct Release Catalog -->
+  <DownloadSelector />
+
+  <!-- Community Call for Linux/macOS GUIs & GitHub Sponsors -->
+  <CommunityCall />
+
+  <!-- Optional Pre-Download Persona & Context Survey Modal -->
+  <DownloadPersonaModal />
+</UruLayout>

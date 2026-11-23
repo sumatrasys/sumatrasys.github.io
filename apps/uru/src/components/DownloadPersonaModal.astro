@@ -1,0 +1,120 @@
+---
+// DownloadPersonaModal.astro
+---
+<div id="persona-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div class="bg-[#0f131f] border border-white/15 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
+    <button
+      onclick="closePersonaModal()"
+      class="absolute top-4 right-4 text-slate-400 hover:text-white font-mono text-sm p-1 rounded hover:bg-white/5"
+      aria-label="Close Modal"
+    >
+      ✕
+    </button>
+
+    <div class="space-y-1">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-mono">
+        <span>OPTIONAL EVALUATION CONTEXT</span>
+      </div>
+      <h3 class="text-lg font-bold text-white">How will you be evaluating URU?</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Help our open-source research prioritize optimization profiles for future releases. Your choice is saved locally (zero analytics or trackers).
+      </p>
+    </div>
+
+    <!-- Context Choices -->
+    <div class="space-y-2 font-mono text-xs">
+      <label class="flex items-center gap-3 p-3 rounded-lg bg-[#080b12] border border-white/5 hover:border-amber-500/40 cursor-pointer transition-colors">
+        <input type="radio" name="uru-persona" value="personal" checked class="text-amber-500 focus:ring-0" />
+        <div>
+          <div class="text-white font-semibold">Personal Archiving &amp; Backups</div>
+          <div class="text-slate-500 text-[11px]">Replacing 7-Zip/WinRAR for multi-gigabyte personal drives</div>
+        </div>
+      </label>
+
+      <label class="flex items-center gap-3 p-3 rounded-lg bg-[#080b12] border border-white/5 hover:border-amber-500/40 cursor-pointer transition-colors">
+        <input type="radio" name="uru-persona" value="devops" class="text-amber-500 focus:ring-0" />
+        <div>
+          <div class="text-white font-semibold">DevOps &amp; CI/CD Pipelines</div>
+          <div class="text-slate-500 text-[11px]">CruftScanner, fast build artifact caching, and semantic diffing</div>
+        </div>
+      </label>
+
+      <label class="flex items-center gap-3 p-3 rounded-lg bg-[#080b12] border border-white/5 hover:border-amber-500/40 cursor-pointer transition-colors">
+        <input type="radio" name="uru-persona" value="enterprise" class="text-amber-500 focus:ring-0" />
+        <div>
+          <div class="text-white font-semibold">Enterprise NVMe Flash Preservation</div>
+          <div class="text-slate-500 text-[11px]">WAF = 1.00 zero-spooling storage and Reed-Solomon self-healing</div>
+        </div>
+      </label>
+
+      <label class="flex items-center gap-3 p-3 rounded-lg bg-[#080b12] border border-white/5 hover:border-amber-500/40 cursor-pointer transition-colors">
+        <input type="radio" name="uru-persona" value="research" class="text-amber-500 focus:ring-0" />
+        <div>
+          <div class="text-white font-semibold">Systems Research &amp; Benchmarks</div>
+          <div class="text-slate-500 text-[11px]">DungBeetle26 empirical evaluation and post-quantum cryptography</div>
+        </div>
+      </label>
+    </div>
+
+    <!-- Modal Actions -->
+    <div class="flex items-center justify-between gap-3 pt-2 font-mono text-xs">
+      <button
+        onclick="confirmAndDownload()"
+        class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-center transition-all shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+      >
+        Proceed to Download &darr;
+      </button>
+      <button
+        onclick="skipAndDownload()"
+        class="py-2.5 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors flex-shrink-0"
+      >
+        Direct Skip
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  let pendingDownloadUrl = "";
+
+  function openPersonaModal(url) {
+    pendingDownloadUrl = url || "https://github.com/sumatrasys/ZUR-URU/releases";
+    // Check if user already submitted context
+    if (localStorage.getItem('uru_context_selected')) {
+      window.location.href = pendingDownloadUrl;
+      return;
+    }
+    const modal = document.getElementById('persona-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closePersonaModal() {
+    const modal = document.getElementById('persona-modal');
+    if (modal) {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  }
+
+  function confirmAndDownload() {
+    const selected = document.querySelector('input[name="uru-persona"]:checked');
+    if (selected) {
+      localStorage.setItem('uru_context_selected', selected.value);
+    }
+    closePersonaModal();
+    if (pendingDownloadUrl) {
+      window.location.href = pendingDownloadUrl;
+    }
+  }
+
+  function skipAndDownload() {
+    localStorage.setItem('uru_context_selected', 'skipped');
+    closePersonaModal();
+    if (pendingDownloadUrl) {
+      window.location.href = pendingDownloadUrl;
+    }
+  }
+</script>

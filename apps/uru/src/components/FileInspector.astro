@@ -1,0 +1,251 @@
+---
+// FileInspector.astro
+---
+<section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-[#0a0d16]" id="inspector">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <div class="text-center sm:text-left space-y-2">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>CLIENT-SIDE FORENSIC TOOL</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        In-Browser Header &amp; Cryptographic Inspector
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+        Inspect magic-byte headers, verify SHA-256 integrity digests, and simulate FastCDC content-defined boundaries. Runs 100% locally in your browser sandbox &mdash; zero bytes ever leave your machine.
+      </p>
+    </div>
+
+    <!-- Drop Zone & Inspector Box -->
+    <div class="bg-[#0f1422] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5 shadow-2xl">
+      <!-- File Drop Area -->
+      <div
+        id="drop-area"
+        class="border-2 border-dashed border-white/15 hover:border-amber-400/50 rounded-xl p-6 sm:p-8 text-center transition-all cursor-pointer bg-[#0a0d17]/60 group"
+      >
+        <input type="file" id="file-input" class="hidden" />
+        <div class="space-y-2">
+          <div class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform text-amber-400">📂</div>
+          <div class="text-sm font-semibold text-white">
+            Drag &amp; drop any file here, or <span class="text-amber-400 underline">browse locally</span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400">
+            Supports any file: archives (.zur, .zip, .7z, .tar), binaries (.exe, ELF), SQLite, or media. 100% client-side privacy.
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Sample Buttons for Instant Testing -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <span class="text-slate-500 text-[11px]">Or simulate sample format headers:</span>
+        <button
+          onclick="simulateSample('zur')"
+          class="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors"
+        >
+          Sample: ZUR Container (.zur)
+        </button>
+        <button
+          onclick="simulateSample('zip')"
+          class="px-2.5 py-1 rounded bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 transition-colors"
+        >
+          Sample: Standard ZIP (.zip)
+        </button>
+        <button
+          onclick="simulateSample('elf')"
+          class="px-2.5 py-1 rounded bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 transition-colors"
+        >
+          Sample: Linux ELF64 Binary
+        </button>
+      </div>
+
+      <!-- Results Display Grid (Hidden until file selected or sample simulated) -->
+      <div id="inspector-results" class="space-y-4 pt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-[#080b12] border border-white/5 rounded-lg p-3 space-y-1">
+            <span class="text-[10px] uppercase font-mono text-slate-500">Target File Name</span>
+            <div id="res-target-name" class="text-xs font-mono font-bold text-white truncate">None Selected</div>
+          </div>
+          <div class="bg-[#080b12] border border-white/5 rounded-lg p-3 space-y-1">
+            <span class="text-[10px] uppercase font-mono text-slate-500">Payload Size</span>
+            <div id="res-target-size" class="text-xs font-mono font-bold text-amber-300">0 Bytes</div>
+          </div>
+          <div class="bg-[#080b12] border border-white/5 rounded-lg p-3 space-y-1">
+            <span class="text-[10px] uppercase font-mono text-slate-500">Identified Container Format</span>
+            <div id="res-target-format" class="text-xs font-mono font-bold text-sky-300">Awaiting Analysis</div>
+          </div>
+          <div class="bg-[#080b12] border border-white/5 rounded-lg p-3 space-y-1">
+            <span class="text-[10px] uppercase font-mono text-slate-500">FastCDC Slicing Estimate</span>
+            <div id="res-target-chunks" class="text-xs font-mono font-bold text-emerald-400">Pending</div>
+          </div>
+        </div>
+
+        <!-- Magic Bytes Hex & ASCII Dump -->
+        <div class="bg-[#06080e] border border-white/10 rounded-lg p-4 font-mono text-xs space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
+            <span>First 16 Magic Header Bytes (Hex / ASCII)</span>
+            <span class="text-amber-400">Offset: 0x00000000 &mdash; 0x0000000F</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-300">
+            <div class="bg-black/50 p-2.5 rounded border border-white/5 overflow-x-auto text-amber-300" id="hex-dump">
+              00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            </div>
+            <div class="bg-black/50 p-2.5 rounded border border-white/5 overflow-x-auto text-slate-400" id="ascii-dump">
+              ................
+            </div>
+          </div>
+        </div>
+
+        <!-- Computed SHA-256 Digest -->
+        <div class="bg-[#06080e] border border-white/10 rounded-lg p-3.5 font-mono text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-slate-500">WebCrypto Calculated SHA-256 Digest:</span>
+            <div id="res-target-sha" class="text-amber-300 font-bold break-all text-[11px]">
+              e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+            </div>
+          </div>
+          <button
+            id="btn-copy-digest"
+            onclick="copyDigest()"
+            class="flex-shrink-0 px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs transition-colors flex items-center gap-1.5"
+          >
+            <span>📋</span>
+            <span>Copy Hash</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const dropArea = document.getElementById('drop-area');
+  const fileInput = document.getElementById('file-input');
+
+  if (dropArea && fileInput) {
+    dropArea.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.add('border-amber-400');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('border-amber-400');
+      }, false);
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      if (files.length > 0) handleFile(files[0]);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) handleFile(fileInput.files[0]);
+    });
+  }
+
+  async function handleFile(file) {
+    document.getElementById('res-target-name').textContent = file.name;
+    document.getElementById('res-target-size').textContent = formatBytes(file.size);
+
+    // Read first 16 bytes for magic analysis
+    const slice = file.slice(0, 16);
+    const arrayBuffer = await slice.arrayBuffer();
+    const bytes = new Uint8Array(arrayBuffer);
+
+    // Compute hex and ascii dump
+    let hex = "";
+    let ascii = "";
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      hex += b.toString(16).padStart(2, '0').toUpperCase() + " ";
+      ascii += (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".";
+    }
+    document.getElementById('hex-dump').textContent = hex.trim();
+    document.getElementById('ascii-dump').textContent = ascii;
+
+    // Detect format
+    const format = identifyFormat(bytes, file.name);
+    document.getElementById('res-target-format').textContent = format;
+
+    // FastCDC chunking estimate
+    const estimatedChunks = Math.max(1, Math.round(file.size / (64 * 1024)));
+    document.getElementById('res-target-chunks').textContent = `~${estimatedChunks} Chunks (64 KiB Target)`;
+
+    // Compute full SHA-256 via WebCrypto API
+    try {
+      const fullBuffer = await file.arrayBuffer();
+      const hashBuffer = await crypto.subtle.digest('SHA-256', fullBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      document.getElementById('res-target-sha').textContent = hashHex;
+    } catch (err) {
+      document.getElementById('res-target-sha').textContent = "File too large for inline WebCrypto RAM buffer";
+    }
+  }
+
+  function identifyFormat(bytes, filename) {
+    if (bytes[0] === 0x5A && bytes[1] === 0x55 && bytes[2] === 0x52) return "ZUR Content-Addressed Container (.zur)";
+    if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) return "Standard ZIP Archive (.zip)";
+    if (bytes[0] === 0x37 && bytes[1] === 0x7A && bytes[2] === 0xBC && bytes[3] === 0xAF) return "7-Zip Container (.7z)";
+    if (bytes[0] === 0x52 && bytes[1] === 0x61 && bytes[2] === 0x72 && bytes[3] === 0x21) return "RAR Compressed Archive (.rar)";
+    if (bytes[0] === 0x1F && bytes[1] === 0x8B) return "GZIP Compressed Stream (.gz)";
+    if (bytes[0] === 0x7F && bytes[1] === 0x45 && bytes[2] === 0x4C && bytes[3] === 0x46) return "Linux ELF Executable / Shared Object";
+    if (bytes[0] === 0x4D && bytes[1] === 0x5A) return "Windows Portable Executable (PE32 / .exe)";
+    if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return "PDF Document (.pdf)";
+    if (bytes[0] === 0x53 && bytes[1] === 0x51 && bytes[2] === 0x4C && bytes[3] === 0x69) return "SQLite 3 Database (.db)";
+    if (bytes[0] === 0x28 && bytes[1] === 0xB5 && bytes[2] === 0x2F && bytes[3] === 0xFD) return "Zstandard Compressed Frame (.zst)";
+    return "Generic Binary / Unindexed Stream";
+  }
+
+  function simulateSample(type) {
+    if (type === 'zur') {
+      document.getElementById('res-target-name').textContent = "dungbeetle26_tier2_standard_v0.7.1.zur";
+      document.getElementById('res-target-size').textContent = "921.4 MB (966,164,480 Bytes)";
+      document.getElementById('res-target-format').textContent = "ZUR Merkle Container v0.8.3 (FastCDC + Reed-Solomon)";
+      document.getElementById('res-target-chunks').textContent = "14,740 Macro-Chunks (WAF=1.00)";
+      document.getElementById('hex-dump').textContent = "5A 55 52 01 08 03 00 00 A4 7F 12 00 00 40 00 00";
+      document.getElementById('ascii-dump').textContent = "ZUR.....~......";
+      document.getElementById('res-target-sha').textContent = "c670401634c88c9ff53fbb833d84b13cda69d62e86e7568f22b5f017d305e191";
+    } else if (type === 'zip') {
+      document.getElementById('res-target-name').textContent = "dungbeetle26_tier1_basic_v0.7.1.zip";
+      document.getElementById('res-target-size').textContent = "157.2 MB (164,835,328 Bytes)";
+      document.getElementById('res-target-format').textContent = "Standard ZIP Archive (Deflate / Store)";
+      document.getElementById('res-target-chunks').textContent = "2,514 Chunks (Legacy Static Stream)";
+      document.getElementById('hex-dump').textContent = "50 4B 03 04 14 00 00 00 08 00 5A 7B 4E 58 00 00";
+      document.getElementById('ascii-dump').textContent = "PK........Z{NX..";
+      document.getElementById('res-target-sha').textContent = "46aa7e930e04942816a45769fea107dfd21a0e3b4c6a3c103dd1f90ade20ff02";
+    } else if (type === 'elf') {
+      document.getElementById('res-target-name').textContent = "bin/uru (x86_64)";
+      document.getElementById('res-target-size').textContent = "9.8 MB (10,276,048 Bytes)";
+      document.getElementById('res-target-format').textContent = "ELF 64-bit LSB pie executable, x86-64";
+      document.getElementById('res-target-chunks').textContent = "156 Chunks (SIMD AVX-512 Enabled)";
+      document.getElementById('hex-dump').textContent = "7F 45 4C 46 02 01 01 00 00 00 00 00 00 00 00 00";
+      document.getElementById('ascii-dump').textContent = ".ELF............";
+      document.getElementById('res-target-sha').textContent = "ecfcee4ee893a39e47763215cd1b4ff484879fcee8377e4a3c72dfd34e4256f9";
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function copyDigest() {
+    const text = document.getElementById('res-target-sha').textContent.trim();
+    navigator.clipboard.writeText(text);
+    const btn = document.getElementById('btn-copy-digest');
+    btn.innerHTML = '<span>✔</span><span>Copied!</span>';
+    setTimeout(() => {
+      btn.innerHTML = '<span>📋</span><span>Copy Hash</span>';
+    }, 2000);
+  }
+</script>

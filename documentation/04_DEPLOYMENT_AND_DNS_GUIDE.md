@@ -59,9 +59,16 @@ The repository includes a ready-to-run GitHub Actions workflow at [`.github/work
 4. **Artifact:** Uploads `apps/parent/dist` to GitHub Pages via `actions/upload-pages-artifact@v3`.
 5. **Publish:** Releases the site via `actions/deploy-pages@v4`.
 
-### Repository Configuration in GitHub
-To activate the deployment:
-1. Go to your GitHub repository **Settings &rarr; Pages**.
-2. Set **Build and deployment &rarr; Source** to **GitHub Actions**.
-3. Set **Custom domain** to `sumatrasys.com`.
-4. Once DNS verifies, enable **Enforce HTTPS** (free Let's Encrypt certificate).
+### Subdomain Deployment Mechanics (`uru.sumatrasys.com`)
+Because GitHub Pages enforces a strict **one custom domain per repository** limit:
+1. **Parent Site (`sumatrasys.com`):** Configured on the primary organization repo (`sumatrasys/sumatrasys.github.io` or `sumatrasys/sumatra-web`).
+2. **Subdomain Site (`uru.sumatrasys.com`):** Configured on the companion project repo (`sumatrasys/ZUR-URU`).
+   * In `sumatrasys/ZUR-URU` &rarr; **Settings &rarr; Pages**:
+     - Source: Deploy from branch `gh-pages` / `/ (root)`.
+     - Custom domain: `uru.sumatrasys.com`.
+     - Enforce HTTPS: Enabled.
+   * In DNS (Spaceship):
+     - Host: `uru` &rarr; CNAME `sumatrasys.github.io.`
+   * In Monorepo:
+     - `npm run build:uru` builds static output to `apps/uru/dist/` (including `apps/uru/dist/CNAME` with `uru.sumatrasys.com`).
+     - A simple GitHub Actions deploy step can push `apps/uru/dist` to the `gh-pages` branch of `sumatrasys/ZUR-URU`.
