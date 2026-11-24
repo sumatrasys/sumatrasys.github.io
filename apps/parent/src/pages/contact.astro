@@ -2,221 +2,188 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Contact &amp; Triage Desk" description="Privacy-preserving contact form and bug reporting triage router for Sumatra Singularity." currentRoute="/contact">
+<Layout title="Contact &amp; Triage Desk" description="Official communication and support routing gateway for Sumatra Singularity. All communications and issue triage are routed via GitHub." currentRoute="/contact">
   <div class="py-10 px-4 sm:px-8 max-w-4xl mx-auto space-y-8">
     <!-- Header -->
     <div class="space-y-2">
       <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Communication &amp; Triage</div>
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">Contact &amp; Support Router</h1>
       <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-sans max-w-2xl">
-        To ensure prompt handling, our triage system directs software bug reports to dedicated repository issue trackers, while keeping corporate, research, and enterprise communications privacy-shielded.
+        All official communications, technical inquiries, research collaborations, bug reports, and security disclosures for Sumatra Singularity are routed directly through our open-source organization on GitHub.
       </p>
     </div>
 
-    <!-- Triage Selection Tabs -->
-    <div class="p-6 rounded-2xl bg-[#11131C] border border-white/10 space-y-6">
-      <div class="space-y-2">
-        <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider">
-          Step 1: Select Inquiry Category
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            id="tab-product-bugs"
-            class="p-3.5 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
-          >
-            <span class="mt-0.5 w-2 h-2 rounded-full bg-cyan-400 flex-shrink-0"></span>
-            <span class="flex flex-col gap-0.5">
-              <span class="font-bold text-xs text-cyan-300">Software Bug / Feature Request</span>
-              <span class="text-slate-400 font-sans text-[11px]">Direct to URU, BORNEO, or BONAIRE trackers</span>
-            </span>
-          </button>
+    <!-- Official GitHub Organization Feature Banner -->
+    <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#121624] via-[#0e121e] to-[#090b12] border border-cyan-500/30 shadow-[0_0_35px_rgba(0,229,255,0.12)] relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-          <button
-            id="tab-corporate"
-            class="p-3.5 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
-          >
-            <span class="mt-0.5 w-2 h-2 rounded-full bg-slate-600 flex-shrink-0"></span>
-            <span class="flex flex-col gap-0.5">
-              <span class="font-bold text-xs text-slate-200">General / Academic / Enterprise</span>
-              <span class="text-slate-400 font-sans text-[11px]">Privacy-shielded direct studio transmission</span>
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <!-- View A: Product Issue Tracker Router -->
-      <div id="view-product-bugs" class="space-y-4 pt-3 border-t border-white/5">
-        <div class="space-y-1">
-          <h3 class="text-sm font-bold text-white">Select the Product Line:</h3>
-          <p class="text-xs text-slate-400 font-sans">
-            For fastest resolution, submit issues directly to the maintainer repositories on GitHub:
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
+        <div class="space-y-2 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono font-medium">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>Official Organization Gateway</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            github.com/sumatrasys
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-sans">
+            Connect directly with maintainers, participate in architectural discussions, track development roadmaps, and submit technical disclosures.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-          <a
-            href="https://github.com/sumatrasys/uru/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-4 rounded-xl bg-[#090A0F] border border-amber-500/30 hover:border-amber-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-amber-400/40"
-          >
-            <div class="text-amber-400 font-bold flex items-center justify-between text-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                <span>URU Tracker</span>
-              </div>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-            <p class="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Archival format bugs, header parser exceptions, or bit-rot validation errors.
-            </p>
-          </a>
+        <a
+          href="https://github.com/sumatrasys"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm font-mono shadow-[0_0_20px_rgba(0,229,255,0.25)] transition-all shrink-0 transform hover:-translate-y-0.5"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+          <span>Open GitHub Profile &rarr;</span>
+        </a>
+      </div>
+    </div>
 
-          <a
-            href="https://github.com/sumatrasys/borneo/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-4 rounded-xl bg-[#090A0F] border border-emerald-500/30 hover:border-emerald-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
-          >
-            <div class="text-emerald-400 font-bold flex items-center justify-between text-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>BORNEO Tracker</span>
-              </div>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-            <p class="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Transcoding pipeline crashes, codec performance, or DSP spectral artifacts.
-            </p>
-          </a>
-
-          <a
-            href="https://github.com/sumatrasys/bonaire/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-4 rounded-xl bg-[#090A0F] border border-indigo-500/30 hover:border-indigo-400 transition-all space-y-1.5 group focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
-          >
-            <div class="text-indigo-400 font-bold flex items-center justify-between text-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-                <span>BONAIRE Tracker</span>
-              </div>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-            <p class="text-slate-400 font-sans text-[11px] leading-relaxed">
-              ISO boot issues, hardware driver support, or kernel package regressions.
-            </p>
-          </a>
-        </div>
+    <!-- Categorized Routing Directory -->
+    <div class="space-y-4">
+      <div class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+        Direct Routing by Inquiry Type:
       </div>
 
-      <!-- View B: Privacy-Shielded Studio Contact Form -->
-      <div id="view-corporate" class="hidden space-y-4 pt-3 border-t border-white/5">
-        <div class="space-y-0.5">
-          <h3 class="text-sm font-bold text-white">Direct Studio Message</h3>
-          <p class="text-xs text-slate-400 font-sans">
-            Submissions are transmitted securely via privacy-safe relay without exposing contact addresses in code.
-          </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Route 1: Software Bugs & Features -->
+        <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 hover:border-amber-500/40 transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🐛</span>
+              <span class="text-[11px] font-mono text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Bug Reports</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Software Bugs &amp; Feature Requests</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Report archival bugs, codec regressions, CLI flags, and feature proposals directly to project issue trackers.
+            </p>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-white/5 font-mono text-xs">
+            <a
+              href="https://github.com/sumatrasys/ZUR-URU/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between text-slate-300 hover:text-amber-400 transition-colors py-1"
+            >
+              <span>• ZUR-URU Issue Tracker</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="https://github.com/sumatrasys/borneo/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between text-slate-300 hover:text-emerald-400 transition-colors py-1"
+            >
+              <span>• BORNEO Media Pipeline Tracker</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="https://github.com/sumatrasys/bonaire/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between text-slate-300 hover:text-indigo-400 transition-colors py-1"
+            >
+              <span>• BONAIRE OS Distro Tracker</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
         </div>
 
-        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4 font-mono text-xs">
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-          <input type="hidden" name="subject" value="[SUMATRASYS Inquiry] New Message from sumatrasys.com" />
-          <input type="hidden" name="from_name" value="Sumatra Web Contact Desk" />
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="space-y-1">
-              <label class="block text-slate-300">Your Name / Organisation</label>
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Ada Lovelace / Academic Lab"
-                class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
-              />
+        <!-- Route 2: General & Academic Inquiries -->
+        <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🏛️</span>
+              <span class="text-[11px] font-mono text-cyan-300 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">Community &amp; Labs</span>
             </div>
-            <div class="space-y-1">
-              <label class="block text-slate-300">Your Email (for response)</label>
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="ada@example.org"
-                class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
-              />
+            <h3 class="text-base font-bold text-white">General, Research &amp; Academic</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Inquire regarding research papers, ternary logic monographs, reproducible benchmark corpora, or academic collaboration.
+            </p>
+          </div>
+
+          <div class="pt-2 border-t border-white/5 font-mono text-xs">
+            <a
+              href="https://github.com/sumatrasys"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-semibold"
+            >
+              <span>Discuss on GitHub Organization</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Route 3: Responsible Security Disclosures -->
+        <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 hover:border-rose-500/40 transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🛡️</span>
+              <span class="text-[11px] font-mono text-rose-300 px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20">Security Advisory</span>
             </div>
+            <h3 class="text-base font-bold text-white">Security &amp; Cryptographic Disclosures</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Disclose vulnerabilities or cryptographic weaknesses responsibly via GitHub Private Vulnerability Reporting.
+            </p>
           </div>
 
-          <div class="space-y-1">
-            <label class="block text-slate-300">Inquiry Topic</label>
-            <select
-              name="category"
-              class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-slate-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+          <div class="pt-2 border-t border-white/5 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+            <a
+              href="https://github.com/sumatrasys"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-semibold"
             >
-              <option value="Research &amp; Monograph Preprint">Research &amp; Monograph Preprint Request</option>
-              <option value="Scientific Publishing &amp; Books">Scientific Publishing &amp; Books Review</option>
-              <option value="Enterprise / Industrial Collaboration">Enterprise / Industrial Systems Collaboration</option>
-              <option value="Biotech / Genomics Systems">Biotechnology / Genomics Pipeline Inquiry</option>
-              <option value="Logistics / ERP State Engine">Logistics / Autonomous ERP Inquiry</option>
-              <option value="Security Disclosure">Security &amp; Cryptographic Audit</option>
-              <option value="General Open-Source Feedback">General Open-Source Feedback</option>
-            </select>
+              <span>Submit Security Advisory</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="/security" class="text-slate-400 hover:text-white transition-colors text-[11px]">
+              View PGP Key &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Route 4: Maintainer & Sponsorship -->
+        <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 hover:border-purple-500/40 transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">❤️</span>
+              <span class="text-[11px] font-mono text-purple-300 px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/20">Direct Sponsorship</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Maintainer &amp; Studio Support</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Back non-corporate, independent systems engineering directly via GitHub Sponsors or connect with the lead architect.
+            </p>
           </div>
 
-          <div class="space-y-1">
-            <label class="block text-slate-300">Message</label>
-            <textarea
-              name="message"
-              rows="4"
-              required
-              placeholder="Outline your inquiry, research proposal, or system engineering specifications..."
-              class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-white placeholder-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all font-sans text-xs resize-y"
-            ></textarea>
-          </div>
-
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-[10px] text-slate-500 flex items-center gap-1">
-              <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
-              Zero tracking data saved
-            </span>
-            <button
-              type="submit"
-              class="px-5 py-2 rounded-lg font-semibold text-xs bg-cyan-400 hover:bg-cyan-300 text-[#090A0F] transition-all font-mono focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+          <div class="space-y-2 pt-2 border-t border-white/5 font-mono text-xs">
+            <a
+              href="https://github.com/sponsors/saleesh4u"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between text-rose-400 hover:text-rose-300 transition-colors py-1"
             >
-              Transmit Message &rarr;
-            </button>
+              <span>• GitHub Sponsors (Saleesh)</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="https://github.com/saleesh4u"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between text-slate-300 hover:text-white transition-colors py-1"
+            >
+              <span>• Maintainer Profile (saleesh4u)</span>
+              <span>&rarr;</span>
+            </a>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   </div>
-
-  <script>
-    const tabBugs = document.getElementById('tab-product-bugs');
-    const tabCorp = document.getElementById('tab-corporate');
-    const viewBugs = document.getElementById('view-product-bugs');
-    const viewCorp = document.getElementById('view-corporate');
-
-    const activeTabClass = 'p-3.5 rounded-xl text-left border bg-white/5 border-cyan-400/50 text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
-    const inactiveTabClass = 'p-3.5 rounded-xl text-left border bg-[#090A0F] border-white/5 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-start gap-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-400/40';
-
-    if (tabBugs && tabCorp && viewBugs && viewCorp) {
-      tabBugs.addEventListener('click', () => {
-        tabBugs.className = activeTabClass;
-        tabCorp.className = inactiveTabClass;
-        tabBugs.querySelector('span')?.classList.replace('bg-slate-600', 'bg-cyan-400');
-        tabCorp.querySelector('span')?.classList.replace('bg-cyan-400', 'bg-slate-600');
-        viewBugs.classList.remove('hidden');
-        viewCorp.classList.add('hidden');
-      });
-
-      tabCorp.addEventListener('click', () => {
-        tabCorp.className = activeTabClass;
-        tabBugs.className = inactiveTabClass;
-        viewCorp.classList.remove('hidden');
-        viewBugs.classList.add('hidden');
-      });
-    }
-  </script>
 </Layout>
