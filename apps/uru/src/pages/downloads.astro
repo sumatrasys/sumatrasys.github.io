@@ -1,0 +1,56 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+import DownloadSelector from '../components/DownloadSelector.astro';
+import CryptoVerification from '../components/CryptoVerification.astro';
+import DownloadPersonaModal from '../components/DownloadPersonaModal.astro';
+---
+
+<UruLayout
+  title="Beta Release Packages & Cryptographic Verification | ZUR-URU"
+  description="Download signed ZUR-URU release binaries for Windows, Linux, and macOS, DungBeetle26 empirical benchmark corpora, and verify SHA-256, Sigstore Cosign, and PGP attestations."
+>
+  <!-- Downloads Navigation Header -->
+  <section class="py-10 sm:py-12 px-4 sm:px-6 border-b border-white/5 bg-[#090b10]">
+    <div class="max-w-7xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <a href="/" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600">/</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-semibold">
+          Signed Distribution &amp; Attestation
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            Releases &amp; <span class="theme-accent-gradient">Cryptographic Verification</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Select your operating system and architecture below, inspect the Public Beta advisory, and verify binary provenance via SHA-256, Sigstore Cosign, or Master Release PGP keys.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <a href="#downloads" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-colors">
+            &darr; Release Packages
+          </a>
+          <a href="#verification" class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-amber-300 border border-amber-500/25 transition-colors">
+            🛡️ Cryptographic Verification
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Stage Cascading Package Selector & Direct Release Catalog (contains Beta Advisory) -->
+  <DownloadSelector />
+
+  <!-- Cryptographic Attestation & Verification (SHA-256, Cosign, PGP) -->
+  <CryptoVerification />
+
+  <!-- Optional Pre-Download Persona & Context Survey Modal -->
+  <DownloadPersonaModal />
+</UruLayout>

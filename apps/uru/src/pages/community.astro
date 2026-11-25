@@ -1,0 +1,52 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+import DiscussionForum from '../components/DiscussionForum.astro';
+import CommunityCall from '../components/CommunityCall.astro';
+---
+
+<UruLayout
+  title="Community Discussions & GUI Development Support | ZUR-URU"
+  description="Participate in ZUR-URU GitHub Discussions, RFC proposals, empirical benchmark sharing, and contribute to native Linux (Slint/Wayland) and macOS (Slint/Cocoa) desktop GUIs."
+>
+  <!-- Community Navigation Header -->
+  <section class="py-10 sm:py-12 px-4 sm:px-6 border-b border-white/5 bg-[#090b10]">
+    <div class="max-w-7xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <a href="/" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600">/</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold">
+          Community &amp; Engineering Collaboration
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            Community Discussions &amp; <span class="theme-accent-gradient">Development Support</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Join architectural RFC threads, share NVMe endurance benchmarks, help expand native Linux and macOS desktop frontends, or sponsor independent systems research.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <a href="#forum" class="px-3.5 py-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 transition-colors">
+            💬 Discussions
+          </a>
+          <a href="#community" class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-sky-300 border border-sky-500/25 transition-colors">
+            🐧🍏 GUI Development Call
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Discussions Forum -->
+  <DiscussionForum />
+
+  <!-- Community Call for Linux/macOS GUIs & GitHub Sponsors -->
+  <CommunityCall />
+</UruLayout>

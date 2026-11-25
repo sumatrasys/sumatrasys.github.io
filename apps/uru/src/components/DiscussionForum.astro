@@ -1,5 +1,8 @@
 ---
 // DiscussionForum.astro
+const giscusRepoId = import.meta.env.PUBLIC_GISCUS_REPO_ID || '';
+const giscusCategoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID || '';
+const isGiscusConfigured = Boolean(giscusRepoId && giscusCategoryId);
 ---
 <section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-[#080b12]" id="forum">
   <div class="max-w-7xl mx-auto space-y-8">
@@ -154,24 +157,31 @@
         </a>
       </div>
 
-      <!-- Live Giscus Mount Container -->
-      <div id="giscus-container" class="min-h-[220px] w-full">
-        <!-- Client-side script loads Giscus securely -->
+      <!-- Live Giscus Mount Container (or Clean GitHub Discussions Bridge when unconfigured) -->
+      <div id="giscus-container" class="w-full">
         <div class="p-6 text-center text-slate-500 font-mono text-xs space-y-3 bg-[#080b12] rounded-xl border border-white/5">
           <div class="text-amber-400 text-lg">⚡</div>
           <div class="text-slate-300 font-bold">Interactive Discussion Feed</div>
-          <p class="max-w-md mx-auto text-[11px] text-slate-400">
-            Powered by GitHub Discussions API. Connects directly to the <code class="text-amber-300">sumatrasys/ZUR-URU</code> repository discussions board.
+          <p class="max-w-lg mx-auto text-[11px] text-slate-400 leading-relaxed">
+            Connected directly to the <code class="text-amber-300">sumatrasys/ZUR-URU</code> repository discussions board. Browse RFCs, empirical benchmark reports, and community threads directly on GitHub.
           </p>
-          <div class="pt-2">
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
             <a
               href="https://github.com/sumatrasys/ZUR-URU/discussions"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors text-xs"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition-colors text-xs font-semibold"
             >
               <span>Explore Active Discussions on GitHub</span>
               <span>&rarr;</span>
+            </a>
+            <a
+              href="https://github.com/sumatrasys/ZUR-URU/discussions/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors text-xs"
+            >
+              <span>+ Open New Thread</span>
             </a>
           </div>
         </div>
@@ -180,29 +190,30 @@
   </div>
 </section>
 
-<!-- Embedded Giscus Script for Live GitHub Discussion Threading -->
-<script is:inline>
-  (function() {
-    const container = document.getElementById('giscus-container');
-    if (!container) return;
+{isGiscusConfigured && (
+  <script is:inline define:vars={{ giscusRepoId, giscusCategoryId }}>
+    (function() {
+      const container = document.getElementById('giscus-container');
+      if (!container) return;
 
-    const script = document.createElement('script');
-    script.src = 'https://giscus.app/client.js';
-    script.setAttribute('data-repo', 'sumatrasys/ZUR-URU');
-    script.setAttribute('data-repo-id', 'R_kgDON'); // Default repo-id hook
-    script.setAttribute('data-category', 'General');
-    script.setAttribute('data-category-id', 'DIC_kwDON');
-    script.setAttribute('data-mapping', 'pathname');
-    script.setAttribute('data-strict', '0');
-    script.setAttribute('data-reactions-enabled', '1');
-    script.setAttribute('data-emit-metadata', '0');
-    script.setAttribute('data-input-position', 'top');
-    script.setAttribute('data-theme', 'transparent_dark');
-    script.setAttribute('data-lang', 'en');
-    script.crossOrigin = 'anonymous';
-    script.async = true;
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.setAttribute('data-repo', 'sumatrasys/ZUR-URU');
+      script.setAttribute('data-repo-id', giscusRepoId);
+      script.setAttribute('data-category', 'General');
+      script.setAttribute('data-category-id', giscusCategoryId);
+      script.setAttribute('data-mapping', 'pathname');
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '1');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'top');
+      script.setAttribute('data-theme', 'transparent_dark');
+      script.setAttribute('data-lang', 'en');
+      script.crossOrigin = 'anonymous';
+      script.async = true;
 
-    // Append script to mount
-    container.appendChild(script);
-  })();
-</script>
+      container.innerHTML = '';
+      container.appendChild(script);
+    })();
+  </script>
+)}
