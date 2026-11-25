@@ -1,74 +1,52 @@
-# 04. Deployment & Spaceship DNS Guide
+# 04. Deployment & DNS Guide
 
 ## 1. Hosting Architecture
-The entire ecosystem is hosted on **GitHub Pages** using GitHub's free tier, requiring zero paid hosting servers:
+The entire ecosystem targets **GitHub Pages** free static hosting paired with **GitHub Releases** for binary distribution:
 
-* **Static Hosting:** GitHub Pages serves the pre-rendered HTML/CSS/JS bundles.
-* **Large File Distribution:** Binaries and installers reside on **GitHub Releases** (bypassing GitHub Pages' 1 GB repository size and 100 GB/month bandwidth soft cap).
-* **Linux ISOs & Distro Images:** Handled via minimal base ISOs on GitHub Releases supplemented by **P2P BitTorrent (`.torrent`)** and optional Cloudflare R2 object storage.
-* **DNS Registrar:** **Spaceship.com** manages the apex domain (`sumatrasys.com`) and routes subdomains.
+* **Static Hosting:** Pre-rendered Astro HTML/CSS/JS bundles (`apps/*/dist`).
+* **Binary & STL Distribution:** Installers, DungBeetle26 corpora, and `URU_STL_files_v0.72.zur` reside on **GitHub Releases** (`https://github.com/sumatrasys/ZUR-URU/releases`) to keep git repositories small and bypass GitHub Pages file limits.
+* **Linux ISOs (BONAIRE):** Minimal base ISOs (<1.8 GB) on GitHub Releases supplemented by P2P BitTorrent (`.torrent` / magnet links) and optional Cloudflare R2 object storage.
 
 ---
 
-## 2. Spaceship DNS Configuration Matrix
+## 2. Subdomain DNS Configuration
 
-Login to **Spaceship.com &rarr; Domain List &rarr; sumatrasys.com &rarr; Advanced DNS**:
+In domain DNS settings for `sumatrasys.com` (see also root [`DNS_CONFIGURATION.md`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/DNS_CONFIGURATION.md)):
 
 ### Step 1: GitHub Organization Domain Verification
-To prevent subdomain hijacking across repositories, add the TXT record generated under your GitHub Org (**Settings &rarr; Verified & approved domains &rarr; Add domain**):
+Verify `sumatrasys.com` under GitHub Org **Settings &rarr; Verified & approved domains** using the provided TXT record (`_github-challenge-sumatrasys`).
 
-| Record Type | Host | Target / Value | TTL |
+### Step 2: Apex Domain (`sumatrasys.com` & `www`)
+* Four IPv4 `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+* `CNAME` for `www` &rarr; `sumatrasys.github.io`.
+
+### Step 3: Subdomain CNAME Records
+| Host / Name | Type | Target / Value | Live Destination |
 | :--- | :--- | :--- | :--- |
-| **TXT** | `_github-challenge-sumatrasys` | `[Provided by GitHub Settings]` | `Auto` |
-
-### Step 2: Parent Apex Domain (`sumatrasys.com` & `www`)
-Add the 4 official GitHub Pages IPv4 addresses:
-
-| Record Type | Host | Target / Value | TTL | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **A** | `@` | `185.199.108.153` | `Auto` | Primary node 1 |
-| **A** | `@` | `185.199.109.153` | `Auto` | Primary node 2 |
-| **A** | `@` | `185.199.110.153` | `Auto` | Primary node 3 |
-| **A** | `@` | `185.199.111.153` | `Auto` | Primary node 4 |
-| **CNAME** | `www` | `sumatrasys.github.io` | `Auto` | WWW redirect |
-
-*(Optional) IPv6 records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.*
-
-### Step 3: Subdomain Routing
-Add individual CNAME records for each sub-brand:
-
-| Record Type | Host | Target / Value | Live Destination |
-| :--- | :--- | :--- | :--- |
-| **CNAME** | `uru` | `sumatrasys.github.io` | `https://uru.sumatrasys.com` |
-| **CNAME** | `borneo` | `sumatrasys.github.io` | `https://borneo.sumatrasys.com` |
-| **CNAME** | `bonaire` | `sumatrasys.github.io` | `https://bonaire.sumatrasys.com` |
+| `uru` | **CNAME** | `sumatrasys.github.io` | `https://uru.sumatrasys.com` |
+| `borneo` | **CNAME** | `sumatrasys.github.io` | `https://borneo.sumatrasys.com` |
+| `bonaire` | **CNAME** | `sumatrasys.github.io` | `https://bonaire.sumatrasys.com` |
 
 > [!CAUTION]
-> Never configure a wildcard `*` CNAME record for GitHub Pages. GitHub warns that wildcard CNAMEs leave subdomains vulnerable to takeover.
+> Never configure a wildcard `*` CNAME record for GitHub Pages to avoid subdomain takeover vulnerabilities.
 
 ---
 
-## 3. GitHub Actions CI/CD Deployment
+## 3. GitHub Actions CI/CD & Multi-Repo Deployment
 
-The repository includes a ready-to-run GitHub Actions workflow at [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml).
+Because GitHub Pages allows one custom domain per repository:
 
-### Workflow Mechanics
-1. **Trigger:** Fires automatically on any push to the `main` branch (or via manual `workflow_dispatch`).
-2. **Environment:** Node.js 20 on `ubuntu-latest`.
-3. **Execution:** Runs `npm ci` followed by `npm run build:parent`.
-4. **Artifact:** Uploads `apps/parent/dist` to GitHub Pages via `actions/upload-pages-artifact@v3`.
-5. **Publish:** Releases the site via `actions/deploy-pages@v4`.
+1. **Parent Site (`sumatrasys.com`):**
+   * Workflow: [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml)
+   * Builds `npm run build:parent` and deploys `apps/parent/dist/` (7 pages + `CNAME: sumatrasys.com`).
+2. **URU Subdomain (`uru.sumatrasys.com`):**
+   * Command: `npm run build:uru` outputs all **6 pages** (`/`, `/workbench`, `/downloads`, `/community`, `/rnd`, `/3d-model`), `/brand/*`, `/model/*` (including photos & 21-page PDF manual), and `CNAME: uru.sumatrasys.com` to `apps/uru/dist/`.
+   * Deploy `apps/uru/dist/` to `gh-pages` branch or GitHub Pages workflow on `sumatrasys/ZUR-URU` (or dedicated repo mapped to `uru.sumatrasys.com`) with **Enforce HTTPS** enabled.
 
-### Subdomain Deployment Mechanics (`uru.sumatrasys.com`)
-Because GitHub Pages enforces a strict **one custom domain per repository** limit:
-1. **Parent Site (`sumatrasys.com`):** Configured on the primary organization repo (`sumatrasys/sumatrasys.github.io` or `sumatrasys/sumatra-web`).
-2. **Subdomain Site (`uru.sumatrasys.com`):** Configured on the companion project repo (`sumatrasys/ZUR-URU`).
-   * In `sumatrasys/ZUR-URU` &rarr; **Settings &rarr; Pages**:
-     - Source: Deploy from branch `gh-pages` / `/ (root)`.
-     - Custom domain: `uru.sumatrasys.com`.
-     - Enforce HTTPS: Enabled.
-   * In DNS (Spaceship):
-     - Host: `uru` &rarr; CNAME `sumatrasys.github.io.`
-   * In Monorepo:
-     - `npm run build:uru` builds static output to `apps/uru/dist/` (including `apps/uru/dist/CNAME` with `uru.sumatrasys.com`).
-     - A simple GitHub Actions deploy step can push `apps/uru/dist` to the `gh-pages` branch of `sumatrasys/ZUR-URU`.
+---
+
+## 4. Local Production Preview Ports (Verification Reference)
+During local development/verification in this workspace:
+* **Parent Site Preview:** `http://localhost:4321/` (`npm run preview --workspace=@sumatra/parent -- --host 0.0.0.0 --port 4321`)
+* **URU Subdomain Preview:** `http://localhost:4322/` (`npm run preview --workspace=@sumatra/uru -- --host 0.0.0.0 --port 4322`)
+  * Verify routes: `/`, `/workbench`, `/downloads`, `/community`, `/rnd`, `/3d-model`, plus `/model/URU_Ship_3D_Print_Assembly_Manual.pdf`.

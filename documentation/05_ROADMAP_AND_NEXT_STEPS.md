@@ -1,59 +1,61 @@
 # 05. Roadmap & Next Steps for Future Sessions
 
-If this session ends or you are picking up work in a new session, follow this step-by-step roadmap:
+If this session ends unexpectedly, use this exact checklist to resume smoothly from `commit 791208b`.
 
 ---
 
-## 1. Immediate Next Steps (Parent Portal Finalization)
-
-### A. Wire Up Real Contact Form Token
-* Currently, `apps/parent/src/pages/contact.astro` has a placeholder:
-  ```html
-  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-  ```
-* Go to [Web3Forms](https://web3forms.com), enter your destination email (e.g., `contact@sumatrasys.com` or private address), copy the free Access Key, and replace the placeholder in `contact.astro`.
-* This ensures contact submissions reach your inbox without exposing your email address in client-side HTML or GitHub commits.
-
-### B. Remote GitHub Repository Link
-* The repository is currently committed locally. Push to your GitHub organization:
-  ```bash
-  git remote add origin https://github.com/sumatrasys/sumatra-web.git
-  git push -u origin main
-  ```
-* Ensure GitHub Pages is set to use **GitHub Actions** in the repository settings.
+## 1. Completed Milestones (Ready Now)
+* **Parent Portal (`apps/parent` — 7 pages):** Enlarged banners (2×), `Innovation & Research` nav, `/publications` monograph & books catalog, `Contribute` button & `❤️ Donate / Support` footer CTA (`github.com/sponsors/saleesh4u`), pure GitHub Contact & Support Router (zero mock forms or dummy emails), clean PGP key block.
+* **URU Portal (`apps/uru` — 6 pages):**
+  * `/` (`Hero` with reordered 4 CTAs & Smart OS Detection, `TriadPillars`, `ContainerSpec`).
+  * `/workbench` (`TerminalSimulator`, `BenchmarkMatrix` with Tier 1/2/Tier 3 Extended Upcoming/WAF=1.00, `FileInspector`).
+  * `/downloads` (`DownloadSelector` + Beta Advisory, `CryptoVerification`, `DownloadPersonaModal`).
+  * `/community` (`DiscussionForum` + `CommunityCall`), graceful fallback replacing placeholder Giscus error.
+  * `/rnd` (7 Core R&D Frontiers, Storage Equation, sponsorship tiers without monetary figures or location strings).
+  * `/3d-model` (Collectible 450mm 24-part URU Ship guide, Stage A/B interactive switcher, `URU_STL_files_v0.72.zur` links, 21-page PDF manual, filterable BOM, 5-stage assembly stepper, jute rigging, troubleshooting matrix `A–H`).
+  * **Header & Theme Polish:** Green breathing `Downloads` CTA, 5-mode theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`), compact hover-expanding `⛵ 3D` → `⛵ 3D Print your URU` button, footer `GitHub` button under showcase URL.
 
 ---
 
-## 2. Phase 2 Roadmap: Expanding the Subdomains
+## 2. Immediate Actions Pending External Setup (GitHub / Releases)
 
-When you are ready to expand beyond the current scaffolding:
+### A. Publish `sumatrasys/ZUR-URU` & Enable Live Giscus Discussions
+* Currently `https://api.github.com/repos/sumatrasys/ZUR-URU` returns `Not Found`, and `DiscussionForum.astro` cleanly shows the GitHub Discussions launchpad without throwing Giscus errors.
+* Once `sumatrasys/ZUR-URU` is pushed publicly on GitHub:
+  1. Enable **Discussions** in repository settings (`Settings → Features → Discussions`).
+  2. Install the official **[Giscus GitHub App](https://github.com/apps/giscus)** on `sumatrasys/ZUR-URU`.
+  3. Generate the real IDs on `https://giscus.app` and set environment variables (in `.env` locally and GitHub Actions Secrets for CI builds):
+     ```env
+     PUBLIC_GISCUS_REPO_ID=<real_repo_node_id>
+     PUBLIC_GISCUS_CATEGORY_ID=<real_category_id>
+     ```
+  4. Rebuild `apps/uru` (`npm run build:uru`) — `DiscussionForum.astro` will automatically mount the live interactive Giscus comment widget.
 
-### Track 1: URU Subdomain (`apps/uru`)
-1. **Interactive In-Browser WASM Inspector:**
-   * Build a lightweight client-side demo using WebAssembly where users can drag and drop a file to view its magic-byte headers and integrity checksums locally in their browser.
-2. **Frictionless Pre-Download Survey Modal:**
-   * Implement the 3-question survey modal (Usage context, primary role, first-time downloader) prior to triggering GitHub Releases binary download.
-3. **Starlight Documentation:**
-   * Mount Astro Starlight to document the `.ur` format specification and CLI usage.
+### B. Upload `URU_STL_files_v0.72.zur` & Beta Binaries to GitHub Releases
+* Upload `URU_STL_files_v0.72.zur` (all 24 STL ship parts) and official URU v0.4.2-beta1 release packages/checksums under `https://github.com/sumatrasys/ZUR-URU/releases`.
 
-### Track 2: BORNEO Subdomain (`apps/borneo`)
-1. **Interactive CLI Command Builder:**
-   * A visual configurator where visitors select input format, output codec (AV1, ProRes), bitrate, and filters to generate a copyable `borneo` CLI command string.
-2. **Spectral DSP Benchmarks:**
-   * Visual charts showcasing hardware-accelerated transcoding speedup.
-
-### Track 3: BONAIRE Subdomain (`apps/bonaire`)
-1. **ISO Download & Distribution Matrix:**
-   * Minimal base ISO download link (<1.8 GB) hosted on GitHub Releases.
-   * Full desktop ISO magnet links and `.torrent` file generation.
-   * Prominent copy-to-clipboard SHA-256 verification command.
-2. **System Requirements & Installation Guide:**
-   * Hardware requirement cards (Minimum vs. Recommended RAM, CPU, GPU).
-   * Live USB creation instructions using `dd`, Ventoy, and Rufus.
+### C. Push Web Ecosystem Monorepo & Configure Subdomain Deployment
+* Push the local `main` branch of this repository to GitHub (`sumatrasys`) and ensure GitHub Actions workflows build/deploy both `sumatrasys.com` (`apps/parent/dist`) and `uru.sumatrasys.com` (`apps/uru/dist`).
 
 ---
 
-## 3. Important Architectural Constraints to Keep in Mind
-* **Zero Telemetry Guarantee:** Never inject third-party tracker scripts (no Google Tag Manager, Meta Pixels, or cookies). Use Cloudflare Web Analytics (cookie-free) if traffic telemetry is needed.
-* **GitHub Releases Limit:** Remember the 2 GB per file cap when uploading release binaries or ISO images.
-* **Keep CNAME Intact:** Every sub-app has its own `public/CNAME` file so Astro builds never wipe domain routing.
+## 3. Upcoming Development Phases
+
+### Track 1: URU Refinements (`apps/uru`)
+1. Populate **DungBeetle26 Tier 3 Extended (~50 GB)** benchmark metrics and SHA-256 download links in `BenchmarkMatrix.astro` & `DownloadSelector.astro` once empirical runs finish.
+2. Optional: Clean up unused legacy components (`AdvisoryBanner.astro` and `ShipModelTeaser.astro`) if confirmed no longer needed, or keep archived.
+3. Optional: Mount Astro Starlight docs for full `.zur` binary specification & C-ABI (`uru_api.h`) developer handbook.
+
+### Track 2: Expand BORNEO (`apps/borneo` — `borneo.sumatrasys.com`)
+* Build out multi-page media transcoding & spectral DSP site (interactive CLI command builder for AV1/ProRes/Vulkan shaders, codec benchmarks, release matrix, matching URU's multi-theme architecture).
+
+### Track 3: Expand BONAIRE (`apps/bonaire` — `bonaire.sumatrasys.com`)
+* Build out minimal OS site (<1.8 GB netinstaller ISO on GitHub Releases + `.torrent`/magnet links for full desktop ISOs, copyable SHA-256 verification commands, hardware matrix, `dd`/Ventoy/Rufus live USB guide).
+
+---
+
+## 4. Non-Negotiable Constraints for Future Sessions
+* **Zero Telemetry:** Never add third-party analytics, tracking scripts, or cookies.
+* **No Dummy Emails or Mock Forms:** All contact/partnership links must route via `https://github.com/sumatrasys` (and sponsorships to `https://github.com/sponsors/saleesh4u`).
+* **Preserve `public/CNAME`:** Always keep `apps/*/public/CNAME` intact across every Astro workspace.
+* **Check Browser Preview:** When previewing locally, launch daemons on `4321` (`@sumatra/parent`) and `4322` (`@sumatra/uru`) and verify builds with `npm run build:parent && npm run build:uru`.

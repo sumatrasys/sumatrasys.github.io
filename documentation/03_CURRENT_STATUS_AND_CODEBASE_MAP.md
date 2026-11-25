@@ -1,91 +1,97 @@
 # 03. Current Status & Codebase Map
 
-## 1. Completion State (Phase 1 Completed)
-
-The parent website (`sumatrasys.com`) has been built out across all 6 core routes defined in the project discussion blueprint:
-
-| Route | File Path | Status | Key Features |
-| :--- | :--- | :--- | :--- |
-| **`/`** | `apps/parent/src/pages/index.astro` | ✅ Complete | Atmospheric hero, 4-pillar ribbon, 3-Card Ecosystem Grid, 3-point Engineering Manifesto, Frontier Research teaser, dynamic releases feed table. |
-| **`/ecosystem`** | `apps/parent/src/pages/ecosystem.astro` | ✅ Complete | 3-tier system interop diagram (Bonaire &rarr; URU &rarr; Borneo), side-by-side comparison matrix, Q1–Q3 2027 roadmap. |
-| **`/research`** | `apps/parent/src/pages/research.astro` | ✅ Complete | Balanced Ternary (-1, 0, +1), Nonary memory compaction, *The Silicon Nervous System* monograph abstract. |
-| **`/about`** | `apps/parent/src/pages/about.astro` | ✅ Complete | Studio founding mission, core tenets, decentralized community governance via NS delegation. |
-| **`/security`** | `apps/parent/src/pages/security.astro` | ✅ Complete | Sigstore/Cosign verification policy, official PGP public key block & fingerprint (`3F9A...`), private vulnerability disclosure policy. |
-| **`/contact`** | `apps/parent/src/pages/contact.astro` | ✅ Complete | Interactive 2-category triage router (bug reporting vs. privacy-shielded Web3Forms inquiry relay). |
-
-### Machine-Readable & SEO Assets
-* **Sitemap:** Configured via `@astrojs/sitemap` in `apps/parent/astro.config.mjs`. Automatically generates `sitemap-index.xml` and `sitemap-0.xml` during `npm run build:parent`.
-* **Robots:** `apps/parent/public/robots.txt` points directly to `https://sumatrasys.com/sitemap-index.xml`.
-* **AI Readiness:** `apps/parent/public/llms.txt` provides clean markdown specifications of the studio and product lines for AI coding tools.
-* **CNAME:** `apps/parent/public/CNAME` contains `sumatrasys.com`.
-### Subdomain Status: URU (`apps/uru` — `uru.sumatrasys.com`)
-* **Status:** ✅ Complete Production Subdomain Portal.
-* **Component Architecture:**
-  - `Hero.astro`: Headline, badging, smart OS detection, quick install snippet.
-  - `AdvisoryBanner.astro`: Pre-1.0 beta warning, zero-telemetry guarantee, 3-2-1 backup hygiene advisory.
-  - `TriadPillars.astro`: Deep architecture breakdown of URU Engine (Pillar 1), ZUR Container (Pillar 2), and DungBeetle26 (Pillar 3).
-  - `TerminalSimulator.astro`: 5 interactive simulated terminal operations (`uru a`, `uru mount`, `uru scrub`, `uru diff`, `uru bench`).
-  - `BenchmarkMatrix.astro`: Tier 1 Basic (982.9 MB), Tier 2 Standard (8.86 GB), and Flash SSD Longevity (WAF=1.00) matrices.
-  - `FileInspector.astro`: In-browser client-side magic-byte header inspection, real-time SHA-256 calculation via Web Crypto API, and FastCDC boundary simulation.
-  - `ContainerSpec.astro`: 64-byte binary header anatomy, Little-Endian layout, Cauchy Reed-Solomon parity stripes, and ML-KEM-1024 quantum seal.
-  - `CryptoVerification.astro`: Verification commands for SHA-256 checksums, Sigstore Cosign attestations, and official GPG/PGP signatures.
-  - `DownloadSelector.astro`: 3-stage cascading download picker (OS -> Arch -> Package) with live hash copying, install command previews, and direct download cards.
-  - `CommunityCall.astro`: Open call for Linux (Slint) & macOS (Cocoa) GUI developers, plus GitHub Sponsors support.
-  - `DownloadPersonaModal.astro`: Frictionless pre-download persona and context selection modal (saved to localStorage with direct bypass option).
-* **CNAME:** `apps/uru/public/CNAME` configured for `uru.sumatrasys.com`.
-* **Build Script:** `npm run build:uru` builds static output to `apps/uru/dist/` with sitemap.
+*Last synchronized cleanly against commit `791208b` (2026-11-25).*
 
 ---
 
-## 2. Directory Tree & File Responsibilities
+## 1. Parent Portal Status (`apps/parent` — `sumatrasys.com`)
+
+**Status:** ✅ Complete Production Build (**7 routes** generated via `npm run build:parent`).
+
+| Route | File Path | Key Features & Recent Updates |
+| :--- | :--- | :--- |
+| **`/`** | `apps/parent/src/pages/index.astro` | Enlarged (2×) hero brand banner, futuristic architecture philosophy, industry expansion domains, manifesto cards, R&D teaser. Zero private registrar metadata or "Post-Collapse" terminology. |
+| **`/ecosystem`** | `apps/parent/src/pages/ecosystem.astro` | 3-tier system interop (BONAIRE → URU → BORNEO), platform architectures, and cross-industry expansion matrix. |
+| **`/research`** | `apps/parent/src/pages/research.astro` | Linked in navbar as **Innovation & Research**; covers Balanced Ternary (`-1, 0, +1`), Nonary compaction, hardware co-design, and autonomous systems engineering. |
+| **`/publications`** | `apps/parent/src/pages/publications.astro` | Scientific Publishing & Books catalog, flagship monograph *The Silicon Nervous System*, papers, and technical preprints. |
+| **`/security`** | `apps/parent/src/pages/security.astro` | Sigstore/Cosign policy, official PGP public key & copyable fingerprint (`3F9A...`), PKI rationale explanation, and GitHub Security Advisory disclosure policy (all dummy emails removed; Uid points to `https://github.com/sumatrasys`). |
+| **`/about`** | `apps/parent/src/pages/about.astro` | Studio philosophy, independent non-corporate governance, and technical principles. |
+| **`/contact`** | `apps/parent/src/pages/contact.astro` | Pure GitHub Contact & Support Router routing bug trackers (`ZUR-URU/issues`, `borneo/issues`, `bonaire/issues`), research/academic discussions, security advisories, and sponsorships directly to `https://github.com/sumatrasys` and `https://github.com/sponsors/saleesh4u` (zero mock forms or dummy emails). |
+
+### Parent Header & Footer Specifics
+* **Brand Banner Size (`Layout.astro`):** Navbar logo doubled (`h-16 sm:h-20` in `h-[76px] sm:h-[86px]` bar); Hero page banner doubled (`h-20 sm:h-28 md:h-32`).
+* **Top Right CTAs (`Layout.astro`):** Contains a single subtle non-highlighted **`Contribute`** link (`https://github.com/sponsors/saleesh4u`) next to `Contact` (removing the redundant duplicate GitHub button already present in `EcosystemTopBar`).
+* **Footer (`GlobalFooter.astro`):** Includes **`❤️ Donate / Support`** pill button linking to `https://github.com/sponsors/saleesh4u` and Col 3 titled `Innovation & Research`.
+
+---
+
+## 2. URU Subdomain Status (`apps/uru` — `uru.sumatrasys.com`)
+
+**Status:** ✅ Complete Multi-Page Subdomain Portal (**6 routes** generated via `npm run build:uru`).
+
+### URU Routes Map
+| Route | File Path | Page Contents & Components |
+| :--- | :--- | :--- |
+| **`/`** | `apps/uru/src/pages/index.astro` | Streamlined home landing page featuring: `<Hero />`, `<TriadPillars />` (`#triad`), and `<ContainerSpec />` (`#spec`). |
+| **`/workbench`** | `apps/uru/src/pages/workbench.astro` | Dedicated engineering playground moved off `/` holding: `<TerminalSimulator />` (`#terminal`), `<BenchmarkMatrix />` (`#benchmarks` — Tier 1, Tier 2, Tier 3 Extended ~50 GB Upcoming, WAF=1.00), and `<FileInspector />` (`#inspector`). |
+| **`/downloads`** | `apps/uru/src/pages/downloads.astro` | Dedicated release & verification page moved off `/` holding: `<DownloadSelector />` (`#downloads` — Public Beta Advisory + 3-Stage Picker + Release Packages), `<CryptoVerification />` (`#verification` — SHA-256, Cosign, PGP), and `<DownloadPersonaModal />`. |
+| **`/community`** | `apps/uru/src/pages/community.astro` | Dedicated community page moved off `/` holding: `<DiscussionForum />` (`#forum`) and `<CommunityCall />` (`#community` — Linux Slint/Wayland & macOS Cocoa GUI call + GitHub Sponsors). |
+| **`/rnd`** | `apps/uru/src/pages/rnd.astro` | Detailed **7 Core R&D Frontiers**, Core Storage Equation, direct GitHub Sponsors emphasis & allocation pillars (monetary amounts & physical street/city locations intentionally omitted), and GitHub-routed collaboration channels. |
+| **`/3d-model`** | `apps/uru/src/pages/3d-model.astro` | **Build Your Own Collectible Project for URU Users**: Interactive Stage A/B build gallery, `URU_STL_files_v0.72.zur` archive callout (`uru extract URU_STL_files_v0.72.zur`), 21-page downloadable PDF manual (`/model/URU_Ship_3D_Print_Assembly_Manual.pdf`), CoreXY/Matte PETG slicer specs, 8-group 0-support slicing matrix, filterable 24-part BOM, ballast engineering (`130–150 g` keel / `220–250 g` pedestal), 5-stage interactive assembly tabs, jute rigging guide, and troubleshooting matrix (`A–H`). |
+
+### URU UX, Header & Footer Specifics (`UruLayout.astro`)
+* **Hero (`Hero.astro`):**
+  * Headline: *"Next-Generation Compression & Archiving. Hardware-Saturating & Quantum-Safe."*
+  * Emblem logo (`uru-logo.png`, `.zur` overlay removed).
+  * Ordered Hero CTAs:
+    1. `◈ The URU Architectural Triad` (`#triad`)
+    2. `>_ Interactive Cockpit Simulator` (`/workbench#terminal`)
+    3. `↓ Download Release Packages` (`/downloads`)
+    4. `♥ GitHub Sponsors` (`https://github.com/sponsors/saleesh4u`)
+* **Header Brand:** `ZUR-URU` without version badge next to the logo.
+* **Top Navigation Order:**
+  `Architecture` (`/#triad`) · `Cockpit` (`/workbench#terminal`) · `Benchmarks` (`/workbench#benchmarks`) · **`🔬 R&D Focus`** (`/rnd`) · `Inspector` (`/workbench#inspector`) · `ZUR Spec` (`/#spec`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `💬 Discussions` (`/community`).
+* **Top-Right Controls:** 5-dot UI theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`) + subtle expandable **`⛵ 3D`** button that expands on hover to **`⛵ 3D Print your URU`** (`/3d-model`).
+* **Footer:** `GitHub` button pointing to `https://github.com/sumatrasys` placed under `Showcase: uru.sumatrasys.com`, plus cross-links to `/workbench`, `/rnd`, `/3d-model`, specifications, papers, and GitHub Sponsors.
+* **Community Discussions Bridge (`DiscussionForum.astro`):** Hardcoded dummy Giscus IDs (`R_kgDON` / `DIC_kwDON`) removed so visitors never see `"An error occurred: giscus is not installed on this repository"`. Live Giscus client embedding activates automatically only when real `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID` env vars are provided.
+
+---
+
+## 3. Directory Tree
 
 ```
 Sumatra/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml              # CI/CD workflow deploying apps/parent/dist to GitHub Pages
-│
+├── .github/workflows/deploy.yml         # Builds & deploys apps/parent/dist to GitHub Pages
 ├── apps/
-│   ├── parent/                     # sumatrasys.com production site
+│   ├── parent/                          # sumatrasys.com (7 routes built)
 │   │   ├── public/
-│   │   │   ├── brand/              # Official SVG & PNG logos and banners
-│   │   │   ├── CNAME               # sumatrasys.com
-│   │   │   ├── llms.txt            # Machine-readable overview for LLMs
-│   │   │   └── robots.txt          # Crawler rules & sitemap pointer
-│   │   ├── src/
-│   │   │   ├── layouts/
-│   │   │   │   └── Layout.astro    # Master HTML shell (meta, fonts, navbar, footer)
-│   │   │   ├── pages/              # The 6 core routes
-│   │   │   └── styles/
-│   │   │       └── global.css      # Tailwind v4 import & token linkage
-│   │   ├── astro.config.mjs        # Astro configuration with sitemap integration
-│   │   ├── package.json            # @sumatra/parent manifest
-│   │   └── tsconfig.json           # Strict TypeScript configuration
+│   │   │   ├── brand/                   # Sumatra logos & enlarged banners
+│   │   │   ├── CNAME                    # sumatrasys.com
+│   │   │   ├── llms.txt & robots.txt
+│   │   └── src/
+│   │       ├── layouts/Layout.astro
+│   │       ├── pages/                   # index, ecosystem, research, publications, security, about, contact
+│   │       └── styles/global.css
 │   │
-│   ├── uru/                        # uru.sumatrasys.com scaffold
-│   │   ├── public/CNAME            # uru.sumatrasys.com
-│   │   └── src/pages/index.astro   # Preview landing page
+│   ├── uru/                             # uru.sumatrasys.com (6 routes built)
+│   │   ├── public/
+│   │   │   ├── brand/                   # uru-logo*.png, application-x-zur.png, etc.
+│   │   │   ├── model/                   # uru-ship-rigged.jpg, uru-ship-unrigged.webp, URU_Ship_3D_Print_Assembly_Manual.pdf
+│   │   │   └── CNAME                    # uru.sumatrasys.com
+│   │   └── src/
+│   │       ├── components/              # Hero, TriadPillars, ContainerSpec, TerminalSimulator, BenchmarkMatrix,
+│   │       │                            # FileInspector, DownloadSelector, CryptoVerification, DownloadPersonaModal,
+│   │       │                            # DiscussionForum, CommunityCall (+ legacy/unused AdvisoryBanner, ShipModelTeaser)
+│   │       ├── layouts/UruLayout.astro
+│   │       ├── pages/                   # index, workbench, downloads, community, rnd, 3d-model
+│   │       └── styles/global.css        # Dynamic accent CSS variables + [data-theme="light"] + downloadsBreathing animation
 │   │
-│   ├── borneo/                     # borneo.sumatrasys.com scaffold
-│   │   ├── public/CNAME            # borneo.sumatrasys.com
-│   │   └── src/pages/index.astro   # Preview landing page
-│   │
-│   └── bonaire/                    # bonaire.sumatrasys.com scaffold
-│       ├── public/CNAME            # bonaire.sumatrasys.com
-│       └── src/pages/index.astro   # Preview landing page with checksums & ISO info
+│   ├── borneo/                          # borneo.sumatrasys.com (scaffold)
+│   └── bonaire/                         # bonaire.sumatrasys.com (scaffold)
 │
-├── packages/
-│   └── ui/                         # Shared UI workspace
-│       └── src/
-│           ├── components/
-│           │   ├── EcosystemTopBar.astro   # Universal top switcher
-│           │   ├── GlobalFooter.astro      # Universal 4-column footer
-│           │   └── JsonLdSeo.astro         # Structured JSON-LD schema
-│           └── tokens.css          # CSS variables & dark palette tokens
-│
-├── documentation/                  # Comprehensive project guides
-├── Logo/                           # Source vectors & brand images
-├── DNS_CONFIGURATION.md            # Spaceship DNS instructions
-├── package.json                    # Monorepo root manifest
-└── .gitignore                      # Git exclusions
+├── packages/ui/                         # Shared UI library (@sumatra/ui)
+├── documentation/                       # Resumption & architecture markdown docs
+├── Logo/                                # Original brand source imagery
+├── DNS_CONFIGURATION.md                 # DNS records guide
+└── package.json                         # Workspace build & dev scripts
 ```

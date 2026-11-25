@@ -1,62 +1,64 @@
 # 02. Architecture & Tech Stack
 
 ## 1. Monorepo Organization
-The project is organized as an **`npm workspaces`** monorepo:
+The repository is structured as an **`npm workspaces`** monorepo:
 
 ```
 Sumatra/
 ├── apps/
-│   ├── parent/              # sumatrasys.com (Main portal & trust hub)
-│   ├── uru/                 # uru.sumatrasys.com (Scaffold shell)
-│   ├── borneo/              # borneo.sumatrasys.com (Scaffold shell)
-│   └── bonaire/             # bonaire.sumatrasys.com (Scaffold shell)
+│   ├── parent/              # sumatrasys.com — Full 7-page studio & research portal
+│   ├── uru/                 # uru.sumatrasys.com — Full 6-page interactive portal & maker guide
+│   ├── borneo/              # borneo.sumatrasys.com — Scaffold ready for expansion
+│   └── bonaire/             # bonaire.sumatrasys.com — Scaffold ready for expansion
 ├── packages/
-│   └── ui/                  # Shared design tokens & cross-site UI components
-├── documentation/           # Complete project documentation & blueprints
-├── Logo/                    # Source vector and raster brand assets
+│   └── ui/                  # Shared Astro UI components & design tokens (@sumatra/ui)
+├── documentation/           # Live engineering documentation & resumption guides
+├── Logo/                    # Source vector, raster, and URU brand/emblem images
 ├── .github/workflows/       # GitHub Actions CI/CD workflows
-├── DNS_CONFIGURATION.md     # Copy-paste Spaceship DNS settings
-├── package.json             # Monorepo root package manifest
-└── .gitignore               # Ignored build outputs (node_modules, dist, .astro)
+├── DNS_CONFIGURATION.md     # Copy-paste Spaceship DNS records
+├── package.json             # Monorepo root package manifest & workspace scripts
+└── .gitignore               # Excluded build/cache dirs (node_modules, dist, .astro)
 ```
 
-### Why This Structure?
-1. **Single-Developer Velocity:** All sites share design tokens and components without publishing to an external npm registry.
-2. **Community Decoupling:** If an open-source community adopts `uru` or `bonaire`, its corresponding directory inside `apps/` can be cleanly exported into an independent GitHub repository with zero rewrites.
+### Architectural Advantages
+1. **Unified Design Language:** Shared top ecosystem bar, SEO schema, and footer components live cleanly in `packages/ui` and import directly across workspaces.
+2. **Clean Extraction Path:** Every app inside `apps/*` compiles independently to its own `dist/` directory with its own `public/CNAME` and `astro.config.mjs`, making single-repo extraction trivial if needed later.
 
 ---
 
-## 2. Core Technologies
+## 2. Core Technology Stack
 
-| Layer | Technology | Justification |
+| Layer | Technology | Usage & Implementation |
 | :--- | :--- | :--- |
-| **SSG Framework** | **Astro (v5.x)** | Ships 0 KB of client JavaScript by default. Delivers pure static HTML/CSS with 100/100 Lighthouse performance and instant SEO indexing. |
-| **CSS Engine** | **Tailwind CSS v4** | Uses `@tailwindcss/vite` for zero-runtime utility compilation, paired with native CSS custom properties. |
-| **Interactive Islands** | **Vanilla JS / Preact** | Micro-runtimes (~3 KB) used only where needed (dynamic release polling, contact form toggles). |
-| **Documentation Engine** | **Astro Starlight** | Built-in Pagefind static search, syntax highlighting, and Markdown support (reserved for Phase 2 doc sites). |
-| **Type Checking** | **TypeScript 5.7+** | Ensures strict component props and schema definitions across apps. |
+| **SSG Framework** | **Astro (v5.18+)** | Static-first rendering (`output: "static"`), near-zero baseline JS, full `@astrojs/sitemap` integration. |
+| **CSS Engine** | **Tailwind CSS v4** | Zero-runtime compilation via `@tailwindcss/vite` paired with dynamic CSS custom properties. |
+| **Interactive Islands** | **Vanilla JS (`is:inline`)** | Lightweight zero-dependency interactivity: client-side Web Crypto SHA-256 inspector, terminal simulator, 3-stage release selector, benchmark tier tabs, 3D BOM filter, and 5-theme palette switcher. |
+| **Type Safety** | **TypeScript 5.7+** | Strict workspace `tsconfig.json` and typed component props. |
 
 ---
 
-## 3. Design System & Tokens (`packages/ui`)
+## 3. Design System & Multi-Theme Engine
 
-### Color Palette
+### Parent Site Tokens (`packages/ui` & `apps/parent`)
 * **Canvas Background:** Deep Obsidian Slate (`#090A0F`)
-* **Card Surface:** Elevated Obsidian (`#11131C`)
-* **Card Surface Hover:** Active Obsidian (`#181C2B`)
-* **Hairline Borders:** `rgba(255, 255, 255, 0.08)` (hover: `rgba(255, 255, 255, 0.18)`)
-* **Brand Primary Anchor:** Deep Burgundy (`#430F1A` / Glow: `#6e1c2e`)
-* **Semantic Product Accents:**
-  * **Sumatra Parent:** Crisp Silver & Electric Cyan (`#00E5FF`)
-  * **URU:** Muted Amber / Gold (`#F59E0B` — archival permanence)
-  * **BORNEO:** Emerald / Teal (`#10B981` — media waveforms & DSP)
-  * **BONAIRE:** Cobalt / Violet (`#8B5CF6` — kernel & OS infrastructure)
+* **Card Surfaces:** `#11131C` / `#181C2B`
+* **Brand Primary Anchor:** Deep Burgundy (`#430F1A`) & Electric Cyan (`#00E5FF`)
+* **Typography:** `Space Grotesk` (UI/headings) + `JetBrains Mono` / `Fira Code` (technical copy, hashes, commands).
 
-### Typography
-* **UI & Headings:** `Space Grotesk` (Google Fonts) with fallbacks to system sans-serif.
-* **Code, Hashes & Badges:** `JetBrains Mono` / `Fira Code`.
+### URU Subdomain Theme Engine (`apps/uru/src/styles/global.css`)
+`UruLayout.astro` provides a persistent (`localStorage: 'uru-theme'`) **5-mode theme switcher** rendered as palette dots in the header:
+1. `sky` (`#38bdf8` Sky Blue dark mode)
+2. `emerald` (`#10b981` Emerald Green dark mode)
+3. `gold` (`#f59e0b` Amber Gold dark mode — default)
+4. `purple` (`#a855f7` Purple dark mode)
+5. `light` (`#f8fafc` background, `#ffffff` cards, `#0f172a` ink, `#0284c7` sky accent — comprehensive `[data-theme="light"]` CSS ruleset overriding dark backgrounds, headers, sections, text, borders, and footers)
 
-### Shared UI Components (`packages/ui/src/components/`)
-* **`<EcosystemTopBar currentSite="..." />`:** The universal top navigation strip allowing instant jumping between `sumatrasys.com`, `uru`, `borneo`, `bonaire`, GitHub, and Status.
-* **`<GlobalFooter />`:** 4-column structured footer containing company mission, ecosystem links, security resources, `/llms.txt`, and copyright.
-* **`<JsonLdSeo />`:** Injects Schema.org `Organization` metadata with `owns` entries for all three products into `<head>`.
+Interactive animations include `.downloads-breathing-btn` (`@keyframes downloadsBreathing`), applying an emerald pulsing glow to the top navbar **Downloads** CTA.
+
+---
+
+## 4. Shared UI Package (`packages/ui/src/components/`)
+
+* **`EcosystemTopBar.astro`:** Universal top bar linking `Sumatra Singularity`, `URU`, `BORNEO`, `BONAIRE`, `GitHub` (`https://github.com/sumatrasys`), and `Status` (`https://status.sumatrasys.com`).
+* **`GlobalFooter.astro`:** Structured 4-column studio footer aligned with `Innovation & Research`, `Security & Publishing`, `Ecosystem`, and includes the prominent `❤️ Donate / Support` CTA (`https://github.com/sponsors/saleesh4u`) and `Zero-Cookie Guarantee`.
+* **`JsonLdSeo.astro`:** Structured Schema.org `Organization` + `SoftwareApplication` metadata.
