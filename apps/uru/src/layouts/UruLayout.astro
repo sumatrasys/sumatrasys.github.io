@@ -113,9 +113,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
         </a>
 
         <!-- Main Nav Links -->
-        <nav class="hidden md:flex items-center gap-4 text-xs font-mono">
+        <nav class="hidden md:flex items-center gap-3 lg:gap-4 text-xs font-mono">
           <a href="/rnd" class="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1 font-semibold">
             <span>🔬 R&amp;D Focus</span>
+          </a>
+          <a href="/3d-model" class="text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1 font-semibold">
+            <span>⛵ 3D Ship</span>
           </a>
           <a href="/#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
           <a href="/#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
@@ -153,7 +156,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
           </a>
 
           <a
-            href="#downloads"
+            href="/#downloads"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg theme-btn-primary text-black font-semibold text-xs font-mono transition-all"
           >
             <span>Get URU</span>
@@ -209,8 +212,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
           </div>
 
           <div>
-            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Community & Code</h5>
+            <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Community &amp; Code</h5>
             <ul class="space-y-2 text-[11px]">
+              <li><a href="/3d-model" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors flex items-center gap-1"><span>⛵ 3D Printable URU Ship</span></a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub Repository</a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU/releases" target="_blank" rel="noopener" class="hover:text-white transition-colors">All Release Artifacts</a></li>
               <li><a href="https://github.com/sumatrasys/ZUR-URU/issues" target="_blank" rel="noopener" class="hover:text-white transition-colors">Issue Tracker</a></li>

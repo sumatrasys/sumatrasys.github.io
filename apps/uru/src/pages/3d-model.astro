@@ -1,0 +1,698 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+
+const slicingMatrix = [
+  { group: "Hull Modules (H1–H3)", layer: "0.16 mm", walls: "3", infill: "15% Gyroid", rules: "Printed vertically on flat bulkhead face; 5–8 mm outer brim; 0 supports." },
+  { group: "Stempost & Rudder (H4, R1)", layer: "0.12 mm", walls: "5", infill: "100% Rectilinear", rules: "Printed flat on side so continuous strands follow curves/pintles; 0 supports." },
+  { group: "Deck & Hatches (D1–D3)", layer: "0.16 mm", walls: "4", infill: "20% Gyroid", rules: "Flat face-up; monotonic top surface + ironing enabled; 0 supports." },
+  { group: "Cabin Tiers (C1–C3)", layer: "0.16 mm", walls: "3", infill: "15% Gyroid", rules: "Printed upright; bridge speed 25 mm/s for window headers; 0 supports." },
+  { group: "Masts & Yards (M1–M2, Y1–Y2)", layer: "0.12 mm", walls: "6", infill: "100% Concentric", rules: "Printed horizontally on flat chamfer/groove-up; 5 mm brim (0.15 mm gap); 0 supports." },
+  { group: "Lateen Sails (S1–S2)", layer: "0.16 mm", walls: "4", infill: "0% (Solid shell)", rules: "Printed standing upright on straight luff edge; 8–10 mm outer brim; 0 supports." },
+  { group: "Display Stand (B1–B2)", layer: "0.16 mm", walls: "4", infill: "15%–30% Gyroid", rules: "B1 flat bottom-down (open ballast bay); B2 flat on side; 0 supports." },
+  { group: "Glyph Plaque (B3)", layer: "0.08–0.10 mm", walls: "4", infill: "100% Rectilinear", rules: "Flat face-up; 0.20 mm nozzle recommended; ironing enabled on background face." }
+];
+
+const bomParts = [
+  { id: "H1", name: "Forward Hull (Bow)", qty: 1, dims: "135 L × 98 W × 92 H", group: "Hull", interface: "Aft twin Ø 6.0 × 25 mm dowel sockets + keyed rubbing strake; 15 mm bow mortise." },
+  { id: "H2", name: "Midship Hull", qty: 1, dims: "155 L × 116 W × 84 H", group: "Hull", interface: "Twin Ø 6.0 × 25 mm alignment pins on both ends; internal hollow keel ballast bay." },
+  { id: "H3", name: "Aft Hull (Stern)", qty: 1, dims: "125 L × 104 W × 96 H", group: "Hull", interface: "Forward dowel sockets + interlocking sheer tab; twin Ø 3.2 mm rudder pintle bores." },
+  { id: "H4", name: "Curved Stempost (Prow)", qty: 1, dims: "118 L × 14 W × 42 H", group: "Hull", interface: "15 mm full-profile tenon (0.15 mm clearance) slotting into H1 bow mortise." },
+  { id: "D1", name: "Main Deck Plate", qty: 1, dims: "335 L × 106 W × 4.0 T", group: "Deck", interface: "Drops into 3.5 × 4.0 mm internal hull perimeter ledge; integrated plank lines & cleats." },
+  { id: "D2", name: "Forward Cargo Hatch", qty: 1, dims: "42 L × 34 W × 4.5 H", group: "Deck", interface: "1.5 mm recessed underside alignment boss nesting into forward D1 pocket." },
+  { id: "D3", name: "Midship Cargo Hatch", qty: 1, dims: "46 L × 38 W × 5.0 H", group: "Deck", interface: "1.5 mm recessed underside alignment boss nesting into midship D1 pocket." },
+  { id: "D4", name: "Mast Tabernacles (Collars)", qty: 2, dims: "18 L × 18 W × 10 H", group: "Deck", interface: "Square base pegs into D1; angled Ø 8.4 mm bores set 6° fore and 2° main mast rake." },
+  { id: "D5", name: "Side Fender / Ladder Racks", qty: 2, dims: "48 L × 14 H × 5.5 T", group: "Deck", interface: "Three Ø 3.0 × 5.0 mm rear mounting pegs plugging into H2 hull side sockets." },
+  { id: "C1", name: "Lower Poop Cabin", qty: 1, dims: "88 L × 86 W × 34 H", group: "Cabin", interface: "Bottom perimeter lip seats into aft deck recess; forward doorway and twin windows." },
+  { id: "C2", name: "Upper Wheelhouse Tier", qty: 1, dims: "62 L × 56 W × 24 H", group: "Cabin", interface: "2.0 mm recessed skirt nests onto C1 roof perimeter; three side windows per side." },
+  { id: "C3", name: "Roof Skylight Coaming", qty: 1, dims: "28 L × 24 W × 6.0 H", group: "Cabin", interface: "Snaps into 1.0 mm matching recess on top of C2 wheelhouse roof." },
+  { id: "R1", name: "Stern Rudder & Straps", qty: 1, dims: "48 H × 24 W × 4.5 T", group: "Cabin", interface: "Integrated horizontal hinge straps with Ø 3.0 × 6.0 mm pintles engaging H3 sockets." },
+  { id: "M1", name: "Foremast", qty: 1, dims: "245 L (Ø 8.5 to 6.0)", group: "Spars", interface: "6 × 6 × 15 mm square anti-rotation keel tenon; Ø 4.0 mm yard cross-bore at 175 mm." },
+  { id: "M2", name: "Mainmast", qty: 1, dims: "230 L (Ø 8.5 to 6.0)", group: "Spars", interface: "6 × 6 × 15 mm square anti-rotation keel tenon; Ø 4.0 mm yard cross-bore at 162 mm." },
+  { id: "Y1", name: "Fore Lateen Yard", qty: 1, dims: "275 L (Ø 6.5 to 4.0)", group: "Spars", interface: "2.2 W × 3.0 D mm underside sail groove; Ø 3.8 mm saddle pin at 38% span (42° pitch)." },
+  { id: "Y2", name: "Main Lateen Yard", qty: 1, dims: "245 L (Ø 6.5 to 4.0)", group: "Spars", interface: "2.2 W × 3.0 D mm underside sail groove; Ø 3.8 mm saddle pin at 38% span (42° pitch)." },
+  { id: "S1", name: "Fore Lateen Sail", qty: 1, dims: "255 × 175 × 195", group: "Spars", interface: "1.5 mm curved shell with 2.0 mm hems; 2.5 mm cylindrical luff bead slides into Y1." },
+  { id: "S2", name: "Main Lateen Sail", qty: 1, dims: "225 × 155 × 175", group: "Spars", interface: "1.5 mm curved shell with 2.0 mm hems; 2.5 mm cylindrical luff bead slides into Y2." },
+  { id: "B1", name: "Trapezoidal Pedestal", qty: 1, dims: "185 L × 75 W × 38 H", group: "Stand", interface: "Top mortise slots (8 × 45 × 6 mm) for cradles; 1.2 mm front plaque pocket; hollow base." },
+  { id: "B2", name: "Contoured Hull Cradles", qty: 2, dims: "68 W × 28 H × 7.6 T", group: "Stand", interface: "Bottom tenons slot into B1; top arcs match hull sections at 145 mm & 295 mm from bow." },
+  { id: "B3", name: "Glyph Nameplate Plaque", qty: 1, dims: "92 L × 24 H × 3.0 T", group: "Stand", interface: "1.2 mm raised relief characters on beveled plate; glues flush into B1 front pocket." }
+];
+
+const subAssemblies = [
+  {
+    id: "sub1",
+    tab: "01. Hull & Bow (4 Parts)",
+    title: "Sub-Assembly 1: Modular Hull & Bow Assembly",
+    materials: "Printed parts H1, H2, H3, H4; four Ø 6.0 × 25 mm alignment dowels; medium-viscosity CA glue or slow-cure two-part epoxy; 180-grit sandpaper; bar clamps or heavy rubber bands.",
+    steps: [
+      { label: "1. Prep & Dry-Fit All Bulkheads", detail: "Inspect the flat mating faces of H1, H2, and H3 for brim remnants or corner lift. Rub each bulkhead lightly in a figure-eight motion on 180-grit sandpaper backed by a flat plate. Verify that H4 slides smoothly into the bow mortise of H1 and all four Ø 6.0 mm pins enter without binding." },
+      { label: "2. Bond Curved Stempost (H4) to Forward Hull (H1)", detail: "Apply an even coat of adhesive inside the vertical bow mortise of H1 and onto the 15 mm tenon of H4. Slide H4 back and downward until its outer prow curve blends flush with the H1 keel and sheer lines. Hold or clamp for 60 seconds." },
+      { label: "3. Join Forward Hull (H1) to Midship Hull (H2)", detail: "Seat two Ø 6.0 mm alignment pins into the rear sockets of H1. Coat both mating bulkhead faces thinly with adhesive, align the pins with the forward sockets of H2, and press firmly until the interlocking rubbing-strake tabs seat without gaps. Clamp lengthwise." },
+      { label: "4. Join Midship Hull (H2) to Aft Hull (H3)", detail: "Insert the remaining two Ø 6.0 mm pins into the rear sockets of H2. Apply adhesive to the mating bulkheads, guide H3 onto the pins, verify upper deck ledge continuity, and clamp the entire hull assembly lengthwise." },
+      { label: "5. Squeeze-Out Cleanup & Cure", detail: "Immediately wipe away excess adhesive along exterior planking grooves and internal deck ledges. Allow the joined hull to cure undisturbed for at least 2 hours before loading internal ballast or fitting the deck." }
+    ]
+  },
+  {
+    id: "sub2",
+    tab: "02. Deck & Fittings (7 Parts)",
+    title: "Sub-Assembly 2: Main Deck & Hull Fittings",
+    materials: "Cured Hull Assembly (H1–H4) loaded with 140 g internal keel ballast; printed parts D1, D2, D3, D4 (2×), and D5 (2×); medium CA glue or epoxy; fine sandpaper; painter's tape.",
+    steps: [
+      { label: "1. Dry-Fit & Bond Main Deck Plate (D1)", detail: "Clean any stray filament from the 3.5 × 4.0 mm internal perimeter ledge inside H1–H4. Dry-fit D1 to confirm it drops flush below the bulwark rail and aligns the mast holes over the internal keel steps. Apply a continuous bead of adhesive along the internal ledge, lower D1 straight down, and tape the perimeter until set." },
+      { label: "2. Install Mast Tabernacles (D4)", detail: "Check the rake angle of both tabernacles: the forward collar tilts aft at 6°, while the midship/mainmast collar tilts aft at 2°. Apply adhesive to the square base pegs and press both collars firmly into their square deck slots with the angled bores facing the stern." },
+      { label: "3. Seat Cargo Hatches (D2 & D3)", detail: "Apply adhesive to the recessed underside bosses of Forward Cargo Hatch D2 and Midship Cargo Hatch D3. Press each hatch squarely into its corresponding rectangular deck pocket until flush." },
+      { label: "4. Mount Side Fender / Ladder Racks (D5)", detail: "Locate the three Ø 3.0 mm mounting sockets along the upper exterior sheer of H2 on both port and starboard sides. Apply adhesive to the three rear pegs on each D5 rack and press firmly into the hull sockets, holding for 45 seconds to guarantee horizontal alignment." }
+    ]
+  },
+  {
+    id: "sub3",
+    tab: "03. Cabin & Rudder (4 Parts)",
+    title: "Sub-Assembly 3: Aft Superstructure & Steering Gear",
+    materials: "Pre-assembled Hull & Deck; printed parts C1, C2, C3, and R1; medium CA glue; fine-grit sandpaper; masking tape.",
+    steps: [
+      { label: "1. Install Lower Poop Cabin (C1)", detail: "Sand the aft deck recess smooth and dry-fit C1 with its recessed doorway and twin windows facing forward toward the bow. Apply adhesive along the bottom perimeter lip, seat C1 squarely into the aft deck recess, and tape down while curing." },
+      { label: "2. Nest Upper Wheelhouse Tier (C2)", detail: "Orient C2 so its three forward windows align above the doorway of C1. Coat the 2.0 mm bottom recessed skirt with adhesive and press C2 evenly onto the roof perimeter of C1 without overhangs." },
+      { label: "3. Attach Roof Skylight Coaming (C3)", detail: "Apply a light bead of adhesive to the underside edge of C3 and press it into the 1.0 mm rectangular recess centered on the C2 wheelhouse roof." },
+      { label: "4. Mount Stern Rudder (R1)", detail: "Apply a small dab of adhesive to the two Ø 3.0 × 6.0 mm pintle pins on the horizontal straps of R1. Align both pins with the sternpost gudgeon sockets on H3 and press completely home, keeping the rudder blade vertical and parallel to the keel centerline." }
+    ]
+  },
+  {
+    id: "sub4",
+    tab: "04. Masts & Sails (6 Parts)",
+    title: "Sub-Assembly 4: Masts, Yards & Lateen Sails",
+    materials: "Pre-assembled Hull, Deck & Cabin; printed parts M1, M2, Y1, Y2, S1, and S2; medium CA gel glue; fine sandpaper.",
+    steps: [
+      { label: "1. Slide Lateen Sails (S1, S2) into Yard Grooves (Y1, Y2)", detail: "On a flat workbench, slide the 2.5 mm cylindrical luff bead along the straight edge of Fore Lateen Sail S1 into the 2.2 × 3.0 mm underside groove of Fore Yard Y1. Center the sail and secure both the tack (front) and peak (aft) ends with a drop of CA gel. Repeat for Main Sail S2 and Main Yard Y2." },
+      { label: "2. Join Yards to Masts (M1, M2)", detail: "Dry-fit the Ø 3.8 mm saddle pin on Y1 into the upper cross-bore socket of Foremast M1 to verify the 42° hoist pitch. Apply adhesive inside the mast socket, press the saddle pin fully home, and let cure flat. Repeat for Y2 and Mainmast M2." },
+      { label: "3. Step Rigged Masts into Deck Tabernacles (D4)", detail: "Clean the 6 × 6 × 15 mm square anti-rotation tenons at the base of M1 and M2. Slide the Foremast unit through the forward D4 collar (6° forward rake) and the Mainmast unit through the aft D4 collar (2° forward rake) until both tenons seat firmly in the internal keel steps. Leave unglued if removable transport is desired, or bond permanently with CA glue." }
+    ]
+  },
+  {
+    id: "sub5",
+    tab: "05. Display Cradle (3 Parts)",
+    title: "Sub-Assembly 5: Weighted Display Cradle",
+    materials: "Completed structural URU ship; printed parts B1, B2 (2×), and B3; 220–250 g steel washers or shot; plaster or slow-cure epoxy; CA glue; four 1.5 mm silicone bumper feet.",
+    steps: [
+      { label: "1. Load Pedestal Ballast", detail: "Invert Trapezoidal Pedestal B1 and pack its hollow underside cavity with 220–250 g of steel washers or shot embedded in plaster or slow-cure epoxy. Seal the underside flush and attach four silicone non-slip bumper feet at the corners." },
+      { label: "2. Insert Contoured Hull Cradles (B2)", detail: "Apply adhesive inside the two top mortise slots (8 × 45 × 6 mm) of B1. Press the bottom tenons of both contoured cradles B2 squarely into the slots, verifying that their upper curved profiles match the hull cross-sections at 145 mm and 295 mm from the bow." },
+      { label: "3. Bond Glyph Nameplate Plaque (B3)", detail: "Apply a thin, even layer of adhesive inside the 1.2 mm recessed pocket on the beveled front face of B1. Press Glyph Nameplate Plaque B3 flush into the pocket and wipe away any squeeze-out." },
+      { label: "4. Seat Completed Structural Vessel", detail: "Once cured, rest the assembled URU hull gently onto the two contoured cradles B2 and verify level fore-and-aft balance before starting cordage rigging." }
+    ]
+  }
+];
+
+const troubleshooting = [
+  { code: "A. Bulwark Alignment Gaps", symptom: "Hull seams fail to close flush", cause: "Corner lifting (warping) on vertical bulkhead print faces during cooling.", fix: "Print with an 8–10 mm brim in an enclosed chamber; flatten warped bulkheads on 180-grit sandpaper over glass using figure-eight strokes; bond with gap-filling two-part epoxy." },
+  { code: "B. Tight Dowel / Socket Fit", symptom: "Ø 6 mm pins bind in sockets", cause: "FDM hole shrinkage and Z-seam over-extrusion inside vertical bores.", fix: "Set slicer XY Hole Compensation to +0.10 mm; ream sockets gently by hand with a Ø 6.0 mm drill bit; sand printed pins or substitute Ø 5.8 mm wooden/carbon dowels." },
+  { code: "C. Snapped Yard Saddle Pins", symptom: "Ø 3.8 mm pins shear off", cause: "Inter-layer shear stress if spars were printed vertically or dropped.", fix: "Always print spars horizontally. Repair broken joints by drilling a 1.5 mm axial hole into both spar and mast and splinting with a brass rod or steel paperclip pin set in CA glue." },
+  { code: "D. Deck Plate (D1) Length Mismatch", symptom: "Deck binds on hull ledge", cause: "Cumulative glue-line thickness across H1–H3 modular bulkhead joints.", fix: "Dry-fit D1 while clamping H1–H3; use the two-piece scarf-jointed deck variant to trim center length; warm upper hull walls briefly with a hair dryer to snap a tight deck into place." },
+  { code: "E. Rattling or Warped Ballast Bay", symptom: "Hull floor deforms", cause: "Loose metal shot shifting, or exothermic heat from bulk 5-minute epoxy.", fix: "Embed weights in slow-cure 20-minute epoxy, silicone caulk, or plaster; pack remaining void space tightly with dense foam or cotton batting before sealing D1." },
+  { code: "F. Mast Bowing Under Rigging", symptom: "Masts curve forward/aft", cause: "Thermoplastic creep caused by over-tensioned standing rigging lines.", fix: "Tie shrouds with minimal tension (just straight, never guitar-string tight) and soak cords in 1:1 diluted PVA glue so they dry rigid without pulling on the masts." },
+  { code: "G. Fuzzy Out-of-Scale Twine", symptom: "Hairy fibers obscure details", cause: "Unprocessed natural jute staple fibers flaring out at scale diameter.", fix: "Draw twine over beeswax prior to knotting, pass a lighter flame rapidly over loose fuzz for a fraction of a second, and seal with diluted PVA craft glue." },
+  { code: "H. Slipping Knots on Plastic", symptom: "Rigging loosens over time", cause: "Low surface friction between natural cordage and smooth PETG walls.", fix: "Lightly scuff tie-down rungs (D5) with fine sandpaper before rigging and lock every finished Clove Hitch or half-hitch with a toothpick micro-drop of thin CA glue." }
+];
+---
+
+<UruLayout
+  title="3D Printable URU Sailing Vessel — 24-Part Scale Model & Rigging Manual | ZUR-URU"
+  description="Download the 21-page fabrication, assembly, and traditional jute rigging manual for the 450 mm 24-part 3D-printable URU traditional sailing ship. Engineered support-free for desktop FDM printing in Matte PETG."
+>
+  <!-- Hero & Maker Invitation -->
+  <section class="py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden border-b border-white/5">
+    <div class="absolute inset-0 bg-gradient-to-b from-amber-500/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10 space-y-8">
+      
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/" class="text-xs font-mono text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600 font-mono text-xs">/</span>
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold">
+          Community Maker Project
+        </span>
+        <span class="text-xs font-mono text-slate-500">100% Support-Free Design</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-xs font-mono font-semibold text-sky-300">
+            <span>⛵ Off-Duty Hardware Project for URU Users</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+            URU Traditional Sailing Vessel <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400">3D Printed Scale Model</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Our ZUR-URU archiver is named after the legendary handcrafted wooden <em>Uru</em> ships of Beypore, Keralam. As a fun physical companion to the software, we engineered an <strong class="text-white">interlocking 24-part, 450 mm desktop scale model</strong> complete with weighted keel ballast, glyph nameplate cradle, and authentic jute cordage rigging.
+          </p>
+
+          <!-- Dimension Chips -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-[#0f1422] border border-white/10">
+              <div class="text-[10px] text-slate-400 uppercase">Hull Length</div>
+              <div class="text-lg font-bold text-amber-400">450 mm</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0f1422] border border-white/10">
+              <div class="text-[10px] text-slate-400 uppercase">Beam Width</div>
+              <div class="text-lg font-bold text-sky-400">116 mm</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0f1422] border border-white/10">
+              <div class="text-[10px] text-slate-400 uppercase">Mounted Height</div>
+              <div class="text-lg font-bold text-emerald-400">365 mm</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0f1422] border border-white/10">
+              <div class="text-[10px] text-slate-400 uppercase">Modular Parts</div>
+              <div class="text-lg font-bold text-purple-400">24 Parts</div>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
+            <a
+              href="/model/URU_Ship_3D_Print_Assembly_Manual.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl theme-btn-primary text-black font-bold transition-all"
+            >
+              <span>📄 Download Full 21-Page Manual (PDF)</span>
+            </a>
+            <a
+              href="https://github.com/sumatrasys/ZUR-URU"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#141824] hover:bg-[#1a2030] text-slate-300 hover:text-white border border-white/10 transition-colors"
+            >
+              <span>📦 Follow Model Assets on GitHub</span>
+            </a>
+            <a
+              href="/#forum"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors"
+            >
+              <span>💬 Share Your Print in Discussions</span>
+            </a>
+          </div>
+
+          <!-- Tolerance Notice -->
+          <div class="p-4 rounded-xl bg-[#0e1320] border-l-4 border-l-amber-400 border border-white/10 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-amber-300 font-mono uppercase tracking-wider block mb-1">Core Anti-Fragility &amp; Tolerance Standard</strong>
+            Zero Z-axis overhangs and zero ugly support scars: long cylindrical spars, curved stempost, and stern rudder print horizontally so filament extrusions run parallel to bending loads. Calibrated <code class="text-sky-300">0.15 mm</code> radial clearance for permanent glued joints and <code class="text-emerald-300">0.22 mm</code> radial clearance for tool-free friction fits.
+          </div>
+        </div>
+
+        <!-- Right Interactive Photo Showcase -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-2xl bg-[#0f1422] border border-white/10 p-3 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between px-1">
+              <div class="text-xs font-mono text-slate-300 font-semibold" id="stage-caption">
+                Stage B: Completed Build with Natural Jute Rigging
+              </div>
+              <div class="flex items-center gap-1.5 font-mono text-[11px]">
+                <button
+                  id="btn-stage-b"
+                  onclick="setStageView('b')"
+                  class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold transition-all cursor-pointer"
+                >
+                  Rigged Finish
+                </button>
+                <button
+                  id="btn-stage-a"
+                  onclick="setStageView('a')"
+                  class="px-2.5 py-1 rounded-lg bg-[#141824] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer"
+                >
+                  Raw 24-Part Print
+                </button>
+              </div>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden bg-[#080b14] border border-white/5 aspect-[4/3]">
+              <img
+                id="img-stage-b"
+                src="/model/uru-ship-rigged.jpg"
+                alt="Finished 450mm URU scale vessel with natural jute twine rigging and heavy bow fender"
+                class="w-full h-full object-cover object-center transition-opacity duration-300"
+              />
+              <img
+                id="img-stage-a"
+                src="/model/uru-ship-unrigged.webp"
+                alt="Precision-fitted 24-part matte grey PETG URU ship assembly on weighted display cradle"
+                class="w-full h-full object-contain bg-white hidden transition-opacity duration-300"
+              />
+            </div>
+
+            <p class="text-[11px] text-slate-400 px-1 leading-relaxed" id="stage-desc">
+              <strong class="text-white">Figure 1B — Finished Display Piece:</strong> After spiral sail lacing, masthead shroud tensioning, and wrapping the carved prow stempost with chunky 2.0 mm natural jute twine fender cordage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. HARDWARE, MATERIAL & SLICER SPECIFICATIONS -->
+  <section class="py-12 px-4 sm:px-6 bg-[#0a0d16] border-b border-white/5" id="slicer-specs">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Section 02 · Fabrication Baseline</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">3D Printer Hardware, Filament &amp; Slicer Specs</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">
+          Tight dimensional repeatability across modular bulkheads and crisp relief details on the glyph plaque rely on calibrated CoreXY thermal stability.
+        </p>
+      </div>
+
+      <!-- 3-Column Specs Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-wider text-sky-400 font-bold flex items-center gap-2">
+            <span>🖨️</span>
+            <span>Printer Kinematics &amp; Volume</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><strong class="text-white">Architecture:</strong> Enclosed CoreXY FDM/FFF, linear rails or hardened rods, dual/triple Z leadscrews, Input Shaping.</li>
+            <li><strong class="text-white">Build Volume:</strong> <code class="text-amber-300">350 × 350 × 300 mm</code> (single-piece 335 mm Main Deck <code class="text-sky-300">D1</code>), or <code class="text-emerald-300">256 × 256 × 265 mm</code> via scarf-jointed 2-piece deck variant.</li>
+            <li><strong class="text-white">Precision:</strong> X/Y <code class="text-slate-200">&le; 0.0125 mm</code>, Z <code class="text-slate-200">&le; 0.0025 mm</code>, repeatability <code class="text-slate-200">&plusmn; 0.10 mm</code>.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-2">
+            <span>🧵</span>
+            <span>Hotend, Nozzle &amp; Filament</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><strong class="text-white">Extruder &amp; Bed:</strong> Dual-gear hardened steel direct-drive (<code class="text-slate-200">&ge; 50 N</code>), all-metal hotend (<code class="text-slate-200">&ge; 300 °C</code>), textured/satin PEI sheet, sealed chamber <code class="text-slate-200">45–55 °C</code>.</li>
+            <li><strong class="text-white">Nozzles:</strong> <code class="text-amber-300">0.40 mm</code> flat-tip (0.8–1.0 mm tip flat width for ironing) + optional <code class="text-sky-300">0.20 mm</code> for nameplate <code class="text-sky-300">B3</code>.</li>
+            <li><strong class="text-white">Material:</strong> Matte PETG or PETG-CF (10–15% carbon fiber), 1.75 mm, pre-dried at <code class="text-emerald-300">65 °C for 6h (&lt;15% RH)</code>.</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
+            <span>🌡️</span>
+            <span>Thermal &amp; Slicer Profile</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><strong class="text-white">Wall Engine:</strong> Arachne variable-width walls (<code class="text-slate-200">0.42 mm</code> outer / <code class="text-slate-200">0.45 mm</code> inner &amp; top).</li>
+            <li><strong class="text-white">Temps &amp; Cooling:</strong> Nozzle <code class="text-amber-300">250 °C / 245 °C</code>, bed <code class="text-amber-300">80 °C</code>, chamber <code class="text-amber-300">45–50 °C</code>; fan 0% (L1–3), 25–35% standard, 70% window bridges.</li>
+            <li><strong class="text-white">Compensations:</strong> <code class="text-sky-300">0.15–0.20 mm</code> elephant's foot, <code class="text-sky-300">+0.06 mm</code> XY hole comp, <code class="text-sky-300">10–15 mm</code> scarf seams, ironing (15% flow, 30 mm/s).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Component-Specific Slicing Matrix Table -->
+      <div class="rounded-2xl bg-[#0f1422] border border-white/10 overflow-hidden shadow-lg">
+        <div class="px-5 py-3.5 bg-[#121624] border-b border-white/10 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white font-mono">Component-Specific Slicing Matrix (Zero Supports Across All 24 Parts)</h3>
+          <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">0 Supports</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/10 bg-[#0b0e17] text-slate-400 font-mono text-[11px] uppercase">
+                <th class="py-3 px-4">Component Group</th>
+                <th class="py-3 px-4">Layer Height</th>
+                <th class="py-3 px-4">Wall Loops</th>
+                <th class="py-3 px-4">Infill &amp; Pattern</th>
+                <th class="py-3 px-4">Orientation, Adhesion &amp; Support Rules</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              {slicingMatrix.map((row) => (
+                <tr class="hover:bg-white/[0.02] transition-colors">
+                  <td class="py-3 px-4 font-bold text-white font-mono whitespace-nowrap">{row.group}</td>
+                  <td class="py-3 px-4 font-mono text-amber-300 whitespace-nowrap">{row.layer}</td>
+                  <td class="py-3 px-4 font-mono text-sky-300">{row.walls}</td>
+                  <td class="py-3 px-4 font-mono text-emerald-300 whitespace-nowrap">{row.infill}</td>
+                  <td class="py-3 px-4 text-slate-300 leading-relaxed">{row.rules}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. MASTER 24-PART BOM & BALLAST ENGINEERING -->
+  <section class="py-12 px-4 sm:px-6 bg-[#090b10] border-b border-white/5" id="bom">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Section 03 · Complete Hardware Schedule</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Master 24-Part Bill of Materials &amp; Ballast</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">
+            Verify all 24 printed parts plus four <code class="text-amber-300">Ø 6.0 × 25 mm</code> alignment dowels before starting assembly.
+          </p>
+        </div>
+
+        <!-- Group Filter Buttons -->
+        <div class="flex flex-wrap gap-1.5 font-mono text-[11px]" id="bom-filters">
+          {['All', 'Hull', 'Deck', 'Cabin', 'Spars', 'Stand'].map((grp) => (
+            <button
+              data-group={grp}
+              onclick={`filterBom('${grp}')`}
+              class={`bom-filter-btn px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${grp === 'All' ? 'bg-amber-500 text-black font-bold border-amber-500' : 'bg-[#0f1422] text-slate-300 border-white/10 hover:text-white'}`}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- CoG & Structural Stability Engineering Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-[#0e1320] border border-amber-500/30 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-amber-300">⚖️ Internal Keel Ballast</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">130–150 g</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pack the open floor cavity (<code class="text-sky-300">85 × 28 × 18 mm</code>) inside Midship Hull <code class="text-amber-300">H2</code> with <strong>140 g</strong> of steel BBs, lead shot, or M8 steel nuts set in slow-cure epoxy, caulk, or plaster before sealing the deck. Pulls CoG well below the cradle line.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0e1320] border border-sky-500/30 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-sky-300">⚓ Display Pedestal Ballast</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">220–250 g</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Fill the hollow underside of Pedestal <code class="text-amber-300">B1</code> with steel washers set in plaster or slow-cure epoxy, seal with a 2 mm base plate, and apply four <code class="text-sky-300">1.5 mm</code> silicone bumper feet to prevent tipping or desk sliding.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#0e1320] border border-emerald-500/30 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-emerald-300">📐 Rigid Triangular Spar Truss</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">42° Fixed Pitch</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Square keel tenons on <code class="text-amber-300">M1 / M2</code> stop mast twist, while saddle pins on <code class="text-amber-300">Y1 / Y2</code> lock the yards at a fixed 42° hoist pitch. Rigid 1.5 mm sails lock into yard grooves, creating a self-supporting truss needing zero string tension.
+          </p>
+        </div>
+      </div>
+
+      <!-- Complete BOM Table -->
+      <div class="rounded-2xl bg-[#0f1422] border border-white/10 overflow-hidden shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/10 bg-[#0b0e17] text-slate-400 font-mono text-[11px] uppercase">
+                <th class="py-3 px-4">Part ID</th>
+                <th class="py-3 px-4">Component Name</th>
+                <th class="py-3 px-4 text-center">Qty</th>
+                <th class="py-3 px-4">Key Dimensions (mm)</th>
+                <th class="py-3 px-4">Joint &amp; Alignment Interface</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300" id="bom-tbody">
+              {bomParts.map((part) => (
+                <tr class="bom-row hover:bg-white/[0.02] transition-colors" data-group={part.group}>
+                  <td class="py-2.5 px-4 font-mono font-bold text-amber-400">{part.id}</td>
+                  <td class="py-2.5 px-4 font-semibold text-white whitespace-nowrap">{part.name}</td>
+                  <td class="py-2.5 px-4 text-center font-mono text-sky-300">{part.qty}</td>
+                  <td class="py-2.5 px-4 font-mono text-slate-300 whitespace-nowrap">{part.dims}</td>
+                  <td class="py-2.5 px-4 text-slate-400 leading-relaxed">{part.interface}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. MODULAR 5 SUB-ASSEMBLY INTERACTIVE STEPPER -->
+  <section class="py-12 px-4 sm:px-6 bg-[#0a0d16] border-b border-white/5" id="assembly">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Sections 04–08 · Build Sequence</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Five Modular Sub-Assemblies</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Select each sub-assembly stage below to inspect required materials and step-by-step alignment procedures.
+        </p>
+      </div>
+
+      <!-- Sub-Assembly Tabs -->
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        {subAssemblies.map((sub, idx) => (
+          <button
+            id={`tab-${sub.id}`}
+            onclick={`selectSubAssembly('${sub.id}')`}
+            class={`sub-tab px-4 py-2.5 rounded-xl border transition-all cursor-pointer ${idx === 0 ? 'bg-amber-500 text-black font-bold border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]' : 'bg-[#0f1422] text-slate-300 border-white/10 hover:border-amber-500/40 hover:text-white'}`}
+          >
+            {sub.tab}
+          </button>
+        ))}
+      </div>
+
+      <!-- Sub-Assembly Panels -->
+      <div class="relative">
+        {subAssemblies.map((sub, idx) => (
+          <div
+            id={`panel-${sub.id}`}
+            class={`sub-panel p-6 sm:p-8 rounded-2xl bg-[#0f1422] border border-white/10 space-y-5 shadow-xl ${idx === 0 ? '' : 'hidden'}`}
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <h3 class="text-xl font-bold text-white">{sub.title}</h3>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 w-fit">
+                Stage {idx + 1} of 5
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#090b10] border border-amber-500/20 text-xs text-slate-300">
+              <strong class="text-amber-300 font-mono">Required Materials:</strong> {sub.materials}
+            </div>
+
+            <div class="space-y-3">
+              {sub.steps.map((s) => (
+                <div class="p-4 rounded-xl bg-[#090b10] border border-white/5 space-y-1">
+                  <div class="text-xs sm:text-sm font-bold text-white font-mono">{s.label}</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">{s.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. TRADITIONAL JUTE TWINE RIGGING GUIDE -->
+  <section class="py-12 px-4 sm:px-6 bg-[#090b10] border-b border-white/5" id="rigging">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Section 09 · Traditional Maritime Craft</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Scale Model Rigging &amp; Jute Twine Binding Guide</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">
+          Traditional URU vessels are famed for their chunky coir/hemp bow fenders, spiral-laced lateen yards, and multi-strand shroud tackles. Follow these four stages without bending the plastic spars.
+        </p>
+      </div>
+
+      <!-- Cordage & Fiber Prep -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="text-xs font-mono font-bold text-amber-400 uppercase">🧶 Primary Cordage</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            <strong>1-ply Natural Jute Twine</strong> (<code class="text-amber-300">1.0–1.5 mm</code> diameter) for standing rigging, shrouds, and sail lacing, plus <code class="text-amber-300">2.0 mm</code> (or doubled 1.5 mm) jute cord for the heavy prow fender wrap.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="text-xs font-mono font-bold text-sky-400 uppercase">🪢 Ready Alternatives</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            <code class="text-sky-300">1.0 mm</code> Hemp Jewelry Cord (low fuzz), <code class="text-sky-300">0.8–1.2 mm</code> Unbleached Linen Cord, <code class="text-sky-300">1.0 mm</code> Waxed Cotton Cord (high grip), Unbleached Kraft Baker's Twine, or Fine Sisal.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="text-xs font-mono font-bold text-emerald-400 uppercase">🕯️ Workshop Prep Tip</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Draw cords across a block of <strong>beeswax or candle wax</strong> to tame stray fibers, stiffen cut tips with CA glue sliced at <code class="text-emerald-300">45°</code> for self-threading needles, and lock knots with <code class="text-emerald-300">1:1</code> diluted PVA glue.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Stage Rigging Sequence Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-amber-400">STAGE A</span>
+            <span class="text-[11px] font-mono text-slate-400">Clove Hitch &rarr; Reef Knot</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Yard &amp; Sail Spiral Lacing</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Anchor 1.0 mm twine to the lower tack of Fore Yard <code class="text-amber-300">Y1</code> with a <strong>Clove Hitch</strong> backed by an overhand knot. Stitch through each reinforced luff hole along Sail <code class="text-amber-300">S1</code>, spiraling evenly over the yard. Tie off at the peak with a <strong>Reef (Square) Knot</strong> (15–20 mm tail). Repeat for <code class="text-amber-300">Y2</code> &amp; <code class="text-amber-300">S2</code>.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-amber-400">STAGE B</span>
+            <span class="text-[11px] font-mono text-slate-400">West Country Whipping</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Heavy Prow / Bow Fender Binding</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Slip knot 2.0 mm jute cord around the lower curve of Curved Stempost <code class="text-amber-300">H4</code>. Wind tight overlapping coils upward, packing firmly with your thumb into a thick fender. Lock with horizontal seizing wraps, finish underneath with <strong>West Country Whipping</strong> sealed with CA glue, and drape loose mooring loops over the forward cleat.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-amber-400">STAGE C</span>
+            <span class="text-[11px] font-mono text-slate-400">3–4 Cord Pairs / Mast</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Masthead Rigging Nodes</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Cut 3–4 long pairs of 1.0 mm twine per mast. Anchor each pair tightly against the upper shoulder stop of Foremast <code class="text-amber-300">M1</code> and Mainmast <code class="text-amber-300">M2</code> using a Clove Hitch and single overhand lock knot, leaving shroud and forestay legs hanging neatly to the deck.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#0f1422] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-amber-400">STAGE D</span>
+            <span class="text-[11px] font-mono text-emerald-400">Slack-Only Tension + 1:1 PVA</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Shrouds, Dead-Eye Cinch Loops &amp; Sealing</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Lead shroud legs to Side Fender Racks <code class="text-amber-300">D5</code> and cleats. Wrap 2–3 decorative cinch turns to mimic dead-eye tackles—pull <em>only taut enough to remove slack</em> (excess tension will bow plastic masts!). Lock with a Clove Hitch + micro CA drop, then brush <strong>1:1 diluted PVA glue</strong> over knots to stiffen lines invisibly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. TROUBLESHOOTING MATRIX & COMMUNITY CALL -->
+  <section class="py-12 px-4 sm:px-6 bg-[#0a0d16]" id="troubleshooting">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Section 10 · Diagnostic Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Troubleshooting &amp; Workshop Tinkering Matrix</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Quick corrective solutions for mechanical fit, thermal warp, or cordage fuzz during assembly.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#0f1422] border border-white/10 overflow-hidden shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/10 bg-[#0b0e17] text-slate-400 font-mono text-[11px] uppercase">
+                <th class="py-3 px-4">Observed Glitch / Failure Mode</th>
+                <th class="py-3 px-4">Root Technical Cause</th>
+                <th class="py-3 px-4">Workshop Tinkering &amp; Corrective Solution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              {troubleshooting.map((t) => (
+                <tr class="hover:bg-white/[0.02] transition-colors">
+                  <td class="py-3 px-4">
+                    <div class="font-bold text-white font-mono">{t.code}</div>
+                    <div class="text-[11px] text-amber-300">{t.symptom}</div>
+                  </td>
+                  <td class="py-3 px-4 text-slate-400 leading-relaxed">{t.cause}</td>
+                  <td class="py-3 px-4 text-slate-300 leading-relaxed">{t.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Encouragement & Show-Off CTA -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-amber-500/10 via-[#0f1422] to-sky-500/10 border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-xl font-bold text-white">Printed Your Own URU Vessel? Show the Fleet!</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Whether you printed it in classic matte grey PETG, carbon-filled stealth black, or wood-fill PLA with hand-dyed coir cordage—we'd love to see it on your desk next to your terminal running <code class="text-amber-300">uru</code>. Drop a photo or build tip in our GitHub Discussions!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 font-mono text-xs shrink-0">
+          <a
+            href="/#forum"
+            class="px-5 py-3 rounded-xl theme-btn-primary text-black font-bold transition-all"
+          >
+            💬 Post in Discussions
+          </a>
+          <a
+            href="/model/URU_Ship_3D_Print_Assembly_Manual.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-xl bg-[#141824] hover:bg-[#1a2030] text-slate-300 hover:text-white border border-white/10 transition-colors"
+          >
+            📄 Save PDF Manual
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Toggle Stage A vs Stage B Reference Images
+    function setStageView(stage) {
+      const imgA = document.getElementById('img-stage-a');
+      const imgB = document.getElementById('img-stage-b');
+      const btnA = document.getElementById('btn-stage-a');
+      const btnB = document.getElementById('btn-stage-b');
+      const caption = document.getElementById('stage-caption');
+      const desc = document.getElementById('stage-desc');
+
+      if (!imgA || !imgB || !btnA || !btnB) return;
+
+      if (stage === 'a') {
+        imgB.classList.add('hidden');
+        imgA.classList.remove('hidden');
+        btnA.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold transition-all cursor-pointer';
+        btnB.className = 'px-2.5 py-1 rounded-lg bg-[#141824] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
+        if (caption) caption.textContent = 'Stage A: Completed 24-Part 3D-Printed Hull & Rig';
+        if (desc) desc.innerHTML = '<strong class="text-white">Figure 1A — Pre-Rigging Assembly:</strong> Precision-fitted 24-part matte grey PETG assembly mounted on its weighted display cradle prior to natural cordage lacing.';
+      } else {
+        imgA.classList.add('hidden');
+        imgB.classList.remove('hidden');
+        btnB.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold transition-all cursor-pointer';
+        btnA.className = 'px-2.5 py-1 rounded-lg bg-[#141824] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
+        if (caption) caption.textContent = 'Stage B: Completed Build with Natural Jute Rigging';
+        if (desc) desc.innerHTML = '<strong class="text-white">Figure 1B — Finished Display Piece:</strong> After spiral sail lacing, masthead shroud tensioning, and wrapping the carved prow stempost with chunky 2.0 mm natural jute twine fender cordage.';
+      }
+    }
+
+    // BOM Group Filter
+    function filterBom(group) {
+      const rows = document.querySelectorAll('.bom-row');
+      const btns = document.querySelectorAll('.bom-filter-btn');
+
+      rows.forEach(row => {
+        if (group === 'All' || row.getAttribute('data-group') === group) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      btns.forEach(btn => {
+        if (btn.getAttribute('data-group') === group) {
+          btn.className = 'bom-filter-btn px-3 py-1.5 rounded-lg border transition-all cursor-pointer bg-amber-500 text-black font-bold border-amber-500';
+        } else {
+          btn.className = 'bom-filter-btn px-3 py-1.5 rounded-lg border transition-all cursor-pointer bg-[#0f1422] text-slate-300 border-white/10 hover:text-white';
+        }
+      });
+    }
+
+    // Sub-Assembly Tab Switcher
+    function selectSubAssembly(id) {
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.sub-tab').forEach(t => {
+        t.className = 'sub-tab px-4 py-2.5 rounded-xl border transition-all cursor-pointer bg-[#0f1422] text-slate-300 border-white/10 hover:border-amber-500/40 hover:text-white';
+      });
+
+      const targetPanel = document.getElementById('panel-' + id);
+      const targetTab = document.getElementById('tab-' + id);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'sub-tab px-4 py-2.5 rounded-xl border transition-all cursor-pointer bg-amber-500 text-black font-bold border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]';
+      }
+    }
+  </script>
+</UruLayout>
