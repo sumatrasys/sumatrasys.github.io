@@ -165,6 +165,31 @@ body {
   box-shadow: 0 0 28px var(--accent-glow) !important;
 }
 
+@keyframes downloadsBreathing {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.2), inset 0 0 6px rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.38);
+    background-color: rgba(16, 185, 129, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.58), inset 0 0 10px rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.85);
+    background-color: rgba(16, 185, 129, 0.24);
+  }
+}
+
+.downloads-breathing-btn {
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  background-color: rgba(16, 185, 129, 0.12);
+  animation: downloadsBreathing 2.8s ease-in-out infinite;
+}
+
+[data-theme="light"] .downloads-breathing-btn {
+  color: #047857 !important;
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
 .theme-accent-gradient {
   background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 50%, #818cf8 100%);
   -webkit-background-clip: text;
