@@ -114,13 +114,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
 
         <!-- Main Nav Links -->
         <nav class="hidden md:flex items-center gap-3 lg:gap-4 text-xs font-mono">
+          <a href="/#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
+          <a href="/workbench#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
+          <a href="/workbench#benchmarks" class="text-slate-400 hover:text-white transition-colors">Benchmarks</a>
           <a href="/rnd" class="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1 font-semibold">
             <span>🔬 R&amp;D Focus</span>
           </a>
-          <a href="/#triad" class="text-slate-400 hover:text-white transition-colors">Architecture</a>
-          <a href="/#terminal" class="text-slate-400 hover:text-white transition-colors">Cockpit</a>
-          <a href="/#benchmarks" class="text-slate-400 hover:text-white transition-colors">Benchmarks</a>
-          <a href="/#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
+          <a href="/workbench#inspector" class="text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span>Inspector</span>
           </a>
@@ -197,9 +197,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
             <ul class="space-y-2 text-[11px]">
               <li><a href="/#triad" class="hover:text-amber-300 transition-colors">URU Utility Engine</a></li>
               <li><a href="/#triad" class="hover:text-amber-300 transition-colors">ZUR Container Standard (.zur)</a></li>
-              <li><a href="/#benchmarks" class="hover:text-amber-300 transition-colors">DungBeetle26 Corpus</a></li>
-              <li><a href="/#terminal" class="hover:text-amber-300 transition-colors">Live Virtual Mount (VFS)</a></li>
-              <li><a href="/#benchmarks" class="hover:text-amber-300 transition-colors">WAF=1.00 Flash Preservation</a></li>
+              <li><a href="/workbench#benchmarks" class="hover:text-amber-300 transition-colors">DungBeetle26 Corpus</a></li>
+              <li><a href="/workbench#terminal" class="hover:text-amber-300 transition-colors">Live Virtual Mount (VFS)</a></li>
+              <li><a href="/workbench#benchmarks" class="hover:text-amber-300 transition-colors">WAF=1.00 Flash Preservation</a></li>
             </ul>
           </div>
 

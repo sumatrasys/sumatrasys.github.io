@@ -1,0 +1,59 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+import TerminalSimulator from '../components/TerminalSimulator.astro';
+import BenchmarkMatrix from '../components/BenchmarkMatrix.astro';
+import FileInspector from '../components/FileInspector.astro';
+---
+
+<UruLayout
+  title="Interactive Cockpit, Empirical Benchmarks & Forensic Inspector | ZUR-URU"
+  description="Test ZUR-URU CLI workflows in the Interactive Cockpit Simulator, inspect 20.1 GB DungBeetle26 empirical compression & flash endurance benchmarks, and run client-side .ZUR cryptographic forensic analysis."
+>
+  <!-- Workbench Navigation Header -->
+  <section class="py-10 sm:py-12 px-4 sm:px-6 border-b border-white/5 bg-[#090b10]">
+    <div class="max-w-7xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <a href="/" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600">/</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold">
+          Engineering Workbench &amp; Telemetry
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            Cockpit, Benchmarks &amp; <span class="theme-accent-gradient">Forensic Inspector</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Explore live ZUR-URU CLI simulations, verified empirical telemetry across the 20.1 GB DungBeetle26 corpus, and client-side container cryptography verification.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <a href="#terminal" class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-slate-200 border border-white/10 transition-colors">
+            &gt;_ Cockpit
+          </a>
+          <a href="#benchmarks" class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-slate-200 border border-white/10 transition-colors">
+            📊 Benchmarks
+          </a>
+          <a href="#inspector" class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-amber-300 border border-amber-500/25 transition-colors">
+            🔍 Inspector
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Terminal Cockpit Simulator (5 tabs) -->
+  <TerminalSimulator />
+
+  <!-- Empirical Benchmarks: Tier 1, Tier 2, Tier 3, WAF Flash Longevity -->
+  <BenchmarkMatrix />
+
+  <!-- In-Browser Forensic File & Cryptographic Inspector -->
+  <FileInspector />
+</UruLayout>
