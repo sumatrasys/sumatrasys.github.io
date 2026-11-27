@@ -38,6 +38,13 @@ Point the apex domain to GitHub Pages servers (all 4 are required for redundancy
 | **AAAA** | `@` | `2606:50c0:8002::153` | `Auto` |
 | **AAAA** | `@` | `2606:50c0:8003::153` | `Auto` |
 
+### B2. Recommended CAA Record (SSL Certificate Security)
+Restrict TLS certificate issuance for `sumatrasys.com` and subdomains to Let's Encrypt (used by GitHub Pages):
+
+| Type | Host / Name | Flags | Tag | Value |
+| :--- | :--- | :--- | :--- | :--- |
+| **CAA** | `@` | `0` | `issue` | `letsencrypt.org` |
+
 ### C. WWW Subdomain Redirect
 | Type | Host / Name | Value (Target Hostname) | TTL |
 | :--- | :--- | :--- | :--- |
@@ -64,7 +71,10 @@ When deploying each subdomain, add one CNAME record per product line. All point 
 
 Inside the GitHub repository for `sumatrasys.com`:
 1. Navigate to **Settings &rarr; Pages**.
-2. Source: **GitHub Actions**.
+2. Source: **GitHub Actions** (`.github/workflows/deploy.yml` deploys `apps/parent/dist` to `sumatrasys.com`).
 3. Custom domain: Enter `sumatrasys.com`.
 4. Wait for DNS propagation check to turn green.
 5. Check **Enforce HTTPS** (GitHub will automatically provision a free Let's Encrypt SSL certificate).
+
+For the URU subdomain (`uru.sumatrasys.com`):
+- [`.github/workflows/deploy-uru.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy-uru.yml) automatically builds `apps/uru/dist` to a `gh-pages-uru` branch (which can be served from a dedicated `sumatrasys/uru-site` repo or branch mapped to `uru.sumatrasys.com` with **Enforce HTTPS** enabled).

@@ -64,8 +64,19 @@
           <code>gpg --verify uru-v0.4.2-beta1-windows-x64-setup.exe.asc</code>
         </div>
         <div class="text-[10px] text-slate-500">
-          Key Fingerprint: <span class="text-slate-400">9E41 B82C 7D10 4A55 83F2 1904 ...</span>
+          Key Fingerprint: <span class="text-slate-400">3F9A 8B21 0E7C 42A1 D90E ... 9D77 B104</span>
         </div>
+      </div>
+    </div>
+
+    <!-- OS Platform Prompt Guidance (SmartScreen / Gatekeeper / Linux permissions) -->
+    <div class="bg-[#101422] border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3 text-xs font-mono">
+      <span class="text-sky-400 text-base shrink-0">🛡️</span>
+      <div class="space-y-1 text-slate-300 leading-relaxed font-sans">
+        <div class="font-bold text-white font-mono text-xs">OS Platform Trust Notes (Windows SmartScreen / macOS Gatekeeper / Linux)</div>
+        <p class="text-[11px] sm:text-xs text-slate-400">
+          Because public beta binaries (<code class="text-amber-300 font-mono">v0.4.2-beta1</code>) are newly distributed open-source builds, Windows SmartScreen or macOS Gatekeeper may display an unverified-publisher prompt until code-signing reputation or Apple Notarization completes. Always verify <strong class="text-slate-200">SHA-256</strong>, <strong class="text-slate-200">Sigstore Cosign</strong>, or <strong class="text-slate-200">PGP</strong> above prior to running; on Linux, grant execute permission to AppImages via <code class="text-emerald-300 font-mono">chmod +x uru-*.AppImage</code>.
+        </p>
       </div>
     </div>
   </div>

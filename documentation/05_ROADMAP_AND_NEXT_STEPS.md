@@ -13,7 +13,7 @@ If this session ends unexpectedly, use this exact checklist to resume smoothly f
   * `/changelog` (Release timeline for URU v0.4.2-beta1, ZUR Spec v0.8.3-beta.1, DungBeetle26 v0.7.1).
   * `/community` (`DiscussionForum` + `CommunityCall`), graceful fallback replacing placeholder Giscus error.
   * `/rnd` (7 Core R&D Frontiers, Storage Equation, sponsorship tiers without monetary figures or location strings).
-  * `/3d-model` (Collectible 450mm 24-part URU Ship guide, Stage A/B interactive switcher, `URU_STL_files_v0.72.zur` links marked *Uploading Soon*, 21-page PDF manual, filterable BOM, 5-stage assembly stepper, jute rigging, troubleshooting matrix `A–H`).
+  * `/3d-model` (Collectible 450mm 24-part URU Ship guide, Stage A/B interactive switcher, `URU_STL_files_v0.72.zur` download links, 21-page PDF manual, filterable BOM, 5-stage assembly stepper, jute rigging, troubleshooting matrix `A–H`).
   * **Header, SEO & Repo Governance:** Grouped `Workbench ▾` nav dropdown + responsive mobile menu drawer, green breathing `Downloads` CTA, 5-mode theme switcher with OS light preference auto-detection, compact hover-expanding `⛵ 3D` → `⛵ 3D Print your URU`, `install.sh` preview script, `robots.txt` + `llms.txt` + `uru-og-image.png`, `.github/workflows/deploy-uru.yml`, custom `404.astro` pages, `CITATION.cff`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
 
 ---

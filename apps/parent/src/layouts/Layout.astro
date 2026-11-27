@@ -32,6 +32,11 @@ const ogTitle = `${title} | Sumatra Singularity`;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090A0F" />
     <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
