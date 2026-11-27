@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use URU, the ZUR specification, or the DungBeetle26 corpus in your research, please cite it using this metadata."
+type: software
+title: "URU — ZUR-URU Systems Archiving & Compression Suite"
+abstract: >
+  Hardware-saturating, quantum-safe compression and archiving suite implementing
+  the ZUR container format with FastCDC content-defined deduplication, ML-KEM-1024
+  post-quantum encryption, Cauchy Reed-Solomon self-healing parity, WAF=1.00 flash
+  endurance, and driverless virtual filesystem mounting, validated against the
+  DungBeetle26 empirical benchmark corpus.
+authors:
+  - family-names: "Saleesh"
+    orcid: "https://orcid.org/0009-0009-5026-0306"
+repository-code: "https://github.com/sumatrasys/ZUR-URU"
+url: "https://uru.sumatrasys.com"
+version: "v0.4.2-beta1"
+date-released: "2026-11-27"
+license:
+  - Apache-2.0
+  - GPL-3.0
+keywords:
+  - compression
+  - archiving
+  - post-quantum cryptography
+  - ML-KEM-1024
+  - FastCDC
+  - deduplication
+  - Reed-Solomon
+  - ZUR container format
+  - DungBeetle26
+  - Rust
+  - flash endurance

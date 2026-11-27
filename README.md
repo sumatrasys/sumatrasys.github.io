@@ -29,8 +29,8 @@ npm run dev:parent       # Parent site (sumatrasys.com)
 npm run dev:uru          # URU subdomain (uru.sumatrasys.com)
 
 # 3. Production builds
-npm run build:parent     # Outputs static site to apps/parent/dist (7 pages)
-npm run build:uru        # Outputs static site to apps/uru/dist (6 pages)
+npm run build:parent     # Outputs static site to apps/parent/dist (8 routes incl. 404)
+npm run build:uru        # Outputs static site to apps/uru/dist (8 routes incl. changelog & 404)
 npm run build            # Build all workspaces
 
 # 4. Run local production previews (if preview servers are stopped)
@@ -38,4 +38,4 @@ npm run preview --workspace=@sumatra/parent -- --host 0.0.0.0 --port 4321
 npm run preview --workspace=@sumatra/uru -- --host 0.0.0.0 --port 4322
 ```
 
-GitHub Actions builds and deploys `apps/parent/dist` via [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml).
+GitHub Actions builds and deploys `apps/parent/dist` via [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml) and `apps/uru/dist` via [`.github/workflows/deploy-uru.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy-uru.yml).

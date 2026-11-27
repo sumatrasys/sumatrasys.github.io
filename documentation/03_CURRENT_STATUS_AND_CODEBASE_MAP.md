@@ -27,17 +27,19 @@
 
 ## 2. URU Subdomain Status (`apps/uru` — `uru.sumatrasys.com`)
 
-**Status:** ✅ Complete Multi-Page Subdomain Portal (**6 routes** generated via `npm run build:uru`).
+**Status:** ✅ Complete Multi-Page Subdomain Portal (**8 routes** generated via `npm run build:uru`, including `/changelog` and custom `/404`).
 
 ### URU Routes Map
 | Route | File Path | Page Contents & Components |
 | :--- | :--- | :--- |
 | **`/`** | `apps/uru/src/pages/index.astro` | Streamlined home landing page featuring: `<Hero />`, `<TriadPillars />` (`#triad`), and `<ContainerSpec />` (`#spec`). |
-| **`/workbench`** | `apps/uru/src/pages/workbench.astro` | Dedicated engineering playground moved off `/` holding: `<TerminalSimulator />` (`#terminal`), `<BenchmarkMatrix />` (`#benchmarks` — Tier 1, Tier 2, Tier 3 Extended ~50 GB Upcoming, WAF=1.00), and `<FileInspector />` (`#inspector`). |
+| **`/workbench`** | `apps/uru/src/pages/workbench.astro` | Dedicated engineering playground moved off `/` holding: `<TerminalSimulator />` (`#terminal`), `<BenchmarkMatrix />` (`#benchmarks` — Tier 1, Tier 2, Tier 3 Extended ~50 GB Upcoming, WAF=1.00 with inline CSS bar charts), and `<FileInspector />` (`#inspector`). |
 | **`/downloads`** | `apps/uru/src/pages/downloads.astro` | Dedicated release & verification page moved off `/` holding: `<DownloadSelector />` (`#downloads` — Public Beta Advisory + 3-Stage Picker + Release Packages), `<CryptoVerification />` (`#verification` — SHA-256, Cosign, PGP), and `<DownloadPersonaModal />`. |
+| **`/changelog`** | `apps/uru/src/pages/changelog.astro` | Chronological release timeline covering `v0.4.2-beta1`, `.ZUR` Container Spec `v0.8.3-beta.1`, and `DungBeetle26 v0.7.1`, with GitHub Releases watch instructions. |
 | **`/community`** | `apps/uru/src/pages/community.astro` | Dedicated community page moved off `/` holding: `<DiscussionForum />` (`#forum`) and `<CommunityCall />` (`#community` — Linux Slint/Wayland & macOS Cocoa GUI call + GitHub Sponsors). |
 | **`/rnd`** | `apps/uru/src/pages/rnd.astro` | Detailed **7 Core R&D Frontiers**, Core Storage Equation, direct GitHub Sponsors emphasis & allocation pillars (monetary amounts & physical street/city locations intentionally omitted), and GitHub-routed collaboration channels. |
-| **`/3d-model`** | `apps/uru/src/pages/3d-model.astro` | **Build Your Own Collectible Project for URU Users**: Interactive Stage A/B build gallery, `URU_STL_files_v0.72.zur` archive callout (`uru extract URU_STL_files_v0.72.zur`), 21-page downloadable PDF manual (`/model/URU_Ship_3D_Print_Assembly_Manual.pdf`), CoreXY/Matte PETG slicer specs, 8-group 0-support slicing matrix, filterable 24-part BOM, ballast engineering (`130–150 g` keel / `220–250 g` pedestal), 5-stage interactive assembly tabs, jute rigging guide, and troubleshooting matrix (`A–H`). |
+| **`/3d-model`** | `apps/uru/src/pages/3d-model.astro` | **Build Your Own Collectible Project for URU Users**: Interactive Stage A/B build gallery, `URU_STL_files_v0.72.zur` archive callout (`uru extract URU_STL_files_v0.72.zur`, marked *Uploading Soon* until uploaded), 21-page downloadable PDF manual (`/model/URU_Ship_3D_Print_Assembly_Manual.pdf`), CoreXY/Matte PETG slicer specs, 8-group 0-support slicing matrix, filterable 24-part BOM, ballast engineering (`130–150 g` keel / `220–250 g` pedestal), 5-stage interactive assembly tabs, jute rigging guide, and troubleshooting matrix (`A–H`). |
+| **`/404`** | `apps/uru/src/pages/404.astro` | Branded 404 recovery page routing visitors back to Home, Downloads, Workbench, Changelog, or GitHub. |
 
 ### URU UX, Header & Footer Specifics (`UruLayout.astro`)
 * **Hero (`Hero.astro`):**
@@ -48,11 +50,12 @@
     2. `>_ Interactive Cockpit Simulator` (`/workbench#terminal`)
     3. `↓ Download Release Packages` (`/downloads`)
     4. `♥ GitHub Sponsors` (`https://github.com/sponsors/saleesh4u`)
-* **Header Brand:** `ZUR-URU` without version badge next to the logo.
+* **Header Brand:** `ZUR-URU` (`Systems Compression & Archiving`) without version badge next to the logo.
 * **Top Navigation Order:**
-  `Architecture` (`/#triad`) · `Cockpit` (`/workbench#terminal`) · `Benchmarks` (`/workbench#benchmarks`) · **`🔬 R&D Focus`** (`/rnd`) · `Inspector` (`/workbench#inspector`) · `ZUR Spec` (`/#spec`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `💬 Discussions` (`/community`).
-* **Top-Right Controls:** 5-dot UI theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`) + subtle expandable **`⛵ 3D`** button that expands on hover to **`⛵ 3D Print your URU`** (`/3d-model`).
-* **Footer:** `GitHub` button pointing to `https://github.com/sumatrasys` placed under `Showcase: uru.sumatrasys.com`, plus cross-links to `/workbench`, `/rnd`, `/3d-model`, specifications, papers, and GitHub Sponsors.
+  `Architecture` (`/#triad`) · `Workbench ▾` (`/workbench#terminal`, `/workbench#benchmarks`, `/workbench#inspector`) · `ZUR Spec` (`/#spec`) · `Changelog` (`/changelog`) · **`🔬 R&D Focus`** (`/rnd`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `💬 Discussions` (`/community`), plus responsive mobile menu drawer.
+* **Top-Right Controls:** 5-dot UI theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`) with OS `prefers-color-scheme: light` first-visit detection + subtle expandable **`⛵ 3D`** button that expands on hover to **`⛵ 3D Print your URU`** (`/3d-model`).
+* **SEO & Discoverability Assets (`apps/uru/public/`):** Dedicated `uru-og-image.png` (1200×630), `robots.txt`, `llms.txt`, `install.sh` (friendly preview notice exiting `0`), and `@astrojs/sitemap`.
+* **Footer:** `GitHub` button pointing to `https://github.com/sumatrasys` placed under `Showcase: uru.sumatrasys.com`, clickable `Apache-2.0` / `GPL-3.0` licence links, plus cross-links to `/workbench`, `/changelog`, `/rnd`, `/3d-model`, specifications, papers, and GitHub Sponsors.
 * **Community Discussions Bridge (`DiscussionForum.astro`):** Hardcoded dummy Giscus IDs (`R_kgDON` / `DIC_kwDON`) removed so visitors never see `"An error occurred: giscus is not installed on this repository"`. Live Giscus client embedding activates automatically only when real `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID` env vars are provided.
 
 ---

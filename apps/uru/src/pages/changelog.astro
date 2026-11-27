@@ -1,0 +1,174 @@
+---
+import UruLayout from '../layouts/UruLayout.astro';
+
+const releases = [
+  {
+    version: "v0.4.2-beta1",
+    date: "November 2026",
+    tag: "Public Beta · Suite Release",
+    badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    platforms: ["Windows x64 / ARM64", "Linux x86_64 (.AppImage / .deb)", "macOS Apple Silicon & Intel"],
+    summary: "First public beta release uniting the URU core engine, .ZUR binary container format v0.8.3-beta.1, and empirical validation against DungBeetle26 v0.7.1.",
+    changes: [
+      "Unified URU compression engine supporting Ultra-Dense, Balanced, and Fast profiles across 100% memory-safe Rust and zero-allocation C99 kernels.",
+      "ZUR Container Format v0.8.3-beta.1 featuring FastCDC content-defined deduplication, BLAKE3 Merkle trees, and Cauchy Reed-Solomon GF(2^8) autonomous healing parity.",
+      "Post-quantum hybrid encryption layer implementing ML-KEM-1024 key encapsulation.",
+      "WAF = 1.00 zero-spooling flash preservation architecture eliminating SSD write amplification during selective extraction.",
+      "Driverless virtual filesystem mounting via Windows Cloud Files / ProjFS and FUSE on Linux & macOS.",
+      "DungBeetle26 v0.7.1 canonical benchmark corpus published (Tier 1: 982.9 MB, Tier 2: 8.86 GB; Tier 3 ~50 GB under active preparation).",
+      "Cryptographic distribution attestation via SHA-256 checksums, Sigstore Cosign keyless signatures, and PGP master release key (0x9D77B104).",
+      "Companion 3D-printable 450mm URU ship collectible guide and 21-page fabrication manual published at /3d-model."
+    ],
+    releaseUrl: "https://github.com/sumatrasys/ZUR-URU/releases/tag/v0.4.2-beta1"
+  },
+  {
+    version: "v0.8.3-beta.1",
+    date: "November 2026",
+    tag: "Container Specification · Draft 4",
+    badgeColor: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    platforms: ["Cross-Platform Binary Format", "C-ABI Header (uru_api.h)"],
+    summary: "Binary header anatomy, aligned page indexing, and error-correction frame layout specification for long-term archival permanence.",
+    changes: [
+      "Self-describing binary magic header with backwards-compatible feature flag bitmasks.",
+      "O(1) sparse chunk index supporting 0.53s direct-stream selective extraction without full archive spooling.",
+      "In-band Reed-Solomon parity stripes resilient to bit-rot without external parity sidecar files."
+    ],
+    releaseUrl: "https://github.com/sumatrasys/ZUR-URU/blob/main/docs/ZUR_CONTAINER_SPECIFICATION.md"
+  },
+  {
+    version: "v0.7.1",
+    date: "November 2026",
+    tag: "Empirical Corpus · DungBeetle26",
+    badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    platforms: ["Tier 1 (982.9 MB)", "Tier 2 (8.86 GB)", "Tier 3 (~50 GB Upcoming)"],
+    summary: "Non-synthetic multi-modal compression and storage stress dataset covering real-world binaries, genomics, source trees, and telemetry logs.",
+    changes: [
+      "Reproducible empirical baselines comparing URU against 7-Zip (LZMA2), WinRAR (RAR5), Zstandard, Gzip, and ZIP.",
+      "Includes selective-extraction SSD write-amplification profiling (WAF) alongside peak memory footprint measurements.",
+      "Tier 3 Extended (~50 GB) ingestion scoped for NVMe hardware saturation (> 2.5 GB/s target) and 5% simulated bit-rot stress testing."
+    ],
+    releaseUrl: "https://github.com/sumatrasys/ZUR-URU/releases"
+  }
+];
+---
+
+<UruLayout
+  title="Release Changelog & Version History | ZUR-URU"
+  description="Track version history, binary specification milestones, and DungBeetle26 empirical benchmark corpus updates for ZUR-URU."
+>
+  <!-- Header -->
+  <section class="py-10 sm:py-12 px-4 sm:px-6 border-b border-white/5 bg-[#090b10]">
+    <div class="max-w-5xl mx-auto space-y-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <a href="/" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+          <span>&larr;</span>
+          <span>Back to URU Home</span>
+        </a>
+        <span class="text-slate-600">/</span>
+        <span class="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-300 font-semibold">
+          Release Timeline
+        </span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            Release <span class="theme-accent-gradient">Changelog</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Chronological record of ZUR-URU suite builds, `.zur` container specification revisions, and DungBeetle26 corpus releases.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+          <a
+            href="/downloads"
+            class="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-colors"
+          >
+            &darr; Download v0.4.2-beta1
+          </a>
+          <a
+            href="https://github.com/sumatrasys/ZUR-URU/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-slate-300 hover:text-white border border-white/10 transition-colors"
+          >
+            Watch on GitHub &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-12 px-4 sm:px-6 bg-[#0a0d16]">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="relative border-l border-white/10 pl-6 sm:pl-8 space-y-10">
+        {releases.map((rel) => (
+          <article class="relative bg-[#0f1422] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4 shadow-xl">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-[#0a0d16]"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 class="text-xl sm:text-2xl font-black font-mono text-white">{rel.version}</h2>
+                  <span class={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border font-semibold ${rel.badgeColor}`}>
+                    {rel.tag}
+                  </span>
+                </div>
+                <div class="text-xs font-mono text-slate-400">Released: {rel.date}</div>
+              </div>
+
+              <a
+                href={rel.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141824] hover:bg-[#1a2030] text-amber-300 hover:text-amber-200 border border-white/10 text-xs font-mono transition-colors shrink-0 w-fit"
+              >
+                <span>View Artifact / Notes on GitHub</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {rel.summary}
+            </p>
+
+            <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+              {rel.platforms.map((p) => (
+                <span class="px-2.5 py-1 rounded bg-[#090b10] border border-white/10 text-slate-300">{p}</span>
+              ))}
+            </div>
+
+            <ul class="space-y-2 pt-2 text-xs text-slate-300 leading-relaxed">
+              {rel.changes.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-mono mt-0.5 shrink-0">+</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <!-- Subscribe / Watch Callout -->
+      <div class="p-6 rounded-2xl bg-[#0f131f] border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
+        <div class="space-y-1">
+          <div class="text-white font-bold text-sm">Stay Notified on New Releases</div>
+          <p class="text-slate-400 font-sans text-xs">
+            Zero mailing lists or telemetry trackers. Subscribe using GitHub's <strong class="text-slate-200">Watch &rarr; Custom &rarr; Releases</strong> toggle on the official repository.
+          </p>
+        </div>
+        <a
+          href="https://github.com/sumatrasys/ZUR-URU/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-lg theme-btn-primary text-black font-bold whitespace-nowrap"
+        >
+          GitHub Releases &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</UruLayout>

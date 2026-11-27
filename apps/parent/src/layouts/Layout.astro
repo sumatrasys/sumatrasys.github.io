@@ -87,6 +87,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
           ].map(({ href, label }) => (
             <a
               href={href}
+              aria-current={currentRoute === href ? 'page' : undefined}
               class={`px-3 py-1.5 rounded-lg text-xs lg:text-sm transition-all duration-150 ${
                 currentRoute === href
                   ? 'text-white bg-white/8 font-medium'
@@ -156,6 +157,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
         ].map(({ href, label }) => (
           <a
             href={href}
+            aria-current={currentRoute === href ? 'page' : undefined}
             class={`block px-3 py-2 rounded-lg text-sm transition-colors ${
               currentRoute === href
                 ? 'text-cyan-400 bg-white/5 font-medium'
