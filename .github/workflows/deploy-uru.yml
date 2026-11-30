@@ -35,8 +35,20 @@ jobs:
       - name: Build URU Subdomain (uru.sumatrasys.com)
         run: npm run build:uru
 
+      - name: Check URU deploy token availability
+        id: token_check
+        env:
+          URU_TOKEN: ${{ secrets.URU_DEPLOY_TOKEN }}
+        run: |
+          if [ -n "$URU_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Notice: URU_DEPLOY_TOKEN repository secret is not configured; skipping cross-repo push to sumatrasys/ZUR-URU."
+          fi
+
       - name: Deploy apps/uru/dist to sumatrasys/ZUR-URU (gh-pages)
-        if: ${{ secrets.URU_DEPLOY_TOKEN != '' }}
+        if: steps.token_check.outputs.enabled == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.URU_DEPLOY_TOKEN }}
