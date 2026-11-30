@@ -40,8 +40,8 @@ Because GitHub Pages allows one custom domain per repository:
    * Workflow: [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml)
    * Builds `npm run build:parent` and deploys `apps/parent/dist/` (7 pages + `CNAME: sumatrasys.com`).
 2. **URU Subdomain (`uru.sumatrasys.com`):**
-   * Command: `npm run build:uru` outputs all **6 pages** (`/`, `/workbench`, `/downloads`, `/community`, `/rnd`, `/3d-model`), `/brand/*`, `/model/*` (including photos & 21-page PDF manual), and `CNAME: uru.sumatrasys.com` to `apps/uru/dist/`.
-   * Deploy `apps/uru/dist/` to `gh-pages` branch or GitHub Pages workflow on `sumatrasys/ZUR-URU` (or dedicated repo mapped to `uru.sumatrasys.com`) with **Enforce HTTPS** enabled.
+   * Command: `npm run build:uru` outputs all **8 routes** (`/`, `/workbench`, `/downloads`, `/changelog`, `/community`, `/rnd`, `/3d-model`, `/404.html`), `/brand/*`, `/model/*` (including photos & 21-page PDF manual), `install.sh`, `robots.txt`, `llms.txt`, `sitemap-index.xml`, `.well-known/security.txt`, and `CNAME: uru.sumatrasys.com` to `apps/uru/dist/`.
+   * Hosted on the `gh-pages` branch of **`sumatrasys/ZUR-URU`** with **Enforce HTTPS** enabled (leaving `main` in `ZUR-URU` reserved for the software repository). Automated cross-repo deployment in [`.github/workflows/deploy-uru.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy-uru.yml) runs whenever `URU_DEPLOY_TOKEN` is set in repository secrets.
 
 ---
 

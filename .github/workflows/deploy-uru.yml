@@ -1,4 +1,4 @@
-name: Deploy URU Subdomain to GitHub Pages
+name: Deploy URU Subdomain to GitHub Pages (sumatrasys/ZUR-URU)
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: "uru-pages"
@@ -35,10 +35,12 @@ jobs:
       - name: Build URU Subdomain (uru.sumatrasys.com)
         run: npm run build:uru
 
-      - name: Deploy to gh-pages-uru branch
+      - name: Deploy apps/uru/dist to sumatrasys/ZUR-URU (gh-pages)
+        if: ${{ secrets.URU_DEPLOY_TOKEN != '' }}
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          personal_token: ${{ secrets.URU_DEPLOY_TOKEN }}
+          external_repository: sumatrasys/ZUR-URU
           publish_dir: ./apps/uru/dist
-          publish_branch: gh-pages-uru
+          publish_branch: gh-pages
           cname: uru.sumatrasys.com
