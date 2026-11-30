@@ -59,6 +59,17 @@ const ogTitle = `${title} | Sumatra Singularity`;
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
     <JsonLdSeo />
+
+    <!-- Prevent theme flicker when user previously chose a non-default accent/light theme -->
+    <script is:inline>
+      (function() {
+        try {
+          var t = localStorage.getItem('sumatra-theme') || 'cyan';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'light') document.documentElement.classList.remove('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body class="bg-[#090A0F] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-[#430F1A]/70 selection:text-white">
@@ -72,7 +83,7 @@ const ogTitle = `${title} | Sumatra Singularity`;
 
         <!-- High-Visibility Brand Banner Link (Enlarged / Doubled Size) -->
         <a href="/" class="flex items-center gap-2.5 group shrink-0 py-1" aria-label="Sumatra Singularity Home">
-          <div class="h-16 sm:h-20 flex items-center">
+          <div class="sumatra-banner-frame h-16 sm:h-20 flex items-center">
             <img
               src="/brand/brand-banner.png"
               alt="Sumatra Singularity"
@@ -104,8 +115,17 @@ const ogTitle = `${title} | Sumatra Singularity`;
           ))}
         </nav>
 
-        <!-- Right CTA Group -->
+        <!-- Right CTA Group & Theme Switcher -->
         <div class="flex items-center gap-2">
+          <!-- 5-Mode Colour Theme Switcher (Default: Sumatra Cyan) -->
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10" title="Select Colour Theme">
+            <button id="ptdot-cyan" class="w-3 h-3 rounded-full bg-cyan-400 ring-2 ring-white ring-offset-2 ring-offset-[#090A0F] scale-110 transition-all cursor-pointer" onclick="setSumatraTheme('cyan')" aria-label="Sumatra Cyan Theme (Default)" title="Sumatra Cyan (Default)"></button>
+            <button id="ptdot-emerald" class="w-3 h-3 rounded-full bg-emerald-400 hover:scale-125 opacity-75 hover:opacity-100 transition-all cursor-pointer" onclick="setSumatraTheme('emerald')" aria-label="Emerald Theme" title="Rainforest Emerald"></button>
+            <button id="ptdot-amber" class="w-3 h-3 rounded-full bg-amber-400 hover:scale-125 opacity-75 hover:opacity-100 transition-all cursor-pointer" onclick="setSumatraTheme('amber')" aria-label="Amber Gold Theme" title="Amber Gold"></button>
+            <button id="ptdot-violet" class="w-3 h-3 rounded-full bg-purple-400 hover:scale-125 opacity-75 hover:opacity-100 transition-all cursor-pointer" onclick="setSumatraTheme('violet')" aria-label="Ultraviolet Theme" title="Ultraviolet"></button>
+            <button id="ptdot-light" class="w-3 h-3 rounded-full bg-slate-100 hover:scale-125 border border-slate-400 opacity-75 hover:opacity-100 transition-all cursor-pointer shadow-sm" onclick="setSumatraTheme('light')" aria-label="Clean Light Theme" title="Clean Light Theme"></button>
+          </div>
+
           <a
             href="https://github.com/sponsors/saleesh4u"
             target="_blank"
@@ -172,6 +192,17 @@ const ogTitle = `${title} | Sumatra Singularity`;
             {label}
           </a>
         ))}
+
+        <div class="sm:hidden flex items-center justify-between px-3 pt-2 mt-1 border-t border-white/[0.06] font-mono text-xs">
+          <span class="text-slate-400">Theme:</span>
+          <div class="flex items-center gap-2">
+            <button class="w-3.5 h-3.5 rounded-full bg-cyan-400 cursor-pointer" onclick="setSumatraTheme('cyan')" aria-label="Sumatra Cyan Theme (Default)"></button>
+            <button class="w-3.5 h-3.5 rounded-full bg-emerald-400 cursor-pointer" onclick="setSumatraTheme('emerald')" aria-label="Emerald Theme"></button>
+            <button class="w-3.5 h-3.5 rounded-full bg-amber-400 cursor-pointer" onclick="setSumatraTheme('amber')" aria-label="Amber Gold Theme"></button>
+            <button class="w-3.5 h-3.5 rounded-full bg-purple-400 cursor-pointer" onclick="setSumatraTheme('violet')" aria-label="Ultraviolet Theme"></button>
+            <button class="w-3.5 h-3.5 rounded-full bg-slate-100 border border-slate-400 cursor-pointer" onclick="setSumatraTheme('light')" aria-label="Clean Light Theme"></button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -182,21 +213,62 @@ const ogTitle = `${title} | Sumatra Singularity`;
 
     <GlobalFooter />
 
-    <script>
-      const btn = document.getElementById('mobile-menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
+    <script is:inline>
+      (function() {
+        const PARENT_THEMES = {
+          cyan: 'bg-cyan-400',
+          emerald: 'bg-emerald-400',
+          amber: 'bg-amber-400',
+          violet: 'bg-purple-400',
+          light: 'bg-slate-100 border border-slate-400'
+        };
 
-      if (btn && menu && iconOpen && iconClose) {
-        btn.addEventListener('click', () => {
-          const expanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', String(!expanded));
-          menu.classList.toggle('hidden');
-          iconOpen.classList.toggle('hidden');
-          iconClose.classList.toggle('hidden');
-        });
-      }
+        window.setSumatraTheme = function(theme) {
+          if (!theme || !PARENT_THEMES[theme]) theme = 'cyan';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.toggle('dark', theme !== 'light');
+          try {
+            localStorage.setItem('sumatra-theme', theme);
+          } catch (e) {}
+
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090A0F');
+          }
+
+          Object.keys(PARENT_THEMES).forEach(function(t) {
+            const dot = document.getElementById('ptdot-' + t);
+            if (!dot) return;
+            if (t === theme) {
+              const ringColor = theme === 'light' ? 'ring-slate-900 ring-offset-white' : 'ring-white ring-offset-[#090A0F]';
+              dot.className = 'w-3.5 h-3.5 rounded-full ring-2 ring-offset-2 scale-115 transition-all cursor-pointer shadow-lg ' + ringColor + ' ' + PARENT_THEMES[t];
+            } else {
+              dot.className = 'w-3 h-3 rounded-full hover:scale-125 opacity-75 hover:opacity-100 transition-all cursor-pointer ' + PARENT_THEMES[t];
+            }
+          });
+        };
+
+        let initialTheme = 'cyan';
+        try {
+          initialTheme = localStorage.getItem('sumatra-theme') || 'cyan';
+        } catch (e) {}
+        window.setSumatraTheme(initialTheme);
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        if (btn && menu && iconOpen && iconClose) {
+          btn.addEventListener('click', function() {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            menu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+          });
+        }
+      })();
     </script>
   </body>
 </html>

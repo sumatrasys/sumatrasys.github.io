@@ -20,6 +20,7 @@
 
 ### Parent Header & Footer Specifics
 * **Brand Banner Size (`Layout.astro`):** Navbar logo doubled (`h-16 sm:h-20` in `h-[76px] sm:h-[86px]` bar); Hero page banner doubled (`h-20 sm:h-28 md:h-32`).
+* **Colour Theme Switcher (`Layout.astro` & `global.css`):** 5-mode theme selector (`cyan` default, `emerald`, `amber`, `violet`, `light`) in the top-right header & mobile drawer, persisting via `sumatra-theme` in `localStorage` while preserving the original Obsidian + Cyan palette as default.
 * **Top Right CTAs (`Layout.astro`):** Contains a single subtle non-highlighted **`Contribute`** link (`https://github.com/sponsors/saleesh4u`) next to `Contact` (removing the redundant duplicate GitHub button already present in `EcosystemTopBar`).
 * **Footer (`GlobalFooter.astro`):** Includes **`❤️ Donate / Support`** pill button linking to `https://github.com/sponsors/saleesh4u` and Col 3 titled `Innovation & Research`.
 
