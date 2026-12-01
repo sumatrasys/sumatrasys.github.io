@@ -83,9 +83,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
           "distribution": [
             {
               "@type": "DataDownload",
-              "encodingFormat": "application/zip",
-              "contentUrl": "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier1_basic_v0.7.1.zip",
-              "name": "DungBeetle26 Tier 1 Basic"
+              "encodingFormat": "application/octet-stream",
+              "contentUrl": "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier1_basic_v0.7.1.zur",
+              "name": "DungBeetle26 Tier 1 Basic (.zur)"
+            },
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/octet-stream",
+              "contentUrl": "https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier2_standard_v0.7.1.zur",
+              "name": "DungBeetle26 Tier 2 Standard (.zur)"
             }
           ]
         }
@@ -271,11 +277,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://uru.suma
             <h5 class="text-slate-200 font-semibold uppercase tracking-wider mb-3 text-[11px]">Research &amp; Specs</h5>
             <ul class="space-y-2 text-[11px]">
               <li><a href="/rnd" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors flex items-center gap-1"><span>🔬 7 R&amp;D Frontiers</span><span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300">NEW</span></a></li>
-              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/ZUR_CONTAINER_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ZUR Spec Draft 4</a></li>
-              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/CRYPTOGRAPHIC_SPECIFICATION.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">ML-KEM-1024 Security</a></li>
-              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">JOSS Software Paper</a></li>
-              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper_triage_fast.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">FAST Storage Triage</a></li>
-              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/paper/paper_bitshuffle_mlkem.md" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors">IEEE DCC Bitshuffle</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/ZUR_CONTAINER_SPECIFICATION.md" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">ZUR Spec Draft 4</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/CRYPTOGRAPHIC_SPECIFICATION.md" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">ML-KEM-1024 Security</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/DEVELOPER_HANDBOOK.md" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">Developer Handbook</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/blob/main/docs/research_papers_and_benchmarks/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">Benchmark Reproducibility</a></li>
+              <li><a href="https://github.com/sumatrasys/ZUR-URU/releases/tag/v1.2" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">Research Papers &amp; Showcase (v1.2)</a></li>
             </ul>
           </div>
 
