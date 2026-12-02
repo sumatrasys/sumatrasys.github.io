@@ -33,6 +33,9 @@ jobs:
         run: npm ci
 
       - name: Build URU Subdomain (uru.sumatrasys.com)
+        env:
+          PUBLIC_GISCUS_REPO_ID: ${{ vars.PUBLIC_GISCUS_REPO_ID }}
+          PUBLIC_GISCUS_CATEGORY_ID: ${{ vars.PUBLIC_GISCUS_CATEGORY_ID }}
         run: npm run build:uru
 
       - name: Check URU deploy token availability

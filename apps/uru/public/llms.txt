@@ -22,7 +22,11 @@ It implements the ZUR container format (v0.8.3-beta.1) combining:
 ## Current Versions
 - URU Suite: v0.4.2-beta1 (Public Beta)
 - ZUR Container Spec: v0.8.3-beta.1 (Draft 4)
-- DungBeetle26 Empirical Corpus: v0.7.1 (Tier 1: 982.9 MB, Tier 2: 8.86 GB, Tier 3 Extended ~50 GB under development)
+- DungBeetle26 Empirical Corpus: v0.7.1 (Tier 1: 56.82 MB .zur / 516 MB uncompressed, Tier 2: 920.96 MB .zur / 8.9 GB uncompressed, Tier 3 Extended ~50 GB under development)
+
+## Quick Install
+curl -fsSL https://uru.sumatrasys.com/install.sh | sh
+brew tap sumatrasys/tap && brew install uru
 
 ## CLI Quick Reference
 uru compress --profile ultra-dense <input> <output.zur>

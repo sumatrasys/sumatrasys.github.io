@@ -6,7 +6,7 @@
 
 ## 1. Parent Portal Status (`apps/parent` — `sumatrasys.com`)
 
-**Status:** ✅ Complete Production Build (**7 routes** generated via `npm run build:parent`).
+**Status:** ✅ Complete Production Build (**9 routes** generated via `npm run build:parent`, including `/status` and `/404`).
 
 | Route | File Path | Key Features & Recent Updates |
 | :--- | :--- | :--- |
@@ -15,8 +15,10 @@
 | **`/research`** | `apps/parent/src/pages/research.astro` | Linked in navbar as **Innovation & Research**; covers Balanced Ternary (`-1, 0, +1`), Nonary compaction, hardware co-design, and autonomous systems engineering. |
 | **`/publications`** | `apps/parent/src/pages/publications.astro` | Scientific Publishing & Books catalog, flagship monograph *The Silicon Nervous System*, papers, and technical preprints. |
 | **`/security`** | `apps/parent/src/pages/security.astro` | Sigstore/Cosign policy, official PGP public key & copyable fingerprint (`3F9A...`), PKI rationale explanation, and GitHub Security Advisory disclosure policy (all dummy emails removed; Uid points to `https://github.com/sumatrasys`). |
+| **`/status`** | `apps/parent/src/pages/status.astro` | Infrastructure & endpoint status overview (`sumatrasys.com`, `uru`, `borneo`, `bonaire`, Releases, CI Actions, RFC 9116 `/.well-known/security.txt`). |
 | **`/about`** | `apps/parent/src/pages/about.astro` | Studio philosophy, independent non-corporate governance, and technical principles. |
 | **`/contact`** | `apps/parent/src/pages/contact.astro` | Pure GitHub Contact & Support Router routing bug trackers (`ZUR-URU/issues`, `borneo/issues`, `bonaire/issues`), research/academic discussions, security advisories, and sponsorships directly to `https://github.com/sumatrasys` and `https://github.com/sponsors/saleesh4u` (zero mock forms or dummy emails). |
+| **`/404`** | `apps/parent/src/pages/404.astro` | Custom branded 404 recovery page. |
 
 ### Parent Header & Footer Specifics
 * **Brand Banner Size (`Layout.astro`):** Navbar logo doubled (`h-16 sm:h-20` in `h-[76px] sm:h-[86px]` bar); Hero page banner doubled (`h-20 sm:h-28 md:h-32`).

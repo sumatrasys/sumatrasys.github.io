@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    name: "Sumatra Singularity Parent Portal",
+    url: "https://sumatrasys.com",
+    host: "GitHub Pages (sumatrasys/sumatrasys.github.io)",
+    status: "Operational",
+    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    tls: "Let's Encrypt TLS · HTTPS Enforced"
+  },
+  {
+    name: "URU / ZUR-URU Portal",
+    url: "https://uru.sumatrasys.com",
+    host: "GitHub Pages (sumatrasys/ZUR-URU)",
+    status: "Operational",
+    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    tls: "Let's Encrypt TLS · HTTPS Enforced"
+  },
+  {
+    name: "URU Releases & Empirical Corpora",
+    url: "https://github.com/sumatrasys/ZUR-URU/releases",
+    host: "GitHub Releases (v0.4.2-beta1, v0.7.1, v1.2)",
+    status: "Published",
+    badge: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+    tls: "SHA-256 · Cosign · PGP Attested"
+  },
+  {
+    name: "BORNEO Media Engine Portal",
+    url: "https://borneo.sumatrasys.com",
+    host: "GitHub Pages (sumatrasys/borneo)",
+    status: "Active Scaffold",
+    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    tls: "In Development"
+  },
+  {
+    name: "BONAIRE Linux Portal",
+    url: "https://bonaire.sumatrasys.com",
+    host: "GitHub Pages (sumatrasys/bonaire)",
+    status: "Active Scaffold",
+    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    tls: "In Development"
+  }
+];
+---
+
+<Layout
+  title="Ecosystem Status"
+  description="Operational infrastructure, hosting endpoints, release distribution channels, and security attestation overview for Sumatra Singularity."
+  currentRoute="/status"
+>
+  <div class="py-10 px-4 sm:px-8 max-w-5xl mx-auto space-y-8">
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono text-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>All Core Endpoints Operational</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">Ecosystem Infrastructure Status</h1>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-sans max-w-2xl">
+        Live service endpoints, TLS enforcement, CI/CD deployment targets, and public release distribution channels across the Sumatra Singularity domain.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="space-y-3">
+      {services.map((s) => (
+        <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="text-sm sm:text-base font-bold text-white">{s.name}</h2>
+              <span class={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border font-semibold ${s.badge}`}>
+                {s.status}
+              </span>
+            </div>
+            <div class="text-xs font-mono text-slate-400">
+              {s.host} · <span class="text-slate-500">{s.tls}</span>
+            </div>
+          </div>
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-cyan-400 border border-white/10 text-xs font-mono transition-colors shrink-0 w-fit"
+          >
+            Inspect Endpoint &rarr;
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- CI & Attestation Quick Links -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+      <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 space-y-2">
+        <div class="text-cyan-400 font-bold uppercase text-[11px]">GitHub Actions CI/CD</div>
+        <p class="text-slate-400 font-sans text-xs leading-relaxed">
+          Inspect live Astro static builds and GitHub Pages deployment logs directly in repository Actions.
+        </p>
+        <a
+          href="https://github.com/sumatrasys/sumatrasys.github.io/actions"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 pt-1"
+        >
+          <span>View Build &amp; Deploy Logs</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-[#11131C] border border-white/10 space-y-2">
+        <div class="text-emerald-400 font-bold uppercase text-[11px]">RFC 9116 &amp; PGP Verification</div>
+        <p class="text-slate-400 font-sans text-xs leading-relaxed">
+          Cryptographic signing policy, PGP master fingerprint, and vulnerability disclosure endpoints.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="/security" class="text-cyan-400 hover:text-cyan-300">Security Policy &rarr;</a>
+          <a href="/.well-known/security.txt" class="text-slate-300 hover:text-white">/.well-known/security.txt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
