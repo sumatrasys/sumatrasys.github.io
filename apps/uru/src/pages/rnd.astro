@@ -176,8 +176,8 @@ const fundingPillars = [
 ---
 
 <UruLayout
-  title="Frontier Systems R&D & Strategic Research Priorities | ZUR-URU"
-  description="Explore the 7 Core R&D Frontiers of the ZUR-URU storage and compression paradigm: Near-duplicate dedup, reversible recompression, tensor numerical transforms, verifiable Merkle storage, federated sharing fabrics, adaptive stream classifiers, and compression-for-access. Support our independent systems laboratory."
+  title="Systems Research & Active R&D Tracks | ZUR-URU"
+  description="Active R&D tracks for ZUR-URU: near-duplicate deduplication, reversible recompression, tensor numerical transforms, Merkle storage verification, federated chunking, stream classification, and selective access."
 >
   <!-- Hero Section -->
   <section class="py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden border-b border-white/5">
@@ -196,24 +196,24 @@ const fundingPillars = [
       </div>
 
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
-        Frontier Systems R&amp;D &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400">Strategic Priorities</span>
+        Systems Research &amp; <span class="theme-accent-text">Active R&amp;D Tracks</span>
       </h1>
       
       <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed mb-8">
-        URU and the <span class="font-mono text-amber-300">.ZUR</span> container format are not standing still. Rather than treating archiving as a simple byte-shrinkage contest, our research treats storage as a <strong class="text-white">first-class systems primitive</strong> combining memory safety, SIMD vectorization, and provable mathematical verification.
+        URU and the <span class="font-mono text-amber-300">.ZUR</span> container format treat archival storage as a systems engineering problem combining bounded memory usage, SIMD vectorization, and deterministic verification.
       </p>
 
       <!-- The Core Systems Equation Callout -->
       <div class="p-6 rounded-2xl bg-[#0e1320] border border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.1)] relative">
         <div class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-semibold mb-2 flex items-center gap-2">
-          <span>📐 The Architectural Equation</span>
+          <span>Design Invariant</span>
           <span class="h-px flex-grow bg-amber-500/20"></span>
         </div>
         <div class="text-base sm:text-xl md:text-2xl font-mono text-white font-bold tracking-tight">
-          Modern Archival Storage = <span class="text-sky-400">Adaptive Compression</span> + <span class="text-emerald-400">Deduplication</span> + <span class="text-amber-400">Provable Integrity</span> + <span class="text-purple-400">Instant Access</span>
+          Archival Storage = <span class="text-sky-400">Adaptive Compression</span> + <span class="text-emerald-400">Deduplication</span> + <span class="text-amber-400">Verifiable Integrity</span> + <span class="text-purple-400">Indexed Access</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-400 mt-2 font-mono">
-          Every one of our 7 R&amp;D tracks contributes directly to this invariant. Open-source, non-corporate, independently funded systems research.
+          Each of the 7 R&amp;D tracks targets one component of this pipeline.
         </p>
       </div>
 
@@ -230,13 +230,13 @@ const fundingPillars = [
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div class="space-y-3 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-mono font-medium">
-              <span>❤️ Direct Open Systems Sponsorship</span>
+              <span>Independent Open-Source Sponsorship</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Why Your Sponsorship Directly Accelerates This Work
+              Sponsorship &amp; Infrastructure Funding
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Sumatra Singularity is an independent, self-directed research studio. We take zero venture capital and host zero user surveillance. Every dollar donated directly funds continuous benchmark hardware, large-scale empirical storage, and multi-architecture verification testbeds.
+              Sumatra Singularity is an independent systems software effort with zero analytics or telemetry. Sponsorship supports NVMe flash endurance hardware, multi-gigabyte corpus hosting, and multi-architecture CI runners.
             </p>
           </div>
 
@@ -247,7 +247,6 @@ const fundingPillars = [
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-bold text-sm font-mono shadow-[0_0_25px_rgba(245,158,11,0.35)] transition-all transform hover:-translate-y-0.5"
             >
-              <span>❤️</span>
               <span>Sponsor on GitHub Sponsors</span>
             </a>
             <a
@@ -256,7 +255,7 @@ const fundingPillars = [
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#141a29] hover:bg-[#1a2236] text-slate-300 hover:text-white border border-white/10 text-xs font-mono transition-all text-center"
             >
-              <span>🏛️ Institutional / Compute Grant via GitHub</span>
+              <span>Institutional / Compute Grant via GitHub</span>
             </a>
           </div>
         </div>
@@ -264,14 +263,11 @@ const fundingPillars = [
         <!-- Concrete Resource Allocation Grid -->
         <div class="mt-8 pt-6 border-t border-white/10">
           <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4 font-semibold">
-            Where Sponsor Funding is Allocated:
+            Sponsor Allocation Areas:
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {fundingPillars.map((p) => (
               <div class="p-4 rounded-xl bg-[#090b10] border border-white/10 hover:border-amber-500/30 transition-colors">
-                <div class="mb-2">
-                  <span class="text-2xl">{p.icon}</span>
-                </div>
                 <h3 class="text-xs font-bold text-white mb-1">{p.title}</h3>
                 <p class="text-[11px] text-slate-400 leading-normal">{p.desc}</p>
               </div>
@@ -283,15 +279,15 @@ const fundingPillars = [
     </div>
   </section>
 
-  <!-- THE 7 CORE R&D FRONTIERS -->
+  <!-- ACTIVE R&D TRACKS -->
   <section class="py-12 sm:py-16 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto space-y-10">
       
       <div class="text-center max-w-3xl mx-auto">
-        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">In-Flight Research Programs</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">The 7 Core R&amp;D Frontiers</h2>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Research Program</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Active R&amp;D Tracks (7 Areas)</h2>
         <p class="text-sm text-slate-400 mt-2">
-          Detailed technical specifications, theoretical motivations, and concrete URU implementations for each open research vector.
+          Technical specifications, design motivations, and concrete URU implementations across each research area.
         </p>
       </div>
 
@@ -310,7 +306,7 @@ const fundingPillars = [
                 </span>
               </div>
               <div class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span>Active Research Track</span>
               </div>
             </div>
@@ -325,7 +321,7 @@ const fundingPillars = [
 
             <!-- Why it matters -->
             <div class="p-4 rounded-xl bg-[#090b10] border border-white/5 mb-6 text-sm text-slate-300 leading-relaxed">
-              <strong class="text-white font-semibold">Why it Matters:</strong> {f.why}
+              <strong class="text-white font-semibold">Motivation:</strong> {f.why}
             </div>
 
             <!-- Two-Column Breakdown: Field Directions vs Concrete URU Contributions -->
@@ -334,7 +330,6 @@ const fundingPillars = [
               <!-- Column 1: Field Trajectory -->
               <div class="space-y-2">
                 <div class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold flex items-center gap-1.5">
-                  <span>🔭</span>
                   <span>{f.fieldHeading}</span>
                 </div>
                 <ul class="space-y-2 text-xs text-slate-400">
@@ -350,7 +345,6 @@ const fundingPillars = [
               <!-- Column 2: URU Implementations -->
               <div class="space-y-2">
                 <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1.5">
-                  <span>⚙️</span>
                   <span>{f.contributionsHeading}</span>
                 </div>
                 <ul class="space-y-2 text-xs text-slate-300">
@@ -406,10 +400,10 @@ const fundingPillars = [
         <!-- Option 1 -->
         <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
           <div class="space-y-2.5">
-            <span class="text-2xl">❤️</span>
+            <div class="text-[11px] font-mono text-amber-400 uppercase">01 &middot; Sponsorship</div>
             <h3 class="text-sm font-bold text-white">Individual Sponsorship</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Back our work directly via GitHub Sponsors. Every monthly pledge funds SSD endurance testbeds and reproducible dataset hosting.
+              Back our work directly via GitHub Sponsors. Pledges support SSD endurance testbeds and corpus hosting.
             </p>
           </div>
           <a
@@ -426,10 +420,10 @@ const fundingPillars = [
         <!-- Option 2 -->
         <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
           <div class="space-y-2.5">
-            <span class="text-2xl">🏛️</span>
+            <div class="text-[11px] font-mono text-sky-400 uppercase">02 &middot; Research</div>
             <h3 class="text-sm font-bold text-white">Academic Partnerships</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Universities and research labs: collaborate on evaluating deduplication models, tensor compaction, and co-authoring peer-reviewed preprints.
+              Universities and research labs: collaborate on evaluating deduplication models, tensor compaction, and reproducible preprints.
             </p>
           </div>
           <a
@@ -446,10 +440,10 @@ const fundingPillars = [
         <!-- Option 3 -->
         <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
           <div class="space-y-2.5">
-            <span class="text-2xl">🖥️</span>
+            <div class="text-[11px] font-mono text-emerald-400 uppercase">03 &middot; Hardware CI</div>
             <h3 class="text-sm font-bold text-white">Compute &amp; Hardware Testing</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Donate CI runner access for AVX-512, ARM SVE, or RISC-V architectures to benchmark compression pipelines under realistic constraints.
+              Donate CI runner access for AVX-512, ARM SVE, or RISC-V architectures to benchmark compression pipelines under hardware constraints.
             </p>
           </div>
           <a
@@ -466,10 +460,10 @@ const fundingPillars = [
         <!-- Option 4 -->
         <div class="p-5 rounded-2xl bg-[#0f1422] border border-white/10 flex flex-col justify-between">
           <div class="space-y-2.5">
-            <span class="text-2xl">🧩</span>
+            <div class="text-[11px] font-mono text-purple-400 uppercase">04 &middot; Frontends</div>
             <h3 class="text-sm font-bold text-white">Community &amp; Frontends</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Developers: build specialized desktop GUIs (macOS, Linux), file manager plugins, and cloud integrations using the stable C-ABI (<code class="text-amber-300">uru_api.h</code>).
+              Developers: build specialized desktop GUIs (macOS, Linux), file manager plugins, and cloud integrations using the C-ABI (<code class="text-amber-300">uru_api.h</code>).
             </p>
           </div>
           <a

@@ -10,14 +10,14 @@ const releases = [
     platforms: ["Windows x64 / ARM64", "Linux x86_64 (.AppImage / .deb)", "macOS Apple Silicon & Intel"],
     summary: "First public beta release uniting the URU core engine, .ZUR binary container format v0.8.3-beta.1, and empirical validation against DungBeetle26 v0.7.1.",
     changes: [
-      "Unified URU compression engine supporting Ultra-Dense, Balanced, and Fast profiles across 100% memory-safe Rust and zero-allocation C99 kernels.",
-      "ZUR Container Format v0.8.3-beta.1 featuring FastCDC content-defined deduplication, BLAKE3 Merkle trees, and Cauchy Reed-Solomon GF(2^8) autonomous healing parity.",
+      "Unified URU compression engine supporting Ultra-Dense, Balanced, and Fast profiles across Rust and C99 kernels.",
+      "ZUR Container Format v0.8.3-beta.1 featuring FastCDC content-defined deduplication, BLAKE3 Merkle trees, and Cauchy Reed-Solomon GF(2^8) in-band parity.",
       "Post-quantum hybrid encryption layer implementing ML-KEM-1024 key encapsulation.",
       "WAF = 1.00 zero-spooling flash preservation architecture eliminating SSD write amplification during selective extraction.",
-      "Driverless virtual filesystem mounting via Windows Cloud Files / ProjFS and FUSE on Linux & macOS.",
-      "DungBeetle26 v0.7.1 canonical benchmark corpus published (Tier 1: 982.9 MB, Tier 2: 8.86 GB; Tier 3 ~50 GB under active preparation).",
-      "Cryptographic distribution attestation via SHA-256 checksums, Sigstore Cosign keyless signatures, and PGP master release key (0x9D77B104).",
-      "Companion 3D-printable 450mm URU ship collectible guide and 21-page fabrication manual published at /3d-model."
+      "Virtual filesystem mounting via Windows Cloud Files / ProjFS and FUSE on Linux & macOS.",
+      "DungBeetle26 v0.7.1 benchmark corpus published (Tier 1: 982.9 MB, Tier 2: 8.86 GB; Tier 3 ~50 GB in development).",
+      "Cryptographic release attestation via SHA-256 checksums, Sigstore Cosign signatures, and PGP release key (0x9D77B104).",
+      "Companion 3D-printable 450mm URU ship model guide and 21-page fabrication manual published at /3d-model."
     ],
     releaseUrl: "https://github.com/sumatrasys/ZUR-URU/releases/tag/v0.4.2-beta1"
   },
@@ -73,7 +73,7 @@ const releases = [
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2 max-w-2xl">
           <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
-            Release <span class="theme-accent-gradient">Changelog</span>
+            Release <span class="theme-accent-text">Changelog</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
             Chronological record of ZUR-URU suite builds, `.zur` container specification revisions, and DungBeetle26 corpus releases.

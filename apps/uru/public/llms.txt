@@ -2,22 +2,21 @@
 > https://uru.sumatrasys.com — Part of the Sumatra Singularity ecosystem (https://sumatrasys.com)
 
 ## Overview
-URU is a hardware-saturating, quantum-safe compression and archiving tool.
-It implements the ZUR container format (v0.8.3-beta.1) combining:
+URU is a content-addressed archiver implementing the .zur container format (v0.8.3-beta.1), combining:
 - FastCDC content-defined chunking and deduplication
 - ML-KEM-1024 post-quantum encryption
-- Cauchy Reed-Solomon self-healing parity with BLAKE3 Merkle trees
-- Write-Amplification-Factor of 1.00 (WAF=1.00) for NVMe flash endurance
-- Driverless virtual filesystem mounting (Windows ProjFS / Linux & macOS FUSE)
+- Cauchy Reed-Solomon in-band error-correction parity with BLAKE3 Merkle trees
+- Write-Amplification-Factor of 1.00 (WAF=1.00) on selective extraction
+- Virtual filesystem mounting (Windows ProjFS / Linux & macOS FUSE)
 
 ## Site Pages
-- / — URU home, architectural triad (URU Engine, ZUR Container, DungBeetle26), and ZUR binary spec
-- /workbench — Interactive CLI cockpit simulator, DungBeetle26 empirical benchmark matrix, and forensic .zur inspector
+- / — URU overview, architecture (URU Engine, ZUR Container, DungBeetle26), and ZUR binary layout
+- /workbench — CLI workflow examples, DungBeetle26 benchmark tables, and client-side WebCrypto inspector
 - /downloads — Signed v0.4.2-beta1 release packages (Windows, Linux, macOS), OS detection, and PGP/Cosign verification
 - /changelog — Release timeline and version notes for URU, ZUR Spec, and DungBeetle26
-- /community — GitHub Discussions launchpad and call for Linux & macOS desktop GUI contributors
-- /rnd — 7 Core R&D Frontiers, compression/storage mathematical formulation, and GitHub Sponsors support
-- /3d-model — 450mm 24-part 3D-printable URU traditional sailing ship collectible and assembly manual
+- /community — GitHub Discussions links and Linux & macOS GUI contributor guide
+- /rnd — 7 active R&D tracks, design invariants, and GitHub Sponsors support
+- /3d-model — 450mm 24-part 3D-printable URU sailing vessel model and assembly manual
 
 ## Current Versions
 - URU Suite: v0.4.2-beta1 (Public Beta)

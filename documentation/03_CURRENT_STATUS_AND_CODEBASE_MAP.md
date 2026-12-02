@@ -10,9 +10,9 @@
 
 | Route | File Path | Key Features & Recent Updates |
 | :--- | :--- | :--- |
-| **`/`** | `apps/parent/src/pages/index.astro` | Enlarged (2×) hero brand banner, futuristic architecture philosophy, industry expansion domains, manifesto cards, R&D teaser. Zero private registrar metadata or "Post-Collapse" terminology. |
-| **`/ecosystem`** | `apps/parent/src/pages/ecosystem.astro` | 3-tier system interop (BONAIRE → URU → BORNEO), platform architectures, and cross-industry expansion matrix. |
-| **`/research`** | `apps/parent/src/pages/research.astro` | Linked in navbar as **Innovation & Research**; covers Balanced Ternary (`-1, 0, +1`), Nonary compaction, hardware co-design, and autonomous systems engineering. |
+| **`/`** | `apps/parent/src/pages/index.astro` | Enlarged (2×) hero brand banner, factual deterministic systems engineering overview, project release table (`sumatrasys/ZUR-URU` `v0.4.2-beta1`, BORNEO & BONAIRE pre-release), domains, manifesto cards. Zero private registrar metadata or "Post-Collapse" terminology. |
+| **`/ecosystem`** | `apps/parent/src/pages/ecosystem.astro` | 3-tier system interop (BONAIRE → URU → BORNEO), platform architectures (`Rust + C99` for URU pointing to `sumatrasys/ZUR-URU`), and cross-industry expansion matrix. |
+| **`/research`** | `apps/parent/src/pages/research.astro` | Linked in navbar as **Innovation & Research**; covers Balanced Ternary (`-1, 0, +1`), Nonary compaction, hardware co-design, and deterministic systems engineering. |
 | **`/publications`** | `apps/parent/src/pages/publications.astro` | Scientific Publishing & Books catalog, flagship monograph *The Silicon Nervous System*, papers, and technical preprints. |
 | **`/security`** | `apps/parent/src/pages/security.astro` | Sigstore/Cosign policy, official PGP public key & copyable fingerprint (`3F9A...`), PKI rationale explanation, and GitHub Security Advisory disclosure policy (all dummy emails removed; Uid points to `https://github.com/sumatrasys`). |
 | **`/status`** | `apps/parent/src/pages/status.astro` | Infrastructure & endpoint status overview (`sumatrasys.com`, `uru`, `borneo`, `bonaire`, Releases, CI Actions, RFC 9116 `/.well-known/security.txt`). |
@@ -40,22 +40,22 @@
 | **`/downloads`** | `apps/uru/src/pages/downloads.astro` | Dedicated release & verification page moved off `/` holding: `<DownloadSelector />` (`#downloads` — Public Beta Advisory + 3-Stage Picker + Release Packages), `<CryptoVerification />` (`#verification` — SHA-256, Cosign, PGP), and `<DownloadPersonaModal />`. |
 | **`/changelog`** | `apps/uru/src/pages/changelog.astro` | Chronological release timeline covering `v0.4.2-beta1`, `.ZUR` Container Spec `v0.8.3-beta.1`, and `DungBeetle26 v0.7.1`, with GitHub Releases watch instructions. |
 | **`/community`** | `apps/uru/src/pages/community.astro` | Dedicated community page moved off `/` holding: `<DiscussionForum />` (`#forum`) and `<CommunityCall />` (`#community` — Linux Slint/Wayland & macOS Cocoa GUI call + GitHub Sponsors). |
-| **`/rnd`** | `apps/uru/src/pages/rnd.astro` | Detailed **7 Core R&D Frontiers**, Core Storage Equation, direct GitHub Sponsors emphasis & allocation pillars (monetary amounts & physical street/city locations intentionally omitted), and GitHub-routed collaboration channels. |
-| **`/3d-model`** | `apps/uru/src/pages/3d-model.astro` | **Build Your Own Collectible Project for URU Users**: Interactive Stage A/B build gallery, `URU_STL_files_v0.72.zur` archive download & extraction callout (`uru extract URU_STL_files_v0.72.zur`), 21-page downloadable PDF manual (`/model/URU_Ship_3D_Print_Assembly_Manual.pdf`), CoreXY/Matte PETG slicer specs, 8-group 0-support slicing matrix, filterable 24-part BOM, ballast engineering (`130–150 g` keel / `220–250 g` pedestal), 5-stage interactive assembly tabs, jute rigging guide, and troubleshooting matrix (`A–H`). |
+| **`/rnd`** | `apps/uru/src/pages/rnd.astro` | Detailed **Active R&D Tracks (7 Areas)**, design invariant formula, direct GitHub Sponsors emphasis & allocation pillars (monetary amounts & physical street/city locations intentionally omitted), and GitHub-routed collaboration channels. |
+| **`/3d-model`** | `apps/uru/src/pages/3d-model.astro` | **Companion 3D-Printable Vessel Model**: Interactive Stage A/B build gallery, `URU_STL_files_v0.72.zur` archive download & extraction callout (`uru extract URU_STL_files_v0.72.zur`), 21-page downloadable PDF manual (`/model/URU_Ship_3D_Print_Assembly_Manual.pdf`), CoreXY/Matte PETG slicer specs, 8-group 0-support slicing matrix, filterable 24-part BOM, ballast engineering (`130–150 g` keel / `220–250 g` pedestal), 5-stage interactive assembly tabs, jute rigging guide, and troubleshooting matrix (`A–H`). |
 | **`/404`** | `apps/uru/src/pages/404.astro` | Branded 404 recovery page routing visitors back to Home, Downloads, Workbench, Changelog, or GitHub. |
 
 ### URU UX, Header & Footer Specifics (`UruLayout.astro`)
 * **Hero (`Hero.astro`):**
-  * Headline: *"Next-Generation Compression & Archiving. Hardware-Saturating & Quantum-Safe."*
+  * Headline: *"Content-Addressed Archiving. Deduplicated, Self-Healing & Post-Quantum."*
   * Emblem logo (`uru-logo.png`, `.zur` overlay removed).
   * Ordered Hero CTAs:
-    1. `◈ The URU Architectural Triad` (`#triad`)
-    2. `>_ Interactive Cockpit Simulator` (`/workbench#terminal`)
-    3. `↓ Download Release Packages` (`/downloads`)
+    1. `Architecture Overview` (`#triad`)
+    2. `>_ CLI Examples` (`/workbench#terminal`)
+    3. `↓ Download Packages` (`/downloads`)
     4. `♥ GitHub Sponsors` (`https://github.com/sponsors/saleesh4u`)
-* **Header Brand:** `ZUR-URU` (`Systems Compression & Archiving`) without version badge next to the logo.
+* **Header Brand:** `ZUR-URU` (`Content-Addressed Archiver (.zur)`) without version badge next to the logo.
 * **Top Navigation Order:**
-  `Architecture` (`/#triad`) · `Workbench ▾` (`/workbench#terminal`, `/workbench#benchmarks`, `/workbench#inspector`) · `ZUR Spec` (`/#spec`) · `Changelog` (`/changelog`) · **`🔬 R&D Focus`** (`/rnd`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `💬 Discussions` (`/community`), plus responsive mobile menu drawer.
+  `Architecture` (`/#triad`) · `Workbench ▾` (`/workbench#terminal`, `/workbench#benchmarks`, `/workbench#inspector`) · `ZUR Spec` (`/#spec`) · `Changelog` (`/changelog`) · **`R&D Roadmap (7 Areas)`** (`/rnd`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `Discussions` (`/community`), plus responsive mobile menu drawer.
 * **Top-Right Controls:** 5-dot UI theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`) with OS `prefers-color-scheme: light` first-visit detection + subtle expandable **`⛵ 3D`** button that expands on hover to **`⛵ 3D Print your URU`** (`/3d-model`).
 * **SEO & Discoverability Assets (`apps/uru/public/`):** Dedicated `uru-og-image.png` (1200×630), `robots.txt`, `llms.txt`, `install.sh` (friendly preview notice exiting `0`), and `@astrojs/sitemap`.
 * **Footer:** `GitHub` button pointing to `https://github.com/sumatrasys` placed under `Showcase: uru.sumatrasys.com`, clickable `Apache-2.0` / `GPL-3.0` licence links, plus cross-links to `/workbench`, `/changelog`, `/rnd`, `/3d-model`, specifications, papers, and GitHub Sponsors.

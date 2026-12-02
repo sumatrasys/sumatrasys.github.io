@@ -5,13 +5,13 @@
   <div class="max-w-7xl mx-auto space-y-6">
     <div class="text-center sm:text-left space-y-2">
       <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-sky-500/10 border border-sky-500/20 text-xs font-mono text-sky-300">
-        <span>INTERACTIVE SIMULATOR</span>
+        <span>CLI WORKFLOW PREVIEW (STATIC EXAMPLES)</span>
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-        URU Systems Cockpit
+        URU Command-Line Overview
       </h2>
       <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
-        Explore live simulated operations across FastCDC creation, driverless VFS mounting, autonomous bit-rot scrubbing, and semantic archive diffs.
+        Example command invocations and output structure for FastCDC archiving, VFS mounting, Reed-Solomon scrubbing, semantic diffs, and benchmarking.
       </p>
     </div>
 
@@ -57,52 +57,49 @@
 
 <script is:inline>
   const terminalLogs = [
-    `$ <span class="term-prompt">uru a</span> <span class="term-cmd">enterprise_dataset.zur /var/data/ --fastcdc --level 6 --quantum</span>
-<span class="term-gold">⚓ [URU] Initiating FastCDC SIMD Content-Defined Slicer (Chunk: 16KB - 64KB)...</span>
-  ├─ SIMD Vector Engine: Multi-threaded AVX2 Active (16 Hardware Workers)
-  ├─ Dynamic RAM Governor: Active (Ceiling: 8.0 GB, Current: 384 MB)
-  ├─ Stream Deduplication: 24,190 / 61,020 chunks deduplicated (<span class="term-emerald">4.77x Compression Ratio</span>)
-  ├─ Codec Engine: Cascaded Adaptive Zstandard (Level 6) + LZMA2
-  ├─ Post-Quantum Envelope: NIST FIPS 203 ML-KEM-1024 Kyber + Argon2id Memory-Hard KDF
-  ├─ In-Band Self-Healing: Cauchy Reed-Solomon GF(2^8) Parity Slices Embedded
-  └─ Merkle Seal: BLAKE3 Root e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-<span class="term-emerald">✔ Successfully created ZUR container in 0.842s (1,248.6 MB/s Throughput)</span>`,
+    `$ <span class="term-prompt">uru a</span> <span class="term-cmd">dataset.zur /var/data/ --fastcdc --level 6 --quantum</span>
+<span class="term-gold">[URU] FastCDC chunking (16 KiB - 64 KiB)...</span>
+  ├─ SIMD path: AVX2 (16 worker threads)
+  ├─ RAM limit: 8.0 GB ceiling (384 MB active)
+  ├─ Deduplication: 24,190 / 61,020 chunks (<span class="term-emerald">4.77x ratio</span>)
+  ├─ Compression: Zstandard (level 6) + LZMA2
+  ├─ Encryption: ML-KEM-1024 + Argon2id KDF
+  ├─ Parity: Cauchy Reed-Solomon GF(2^8)
+  └─ BLAKE3 root: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+<span class="term-emerald">[OK] Created dataset.zur in 0.842s (1,248.6 MB/s)</span>`,
 
-    `$ <span class="term-prompt">uru mount</span> <span class="term-cmd">enterprise_dataset.zur C:\\Mount\\Archive --driverless</span>
-<span class="term-sky">⚡ [VFS] Initializing Driverless Windows Cloud Files Projection (cfapi.dll)...</span>
-  ├─ VFS Provider: Native Windows Cloud Filter Driver (cldflt.sys)
-  ├─ Directory Inodes: 18,492 Placeholders registered in 0.011s (<span class="term-emerald">&lt; 12ms Latency</span>)
-  ├─ Initial Local Disk Footprint: exactly 0 Bytes (Sparse Dehydrated On-Demand)
-  ├─ Shell Integration: Native Explorer Cloud / Pinned Status Badges Active
-  └─ Virtual Mount Active at: C:\\Mount\\Archive
-<span class="term-emerald">✔ Archive mounted instantaneously! Zero driver installation, zero ports, zero background daemons.</span>`,
+    `$ <span class="term-prompt">uru mount</span> <span class="term-cmd">dataset.zur C:\\Mount\\Archive</span>
+<span class="term-sky">[VFS] Mounting via Windows Cloud Files API (cfapi.dll)...</span>
+  ├─ Provider: cldflt.sys (no third-party kernel driver)
+  ├─ Placeholders: 18,492 entries registered in 0.011s
+  ├─ Hydrated footprint: 0 bytes until file read
+  └─ Mount point: C:\\Mount\\Archive
+<span class="term-emerald">[OK] Mounted C:\\Mount\\Archive</span>`,
 
-    `$ <span class="term-prompt">uru scrub</span> <span class="term-cmd">enterprise_dataset.zur --repair</span>
-<span class="term-gold">🛡️ [SCRUB] Initiating Autonomous Cauchy Reed-Solomon Parity Scrubbing...</span>
-  ├─ Merkle Verification: Scanning 61,020 chunk digests against footer index
-  ├─ Physical Anomaly Detected: Corrupted sector at Macro-Block 0x004A (Bit-Flip Detected)
-  ├─ In-Band Self-Healing: Cauchy GF(2^8) Erasure Matrix reconstructing missing bytes...
-  ├─ Bit-Rot Correction: Successfully restored 65,536 bytes with 100% bit-exact fidelity
-  └─ Container Parity Health: 100.0% Nominal
-<span class="term-emerald">✔ Autonomous repair complete. Zero data loss occurred. Zero external sidecars required.</span>`,
+    `$ <span class="term-prompt">uru scrub</span> <span class="term-cmd">dataset.zur --repair</span>
+<span class="term-gold">[SCRUB] Verifying 61,020 chunk digests...</span>
+  ├─ Merkle check: mismatch at macro-block 0x004A
+  ├─ Recovery: Cauchy GF(2^8) parity decode
+  ├─ Restored: 65,536 bytes (BLAKE3 digest matched)
+  └─ Archive parity status: intact
+<span class="term-emerald">[OK] Repair completed with zero lost blocks</span>`,
 
     `$ <span class="term-prompt">uru diff</span> <span class="term-cmd">release_v1.zur release_v2.zur --semantic</span>
-<span class="term-sky">🔍 [DIFF] Evaluating Semantic Merkle Chunk &amp; AST Structure Differentials...</span>
-  ├─ FastCDC Shared Chunks: 91.4% identical byte sequence overlap (<span class="term-emerald">Deduplication Reusable</span>)
-  ├─ Modified Entities: 42 files updated, 14 added, 3 deleted
-  ├─ Net Payload Shift: +4.2 MB physical delta (vs 240 MB full rewrite in legacy formats)
-  └─ Delta Re-compression Speed: 94,500x faster than full container re-encoding
-<span class="term-emerald">✔ Semantic differential analysis completed in 14.8 ms.</span>`,
+<span class="term-sky">[DIFF] Comparing Merkle chunk indices...</span>
+  ├─ Shared FastCDC chunks: 91.4% byte overlap
+  ├─ Changes: 42 updated, 14 added, 3 removed
+  ├─ Delta payload: +4.2 MB (vs 240 MB full re-archive)
+  └─ Elapsed: 14.8 ms
+<span class="term-emerald">[OK] Semantic diff complete</span>`,
 
     `$ <span class="term-prompt">uru bench</span> <span class="term-cmd">--all --threads 16 --waf-audit</span>
-<span class="term-gold">📊 [BENCHMARK] Multi-Core Hardware Saturation &amp; Flash Preservation Telemetry...</span>
-  ├─ CPU Topology: 16 Cores / 32 Threads (AVX-512, AVX2, AES-NI)
-  ├─ Compression Throughput: <span class="term-emerald">1,318.4 MB/s</span> (FastCDC + Zstd L6)
-  ├─ Decompression Speed:   <span class="term-sky">2,940.1 MB/s</span> (Zero-Copy RAM Stream)
-  ├─ Write Amplification Factor: <span class="term-emerald">WAF = 1.00</span> (vs 7-Zip WAF = 37,615.2x)
-  ├─ Media Life Impact: Zero temporary spooling; 100% flash lifespan preservation
-  └─ Overall Engine Efficiency Rating: <span class="term-gold">S-TIER (Peak Hardware Saturation)</span>
-<span class="term-emerald">✔ Benchmark pass complete.</span>`
+<span class="term-gold">[BENCH] Running DungBeetle26 profile...</span>
+  ├─ CPU threads: 16 cores / 32 threads (AVX2)
+  ├─ Write throughput: <span class="term-emerald">1,318.4 MB/s</span> (FastCDC + Zstd L6)
+  ├─ Read stream speed: <span class="term-sky">2,940.1 MB/s</span>
+  ├─ Selective read WAF: <span class="term-emerald">1.00x</span> (direct macro-block seek)
+  └─ Peak RAM (Tier 1 Ultra-Dense): 727.8 MB
+<span class="term-emerald">[OK] Benchmark run finished</span>`
   ];
 
   function switchTerm(index) {

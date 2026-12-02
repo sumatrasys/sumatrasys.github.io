@@ -17,10 +17,10 @@
 
     <!-- Public Beta Advisory & Data Hygiene Notice (Moved to Downloads Section) -->
     <div class="bg-rose-950/20 border border-rose-500/30 rounded-xl p-3.5 sm:p-4 flex items-start sm:items-center gap-3.5 shadow-lg">
-      <div class="text-xl sm:text-2xl text-rose-400 flex-shrink-0 mt-0.5 sm:mt-0">⚠️</div>
+      <div class="text-xs font-mono font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-1 rounded flex-shrink-0 mt-0.5 sm:mt-0">BETA</div>
       <div class="text-xs sm:text-[13px] leading-relaxed text-slate-300">
         <strong class="text-rose-300 font-semibold">Public Beta Advisory (v0.4.2-beta1):</strong>
-        URU is in active public beta undergoing academic and empirical evaluation. As with all pre-1.0 systems archiving software, maintain verified secondary backups of critical data (standard 3-2-1 backup hygiene) and run test verifications (<code class="text-amber-300 bg-black/40 px-1 py-0.5 rounded font-mono text-[11px]">uru t &lt;archive.zur&gt;</code>) prior to deleting source trees.
+        URU is in active public beta. As with all pre-1.0 archiving software, maintain verified secondary backups of critical data (3-2-1 backup practice) and run <code class="text-amber-300 bg-black/40 px-1 py-0.5 rounded font-mono text-[11px]">uru t &lt;archive.zur&gt;</code> prior to deleting source trees.
         Read the <a href="https://github.com/sumatrasys/ZUR-URU/blob/main/DISCLAIMER.txt" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline font-mono">Disclaimer Notice</a>.
       </div>
     </div>
@@ -29,7 +29,6 @@
     <div class="bg-[#0f1422] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
         <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-          <span class="text-amber-400">🎯</span>
           <span>3-Stage Interactive Download Selector</span>
         </h3>
         <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-500/10 text-sky-300 border border-sky-500/20">
@@ -42,10 +41,10 @@
         <div class="space-y-1.5">
           <label for="picker-os" class="text-slate-400 text-[11px] uppercase tracking-wider block">1. Choose Operating System:</label>
           <select id="picker-os" onchange="onOsChanged()" class="w-full bg-[#080b12] border border-white/10 text-white rounded-lg p-2.5 focus:border-amber-400 focus:outline-none">
-            <option value="windows">🪟 Windows (11 / 10)</option>
-            <option value="linux">🐧 Linux (All Distros)</option>
-            <option value="macos">🍎 macOS (Apple / Intel)</option>
-            <option value="others">🔬 Benchmarks &amp; Research</option>
+            <option value="windows">Windows (11 / 10)</option>
+            <option value="linux">Linux (All Distros)</option>
+            <option value="macos">macOS (Apple / Intel)</option>
+            <option value="others">Benchmarks &amp; Research</option>
           </select>
         </div>
 
@@ -90,13 +89,13 @@
             href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe"
             class="px-5 py-2.5 rounded-lg theme-btn-primary text-black font-semibold text-center transition-all"
           >
-            ⬇️ Download Package
+            &darr; Download Package
           </a>
           <button
             onclick="copyResultHash()"
             class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-center transition-colors text-[11px]"
           >
-            📋 Copy SHA-256 Checksum
+            Copy SHA-256 Checksum
           </button>
         </div>
       </div>
@@ -115,7 +114,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Windows Setup (x86-64)</span>
-              <span class="text-lg">🪟</span>
+              <span class="text-[10px] text-amber-400 border border-amber-400/20 px-1.5 py-0.5 rounded">WIN64</span>
             </div>
             <div class="text-[11px] text-amber-400">Windows 11 / 10 &bull; Recommended</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -126,7 +125,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">67.61 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-x64-setup.exe" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download .exe
+              Download .exe
             </a>
           </div>
         </div>
@@ -136,7 +135,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Windows ARM64 Setup</span>
-              <span class="text-lg">📱</span>
+              <span class="text-[10px] text-amber-400 border border-amber-400/20 px-1.5 py-0.5 rounded">ARM64</span>
             </div>
             <div class="text-[11px] text-amber-400">Snapdragon X Elite / Surface</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -147,7 +146,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">63.15 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-windows-arm64-setup.exe" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download .exe
+              Download .exe
             </a>
           </div>
         </div>
@@ -157,7 +156,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Windows CLI Engine</span>
-              <span class="text-lg">⚡</span>
+              <span class="text-[10px] text-sky-400 border border-sky-400/20 px-1.5 py-0.5 rounded">CLI</span>
             </div>
             <div class="text-[11px] text-sky-400">Headless Terminal (x86-64)</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -168,7 +167,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">5.03 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli-v0.4.2-beta1-windows-x64.zip" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download .zip
+              Download .zip
             </a>
           </div>
         </div>
@@ -178,18 +177,18 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Linux Standalone AppImage</span>
-              <span class="text-lg">🐧</span>
+              <span class="text-[10px] text-emerald-400 border border-emerald-400/20 px-1.5 py-0.5 rounded">LINUX</span>
             </div>
             <div class="text-[11px] text-emerald-400">Universal All Distros (x86_64)</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              One-click desktop binary: Slint native GUI with embedded CLI engine. Zero dependencies.
+              Standalone desktop binary: Slint native GUI with embedded CLI engine.
             </p>
             <div class="text-[10px] text-slate-500 truncate"><code>uru-v0.4.2-beta1-linux-x86_64.AppImage</code></div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">20.97 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-linux-x86_64.AppImage" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download AppImage
+              Download AppImage
             </a>
           </div>
         </div>
@@ -199,7 +198,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Debian / Ubuntu Package</span>
-              <span class="text-lg">📦</span>
+              <span class="text-[10px] text-emerald-400 border border-emerald-400/20 px-1.5 py-0.5 rounded">DEB</span>
             </div>
             <div class="text-[11px] text-emerald-400">Debian / Ubuntu / Mint (.deb)</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -210,7 +209,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">14.43 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli_0.4.2.beta1_amd64.deb" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download .deb
+              Download .deb
             </a>
           </div>
         </div>
@@ -220,18 +219,18 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">Linux CLI Engine Tarball</span>
-              <span class="text-lg">⚙️</span>
+              <span class="text-[10px] text-emerald-400 border border-emerald-400/20 px-1.5 py-0.5 rounded">TAR.GZ</span>
             </div>
             <div class="text-[11px] text-emerald-400">Headless Engine (x86_64 / glibc)</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Standalone static binary `bin/uru`, shared lib `liburu.so`, and automated install script.
+              Standalone binary <code>bin/uru</code>, shared lib <code>liburu.so</code>, and install script.
             </p>
             <div class="text-[10px] text-slate-500 truncate"><code>uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz</code></div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">9.38 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download .tar.gz
+              Download .tar.gz
             </a>
           </div>
         </div>
@@ -241,7 +240,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">macOS Apple Silicon GUI</span>
-              <span class="text-lg">🍏</span>
+              <span class="text-[10px] text-purple-400 border border-purple-400/20 px-1.5 py-0.5 rounded">MACOS</span>
             </div>
             <div class="text-[11px] text-purple-400">Apple M1 / M2 / M3 / M4</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -252,7 +251,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">20.12 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.4.2-beta1/uru-v0.4.2-beta1-macos-arm64-gui.tar.gz" class="px-3 py-1 rounded bg-purple-500 hover:bg-purple-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download App (.tar.gz)
+              Download App (.tar.gz)
             </a>
           </div>
         </div>
@@ -262,7 +261,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">DungBeetle26: Tier 1 Basic</span>
-              <span class="text-lg">📊</span>
+              <span class="text-[10px] text-amber-400 border border-amber-400/20 px-1.5 py-0.5 rounded">CORPUS</span>
             </div>
             <div class="text-[11px] text-amber-400">Canonical Test Corpus v0.7.1 [.zur]</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -273,7 +272,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">56.82 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier1_basic_v0.7.1.zur" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download ZUR
+              Download ZUR
             </a>
           </div>
         </div>
@@ -283,18 +282,18 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-white">DungBeetle26: Tier 2 Standard</span>
-              <span class="text-lg">🔬</span>
+              <span class="text-[10px] text-sky-400 border border-sky-400/20 px-1.5 py-0.5 rounded">CORPUS</span>
             </div>
             <div class="text-[11px] text-sky-400">Full Evaluation Corpus v0.7.1 [.zur]</div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Full 8.9 GB multi-modal evaluation dataset compressed in high-density ZUR format.
+              Full 8.9 GB multi-modal evaluation dataset compressed in ZUR format.
             </p>
             <div class="text-[10px] text-slate-500 truncate"><code>dungbeetle26_tier2_standard_v0.7.1.zur</code></div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-white/5">
             <span class="text-slate-400 text-[11px]">920.96 MB</span>
             <a href="https://github.com/sumatrasys/ZUR-URU/releases/download/v0.7.1/dungbeetle26_tier2_standard_v0.7.1.zur" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-black font-semibold text-[11px] transition-colors">
-              ⬇️ Download ZUR
+              Download ZUR
             </a>
           </div>
         </div>
@@ -310,10 +309,10 @@
       name: "Windows",
       archs: {
         "x86-64": {
-          name: "🖥️ x86-64 (Standard Intel / AMD 64-bit PC)",
+          name: "x86-64 (Standard Intel / AMD 64-bit PC)",
           pkgs: {
             setup: {
-              name: "💾 GUI Installer (Recommended) [.exe]",
+              name: "GUI Installer (Recommended) [.exe]",
               file: "uru-v0.4.2-beta1-windows-x64-setup.exe",
               size: "67.61 MB",
               desc: "Full Inno Setup installer: WPF Fluent GUI, Win 11 Explorer Context Menu, and CLI engine.",
@@ -321,7 +320,7 @@
               cmd: "Double-click uru-v0.4.2-beta1-windows-x64-setup.exe to install"
             },
             cli: {
-              name: "⚡ CLI Only (Headless Terminal Engine) [.zip]",
+              name: "CLI Only (Headless Terminal Engine) [.zip]",
               file: "uru-cli-v0.4.2-beta1-windows-x64.zip",
               size: "5.03 MB",
               desc: "Lightweight headless engine (uru.exe) + install.bat for PowerShell / Command Prompt.",
@@ -331,10 +330,10 @@
           }
         },
         arm64: {
-          name: "📱 ARM64 (Qualcomm Snapdragon X Elite / Surface Pro X)",
+          name: "ARM64 (Qualcomm Snapdragon X Elite / Surface Pro X)",
           pkgs: {
             setup: {
-              name: "💾 GUI Installer ARM64 (Recommended) [.exe]",
+              name: "GUI Installer ARM64 (Recommended) [.exe]",
               file: "uru-v0.4.2-beta1-windows-arm64-setup.exe",
               size: "63.15 MB",
               desc: "Native ARM64 installer: WPF GUI, Windows 11 ARM64 shell extension, and CLI engine.",
@@ -342,7 +341,7 @@
               cmd: "Double-click uru-v0.4.2-beta1-windows-arm64-setup.exe to install"
             },
             cli: {
-              name: "⚡ CLI Only ARM64 [.zip]",
+              name: "CLI Only ARM64 [.zip]",
               file: "uru-cli-v0.4.2-beta1-windows-arm64.zip",
               size: "4.77 MB",
               desc: "Native ARM64 terminal engine (uru.exe) + install.bat.",
@@ -357,18 +356,18 @@
       name: "Linux",
       archs: {
         universal: {
-          name: "🚀 Universal (All Linux Distros: Ubuntu, Fedora, Arch, SUSE)",
+          name: "Universal (Ubuntu, Fedora, Arch, SUSE)",
           pkgs: {
             appimage: {
-              name: "🚀 Standalone AppImage (GUI + CLI) [.AppImage]",
+              name: "Standalone AppImage (GUI + CLI) [.AppImage]",
               file: "uru-v0.4.2-beta1-linux-x86_64.AppImage",
               size: "20.97 MB",
-              desc: "One-click universal desktop application with Slint native GUI + embedded CLI.",
+              desc: "Standalone desktop application with Slint native GUI + embedded CLI.",
               hash: "6e997a56202967a0aa0db555d825e289a8d815fd7e9efa8da1579a40993d1622",
               cmd: "chmod +x uru-*.AppImage && ./uru-*.AppImage"
             },
             cli_x64: {
-              name: "⚡ CLI Only Tarball (x86_64) [.tar.gz]",
+              name: "CLI Only Tarball (x86_64) [.tar.gz]",
               file: "uru-cli-v0.4.2-beta1-linux-x86_64.tar.gz",
               size: "9.38 MB",
               desc: "Headless engine bin/uru, liburu.so, shell completions, and install.sh.",
@@ -376,7 +375,7 @@
               cmd: "tar -xzf uru-cli-*.tar.gz && sudo ./uru-cli-*/install.sh"
             },
             cli_arm64: {
-              name: "⚡ CLI Only Tarball (ARM64 / aarch64) [.tar.gz]",
+              name: "CLI Only Tarball (ARM64 / aarch64) [.tar.gz]",
               file: "uru-cli-v0.4.2-beta1-linux-arm64.tar.gz",
               size: "8.69 MB",
               desc: "Native ARM64 headless engine bin/uru and install.sh.",
@@ -386,10 +385,10 @@
           }
         },
         debian: {
-          name: "📦 Debian / Ubuntu / Linux Mint / Pop!_OS (.deb)",
+          name: "Debian / Ubuntu / Linux Mint / Pop!_OS (.deb)",
           pkgs: {
             deb_amd64: {
-              name: "📦 Native .deb Package (x86_64 / amd64)",
+              name: "Native .deb Package (x86_64 / amd64)",
               file: "uru-cli_0.4.2.beta1_amd64.deb",
               size: "14.43 MB",
               desc: "Installs /usr/bin/uru, man pages, and shell completions.",
@@ -404,10 +403,10 @@
       name: "macOS",
       archs: {
         arm64: {
-          name: "🍏 Apple Silicon (M1 / M2 / M3 / M4 Macs)",
+          name: "Apple Silicon (M1 / M2 / M3 / M4 Macs)",
           pkgs: {
             gui: {
-              name: "🖥️ Complete Uru.app GUI Bundle [.tar.gz]",
+              name: "Complete Uru.app GUI Bundle [.tar.gz]",
               file: "uru-v0.4.2-beta1-macos-arm64-gui.tar.gz",
               size: "20.12 MB",
               desc: "Native macOS application bundle (Uru.app). Drag into /Applications.",
@@ -415,7 +414,7 @@
               cmd: "tar -xzf uru-*.tar.gz && mv Uru.app /Applications/"
             },
             cli: {
-              name: "⚡ Terminal CLI Only [.tar.gz]",
+              name: "Terminal CLI Only [.tar.gz]",
               file: "uru-cli-v0.4.2-beta1-macos-arm64.tar.gz",
               size: "10.27 MB",
               desc: "Standalone Apple Silicon Mach-O bin/uru + install.sh for /usr/local/bin.",
@@ -425,10 +424,10 @@
           }
         },
         x86_64: {
-          name: "💻 Intel Silicon (x86_64 Intel Macs)",
+          name: "Intel Silicon (x86_64 Intel Macs)",
           pkgs: {
             gui: {
-              name: "🖥️ Complete Uru.app GUI Bundle [.tar.gz]",
+              name: "Complete Uru.app GUI Bundle [.tar.gz]",
               file: "uru-v0.4.2-beta1-macos-x86_64-gui.tar.gz",
               size: "20.33 MB",
               desc: "Native Intel Mac application bundle (Uru.app).",
@@ -436,7 +435,7 @@
               cmd: "tar -xzf uru-*.tar.gz && mv Uru.app /Applications/"
             },
             cli: {
-              name: "⚡ Terminal CLI Only [.tar.gz]",
+              name: "Terminal CLI Only [.tar.gz]",
               file: "uru-cli-v0.4.2-beta1-macos-x86_64.tar.gz",
               size: "10.76 MB",
               desc: "Native Intel Mac headless CLI.",
@@ -451,10 +450,10 @@
       name: "Others & Benchmarks",
       archs: {
         corpora: {
-          name: "🔬 Corpora & Research Assets",
+          name: "Corpora & Research Assets",
           pkgs: {
             tier1: {
-              name: "📊 DungBeetle26 Tier 1 Basic Benchmark [.zur]",
+              name: "DungBeetle26 Tier 1 Basic Benchmark [.zur]",
               file: "dungbeetle26_tier1_basic_v0.7.1.zur",
               size: "56.82 MB",
               desc: "Non-synthetic canonical benchmark corpus (516 MB uncompressed) packaged in verifiable ZUR format.",
@@ -462,7 +461,7 @@
               cmd: "uru x dungbeetle26_tier1_basic_v0.7.1.zur"
             },
             tier2: {
-              name: "🔬 DungBeetle26 Tier 2 Standard Corpus [.zur]",
+              name: "DungBeetle26 Tier 2 Standard Corpus [.zur]",
               file: "dungbeetle26_tier2_standard_v0.7.1.zur",
               size: "920.96 MB",
               desc: "Full 8.9 GB multi-modal evaluation corpus compressed in ZUR format.",
@@ -470,15 +469,15 @@
               cmd: "uru x dungbeetle26_tier2_standard_v0.7.1.zur"
             },
             research: {
-              name: "📄 Academic Research Preprints & Papers [.zur]",
+              name: "Research Preprints & Papers [.zur]",
               file: "uru_research_papers_and_benchmarks_v1.2.zur",
               size: "48.12 MB",
-              desc: "Academic preprints, Executive Showcase (.pptx), methodology documentation, telemetry, and graphs in ZUR container.",
+              desc: "Research papers, methodology notes, benchmark scripts, and charts in a ZUR container.",
               hash: "ffad25f3019ccec6c5026d6dc5c4aac6ee9b852f422b38413757a272eb69d178",
               cmd: "uru x uru_research_papers_and_benchmarks_v1.2.zur"
             },
             stl: {
-              name: "⛵ 3D Printable URU Ship STL Archive [.zur]",
+              name: "3D Printable URU Ship STL Archive [.zur]",
               file: "URU_STL_files_v0.72.zur",
               size: "89.03 MB",
               desc: "28 watertight STL files + assembly & rigging PDF manuals packed in .ZUR container.",

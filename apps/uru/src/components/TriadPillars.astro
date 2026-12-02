@@ -11,7 +11,7 @@
         The URU Architectural Triad
       </h2>
       <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
-        Three synergistic pillars engineered from first principles for multi-gigabyte modern computing, flash SSD longevity, and quantum-safe long-term preservation.
+        Three components: the <code class="text-amber-300">uru</code> archiving engine, the <code class="text-sky-300">.zur</code> container format specification, and the DungBeetle26 benchmark corpus.
       </p>
     </div>
 
@@ -20,36 +20,36 @@
       <div class="bg-[#101422] border border-white/10 hover:border-amber-500/40 rounded-xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
         <div class="space-y-3">
           <div class="inline-block px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-            Pillar 1: Execution Engine
+            01 / Archiving Engine
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
             URU Utility Engine
           </h3>
           <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
-            Multi-threaded Safe-Rust archiving engine, CLI cockpit, and native desktop suites for Windows 11 Fluent WPF, Linux Slint/Wayland, and macOS Cocoa.
+            Multi-threaded archiving CLI and desktop frontends: Windows 11 Fluent WPF installer, Linux AppImage/DEB/CLI, and macOS application bundle.
           </p>
           <ul class="space-y-2 pt-2 text-xs font-mono text-slate-300">
             <li class="flex items-start gap-2">
-              <span class="text-amber-400 mt-0.5">✦</span>
-              <span><strong>Driverless Virtual Mount:</strong> Native Windows Cloud Files API (<code class="text-amber-200">cfapi.dll</code>) &amp; Linux FUSE3 without third-party drivers.</span>
+              <span class="text-amber-400 mt-0.5">-</span>
+              <span><strong>Virtual Mount:</strong> Windows Cloud Files API (<code class="text-amber-200">cfapi.dll</code>) and Linux FUSE3 mounting without custom kernel drivers.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-amber-400 mt-0.5">✦</span>
-              <span><strong>SIMD Vectorization:</strong> AVX-512, AVX2, and ARM NEON hardware acceleration.</span>
+              <span class="text-amber-400 mt-0.5">-</span>
+              <span><strong>SIMD Acceleration:</strong> AVX-512, AVX2, and ARM NEON vector paths where supported.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-amber-400 mt-0.5">✦</span>
-              <span><strong>CruftScanner:</strong> Auto-triage of dev cruft (<code class="text-slate-400">node_modules, target, .git</code>).</span>
+              <span class="text-amber-400 mt-0.5">-</span>
+              <span><strong>CruftScanner:</strong> Optional filtering for build artifacts (<code class="text-slate-400">node_modules, target, .git</code>).</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-amber-400 mt-0.5">✦</span>
-              <span><strong>Cross-Platform Semantic Diff:</strong> Bit-level &amp; content-addressed container diffing.</span>
+              <span class="text-amber-400 mt-0.5">-</span>
+              <span><strong>Semantic Diff:</strong> Chunk-level differential inspection between container revisions.</span>
             </li>
           </ul>
         </div>
         <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
-          <span>Language: Safe Rust</span>
-          <span class="text-amber-400">Zero Unsafe Blocks</span>
+          <span>Implementation: Rust + C99</span>
+          <span class="text-amber-400">v0.4.2-beta1</span>
         </div>
       </div>
 
@@ -57,36 +57,36 @@
       <div class="bg-[#101422] border border-white/10 hover:border-sky-500/40 rounded-xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
         <div class="space-y-3">
           <div class="inline-block px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-            Pillar 2: Container Format
+            02 / Container Format
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors">
             ZUR Container (.zur)
           </h3>
           <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
-            Decoupled two-tier content-addressed Merkle container separating 64 KiB FastCDC deduplication from 4 MiB compressed macro-blocks.
+            Two-tier content-addressed Merkle container separating 64 KiB FastCDC deduplication chunks from 4 MiB compressed macro-blocks.
           </p>
           <ul class="space-y-2 pt-2 text-xs font-mono text-slate-300">
             <li class="flex items-start gap-2">
-              <span class="text-sky-400 mt-0.5">✦</span>
-              <span><strong>WAF = 1.00 Flash Preservation:</strong> Single-pass zero-spooling write amplification. Eliminates SSD endurance burnout.</span>
+              <span class="text-sky-400 mt-0.5">-</span>
+              <span><strong>WAF = 1.00 Selective Reads:</strong> Direct range seek to target macro-blocks avoids decompressing preceding files to temp spool space.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-sky-400 mt-0.5">✦</span>
-              <span><strong>Cauchy GF(2^8) Reed-Solomon:</strong> Autonomous in-band bit-rot self-healing.</span>
+              <span class="text-sky-400 mt-0.5">-</span>
+              <span><strong>Cauchy GF(2^8) Reed-Solomon:</strong> In-band parity slices for recovering corrupted sectors.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-sky-400 mt-0.5">✦</span>
-              <span><strong>NIST FIPS 203 ML-KEM-1024:</strong> Quantum-resistant lattice encryption.</span>
+              <span class="text-sky-400 mt-0.5">-</span>
+              <span><strong>NIST FIPS 203 ML-KEM-1024:</strong> Post-quantum key encapsulation paired with Argon2id.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-sky-400 mt-0.5">✦</span>
-              <span><strong>libzur-minimal:</strong> Zero-allocation standalone ANSI C99 decompressor.</span>
+              <span class="text-sky-400 mt-0.5">-</span>
+              <span><strong>libzur-minimal:</strong> Standalone ANSI C99 decompressor with zero heap allocation.</span>
             </li>
           </ul>
         </div>
         <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
-          <span>Format: v0.8.3-beta.1</span>
-          <span class="text-sky-400">Merkle Rooted</span>
+          <span>Spec: v0.8.3-beta.1</span>
+          <span class="text-sky-400">BLAKE3 Merkle</span>
         </div>
       </div>
 
@@ -94,30 +94,30 @@
       <div class="bg-[#101422] border border-white/10 hover:border-emerald-500/40 rounded-xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
         <div class="space-y-3">
           <div class="inline-block px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-            Pillar 3: Empirical Corpus
+            03 / Test Corpus
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">
-            DungBeetle26 Benchmark
+            DungBeetle26 Corpus
           </h3>
           <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
-            20.1 GB canonical non-synthetic empirical benchmark dataset replacing obsolete 1990s corpuses (Canterbury, Silesia) with 10 modern compute stress vectors.
+            Multi-modal real-world benchmark dataset designed alongside legacy Silesia/Canterbury tests to evaluate modern binary, media, and structured data mixes.
           </p>
           <ul class="space-y-2 pt-2 text-xs font-mono text-slate-300">
             <li class="flex items-start gap-2">
-              <span class="text-emerald-400 mt-0.5">✦</span>
-              <span><strong>Dual Tier Structure:</strong> Tier 1 Basic (982.9 MB) &amp; Tier 2 Standard (8.86 GB).</span>
+              <span class="text-emerald-400 mt-0.5">-</span>
+              <span><strong>Released Tiers:</strong> Tier 1 Basic (56.82 MB <code class="text-slate-400">.zur</code>) &amp; Tier 2 Standard (920.96 MB <code class="text-slate-400">.zur</code>).</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-400 mt-0.5">✦</span>
-              <span><strong>Modern Workloads:</strong> 4K textures, GIS rasters, SQLite DBs, genomics &amp; LLVM IR.</span>
+              <span class="text-emerald-400 mt-0.5">-</span>
+              <span><strong>Workloads:</strong> Textures, GIS rasters, SQLite databases, genomics files, and LLVM IR.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-400 mt-0.5">✦</span>
-              <span><strong>Open Neutral Distribution:</strong> Published exclusively as cross-platform standard ZIP (<code class="text-slate-400">.zip</code>).</span>
+              <span class="text-emerald-400 mt-0.5">-</span>
+              <span><strong>Reproducible Distribution:</strong> Published with SHA-256 checksums and harness scripts.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-400 mt-0.5">✦</span>
-              <span><strong>100% Upstream Verified:</strong> Real-world multi-modal artifacts, zero synthetic noise.</span>
+              <span class="text-emerald-400 mt-0.5">-</span>
+              <span><strong>Unpacked Corpus:</strong> Real-world multi-modal files without synthetic padding.</span>
             </li>
           </ul>
         </div>

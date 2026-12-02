@@ -5,14 +5,13 @@
   <div class="max-w-7xl mx-auto space-y-6">
     <div class="text-center sm:text-left space-y-2">
       <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span>CLIENT-SIDE FORENSIC TOOL</span>
+        <span>LOCAL BROWSER UTILITY (WEBCRYPTO)</span>
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-        In-Browser Header &amp; Cryptographic Inspector
+        In-Browser Header &amp; SHA-256 Inspector
       </h2>
       <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
-        Inspect magic-byte headers, verify SHA-256 integrity digests, and simulate FastCDC content-defined boundaries. Runs 100% locally in your browser sandbox &mdash; zero bytes ever leave your machine.
+        Read the first 16 magic bytes, identify container headers, and compute local SHA-256 digests in the browser sandbox &mdash; no bytes are uploaded.
       </p>
     </div>
 
@@ -25,12 +24,12 @@
       >
         <input type="file" id="file-input" class="hidden" />
         <div class="space-y-2">
-          <div class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform text-amber-400">📂</div>
+          <div class="text-sm font-mono uppercase tracking-wider text-amber-400">[ Select Local File ]</div>
           <div class="text-sm font-semibold text-white">
-            Drag &amp; drop any file here, or <span class="text-amber-400 underline">browse locally</span>
+            Drag &amp; drop a file here, or <span class="text-amber-400 underline">browse locally</span>
           </div>
           <div class="text-[11px] font-mono text-slate-400">
-            Supports any file: archives (.zur, .zip, .7z, .tar), binaries (.exe, ELF), SQLite, or media. 100% client-side privacy.
+            Supports archives (.zur, .zip, .7z, .tar), binaries (.exe, ELF), SQLite, or raw files.
           </div>
         </div>
       </div>
@@ -108,7 +107,6 @@
             onclick="copyDigest()"
             class="flex-shrink-0 px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs transition-colors flex items-center gap-1.5"
           >
-            <span>📋</span>
             <span>Copy Hash</span>
           </button>
         </div>
@@ -243,9 +241,9 @@
     const text = document.getElementById('res-target-sha').textContent.trim();
     navigator.clipboard.writeText(text);
     const btn = document.getElementById('btn-copy-digest');
-    btn.innerHTML = '<span>✔</span><span>Copied!</span>';
+    btn.innerHTML = '<span>Copied!</span>';
     setTimeout(() => {
-      btn.innerHTML = '<span>📋</span><span>Copy Hash</span>';
+      btn.innerHTML = '<span>Copy Hash</span>';
     }, 2000);
   }
 </script>

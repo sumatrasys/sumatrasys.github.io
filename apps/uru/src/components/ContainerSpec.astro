@@ -64,22 +64,20 @@
       <!-- Deep Dive Architectural Columns -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
         <div class="bg-[#0a0d16] border border-white/5 rounded-lg p-4 space-y-2">
-          <h4 class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="text-amber-400">⚡</span>
-            <span>Why Single-Pass WAF = 1.00 Matters for Flash SSDs</span>
+          <h4 class="text-sm font-bold text-white">
+            Direct Block Indexing (WAF = 1.00)
           </h4>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Legacy solid archives (like 7-Zip LZMA2 solid) require decompressing gigabytes of preceding blocks into temporary disk spooling areas whenever a user extracts a single 2 MB file, generating up to <strong>37,615x write amplification</strong>. ZUR eliminates intermediate spooling completely: its two-tier index directs the NVMe controller directly to the target 4 MiB compressed macro-block, achieving an exact <strong>WAF of 1.00</strong>.
+            Solid archives (such as 7-Zip LZMA2 solid) must decompress preceding streams into temporary storage to extract a single small file, driving write amplification up to <strong>37,615x</strong> on selective extraction tests. ZUR indexes 4 MiB macro-blocks directly so reads seek straight to the required block with zero intermediate spooling (<strong>WAF = 1.00</strong>).
           </p>
         </div>
 
         <div class="bg-[#0a0d16] border border-white/5 rounded-lg p-4 space-y-2">
-          <h4 class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="text-emerald-400">🛡️</span>
-            <span>Autonomous In-Band Bit-Rot Self Healing</span>
+          <h4 class="text-sm font-bold text-white">
+            In-Band Reed-Solomon Parity
           </h4>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Unlike standard archivers that emit fatal CRC errors upon disk corruption, ZUR embeds Cauchy <span class="text-emerald-300 font-mono">GF(2^8)</span> Reed-Solomon erasure matrices directly in-band. Even if cosmic rays, bit-rot, or physical sector decay corrupt up to 10% of a container, <code class="text-emerald-300 font-mono">uru scrub --repair</code> reconstructs the missing chunks with zero external recovery volumes.
+            To handle silent sector decay without external recovery files, ZUR embeds Cauchy <span class="text-emerald-300 font-mono">GF(2^8)</span> Reed-Solomon parity stripes directly alongside macro-blocks. When bit flips are detected by BLAKE3 verification, <code class="text-emerald-300 font-mono">uru scrub --repair</code> reconstructs damaged blocks within the parity threshold.
           </p>
         </div>
       </div>
@@ -92,7 +90,7 @@
           rel="noopener noreferrer"
           class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors flex items-center gap-1.5"
         >
-          <span>📄 Read Full ZUR Container Specification (Markdown)</span>
+          <span>ZUR Container Specification (Markdown)</span>
           <span class="text-slate-500">&rarr;</span>
         </a>
         <a
@@ -101,7 +99,7 @@
           rel="noopener noreferrer"
           class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors flex items-center gap-1.5"
         >
-          <span>🔐 Read ML-KEM-1024 Lattice Cryptographic Spec</span>
+          <span>ML-KEM-1024 Cryptographic Spec</span>
           <span class="text-slate-500">&rarr;</span>
         </a>
       </div>
