@@ -1,11 +1,11 @@
 # 05. Roadmap & Next Steps for Future Sessions
 
-If this session ends unexpectedly, use this exact checklist to resume smoothly from `commit 791208b`.
+If this session ends unexpectedly, use this exact checklist to resume smoothly from `commit 19e78c1`.
 
 ---
 
 ## 1. Completed Milestones (Ready Now)
-* **Parent Portal (`apps/parent` — 7 pages):** Enlarged banners (2×), `Innovation & Research` nav, `/publications` monograph & books catalog, `Contribute` button & `❤️ Donate / Support` footer CTA (`github.com/sponsors/saleesh4u`), pure GitHub Contact & Support Router (zero mock forms or dummy emails), clean PGP key block.
+* **Parent Portal (`apps/parent` — 9 routes incl. `/status` & `/404`):** Enlarged banners (2×), `Innovation & Research` nav, `/publications` monograph & books catalog, `Contribute` button & `❤️ Donate / Support` footer CTA (`github.com/sponsors/saleesh4u`), pure GitHub Contact & Support Router (zero mock forms or dummy emails), clean PGP key block, `/status` infrastructure overview, and 5-mode theme switcher.
 * **URU Portal (`apps/uru` — 8 routes incl. changelog & 404):**
   * `/` (`Hero` with reordered 4 CTAs & Smart OS Detection, `TriadPillars`, `ContainerSpec`).
   * `/workbench` (`TerminalSimulator`, `BenchmarkMatrix` with Tier 1/2/Tier 3 Extended Upcoming/WAF=1.00 + CSS bar charts, `FileInspector`).
@@ -14,15 +14,15 @@ If this session ends unexpectedly, use this exact checklist to resume smoothly f
   * `/community` (`DiscussionForum` + `CommunityCall`), graceful fallback replacing placeholder Giscus error.
   * `/rnd` (7 Core R&D Frontiers, Storage Equation, sponsorship tiers without monetary figures or location strings).
   * `/3d-model` (Collectible 450mm 24-part URU Ship guide, Stage A/B interactive switcher, `URU_STL_files_v0.72.zur` download links, 21-page PDF manual, filterable BOM, 5-stage assembly stepper, jute rigging, troubleshooting matrix `A–H`).
-  * **Header, SEO & Repo Governance:** Grouped `Workbench ▾` nav dropdown + responsive mobile menu drawer, green breathing `Downloads` CTA, 5-mode theme switcher with OS light preference auto-detection, compact hover-expanding `⛵ 3D` → `⛵ 3D Print your URU`, `install.sh` preview script, `robots.txt` + `llms.txt` + `uru-og-image.png`, `.github/workflows/deploy-uru.yml`, custom `404.astro` pages, `CITATION.cff`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
+  * **Header, SEO & Repo Governance:** Grouped `Workbench ▾` nav dropdown + responsive mobile menu drawer, green breathing `Downloads` CTA, `GitHub` repo link beside `Discussions`, 5-mode theme switcher with OS light preference auto-detection, compact hover-expanding `⛵ 3D` → `⛵ 3D Print your URU`, live SHA-256-verifying `install.sh` installer script, `robots.txt` + `llms.txt` + `uru-og-image.png`, `.github/workflows/deploy-uru.yml`, custom `404.astro` pages, `CITATION.cff`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
 
 ---
 
 ## 2. Immediate Actions Pending External Setup (GitHub / Releases)
 
-### A. Publish `sumatrasys/ZUR-URU` & Enable Live Giscus Discussions
-* Currently `https://api.github.com/repos/sumatrasys/ZUR-URU` returns `Not Found`, and `DiscussionForum.astro` cleanly shows the GitHub Discussions launchpad without throwing Giscus errors.
-* Once `sumatrasys/ZUR-URU` is pushed publicly on GitHub:
+### A. Enable Live Giscus Discussions (`sumatrasys/ZUR-URU`)
+* `DiscussionForum.astro` currently falls back cleanly to the GitHub Discussions launchpad without throwing Giscus errors until `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID` are configured.
+* To activate embedded Giscus threads on `/community`:
   1. Enable **Discussions** in repository settings (`Settings → Features → Discussions`).
   2. Install the official **[Giscus GitHub App](https://github.com/apps/giscus)** on `sumatrasys/ZUR-URU`.
   3. Generate the real IDs on `https://giscus.app` and set environment variables (in `.env` locally and GitHub Actions Secrets for CI builds):
@@ -44,8 +44,7 @@ If this session ends unexpectedly, use this exact checklist to resume smoothly f
 
 ### Track 1: URU Refinements (`apps/uru`)
 1. Populate **DungBeetle26 Tier 3 Extended (~50 GB)** benchmark metrics and SHA-256 download links in `BenchmarkMatrix.astro` & `DownloadSelector.astro` once empirical runs finish.
-2. Optional: Clean up unused legacy components (`AdvisoryBanner.astro` and `ShipModelTeaser.astro`) if confirmed no longer needed, or keep archived.
-3. Optional: Mount Astro Starlight docs for full `.zur` binary specification & C-ABI (`uru_api.h`) developer handbook.
+2. Optional: Mount Astro Starlight docs for full `.zur` binary specification & C-ABI (`uru_api.h`) developer handbook.
 
 ### Track 2: Expand BORNEO (`apps/borneo` — `borneo.sumatrasys.com`)
 * Build out multi-page media transcoding & spectral DSP site (interactive CLI command builder for AV1/ProRes/Vulkan shaders, codec benchmarks, release matrix, matching URU's multi-theme architecture).

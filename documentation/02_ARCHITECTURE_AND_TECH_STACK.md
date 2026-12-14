@@ -6,10 +6,10 @@ The repository is structured as an **`npm workspaces`** monorepo:
 ```
 Sumatra/
 ├── apps/
-│   ├── parent/              # sumatrasys.com — Full 7-page studio & research portal
-│   ├── uru/                 # uru.sumatrasys.com — Full 6-page interactive portal & maker guide
-│   ├── borneo/              # borneo.sumatrasys.com — Scaffold ready for expansion
-│   └── bonaire/             # bonaire.sumatrasys.com — Scaffold ready for expansion
+│   ├── parent/              # sumatrasys.com — Full 9-route studio & research portal
+│   ├── uru/                 # uru.sumatrasys.com — Full 8-route interactive portal & maker guide
+│   ├── borneo/              # borneo.sumatrasys.com — Under-construction scaffold (noindex)
+│   └── bonaire/             # bonaire.sumatrasys.com — Under-construction scaffold (noindex)
 ├── packages/
 │   └── ui/                  # Shared Astro UI components & design tokens (@sumatra/ui)
 ├── documentation/           # Live engineering documentation & resumption guides

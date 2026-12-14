@@ -18,6 +18,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://sumatrasys.com');
 const ogTitle = `${title} | Sumatra Singularity`;
+const normalizedRoute = currentRoute === '/' || currentRoute.endsWith('/') ? currentRoute : `${currentRoute}/`;
 ---
 
 <!doctype html>
@@ -95,17 +96,17 @@ const ogTitle = `${title} | Sumatra Singularity`;
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
           {[
-            { href: '/ecosystem', label: 'Ecosystem' },
-            { href: '/research', label: 'Innovation & Research' },
-            { href: '/publications', label: 'Publishing & Books' },
-            { href: '/security', label: 'Security' },
-            { href: '/about', label: 'About & Principles' },
+            { href: '/ecosystem/', label: 'Ecosystem' },
+            { href: '/research/', label: 'Innovation & Research' },
+            { href: '/publications/', label: 'Publishing & Books' },
+            { href: '/security/', label: 'Security' },
+            { href: '/about/', label: 'About & Principles' },
           ].map(({ href, label }) => (
             <a
               href={href}
-              aria-current={currentRoute === href ? 'page' : undefined}
+              aria-current={normalizedRoute === href ? 'page' : undefined}
               class={`px-3 py-1.5 rounded-lg text-xs lg:text-sm transition-all duration-150 ${
-                currentRoute === href
+                normalizedRoute === href
                   ? 'text-white bg-white/8 font-medium'
                   : 'text-slate-400 hover:text-white hover:bg-white/5'
               }`}
@@ -137,9 +138,9 @@ const ogTitle = `${title} | Sumatra Singularity`;
           </a>
 
           <a
-            href="/contact"
+            href="/contact/"
             class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
-              currentRoute === '/contact'
+              normalizedRoute === '/contact/'
                 ? 'bg-cyan-400 text-[#090A0F]'
                 : 'bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 hover:border-cyan-400/40'
             }`}
@@ -173,18 +174,18 @@ const ogTitle = `${title} | Sumatra Singularity`;
         aria-label="Mobile navigation"
       >
         {[
-          { href: '/ecosystem', label: 'Ecosystem' },
-          { href: '/research', label: 'Innovation & Research' },
-          { href: '/publications', label: 'Publishing & Books' },
-          { href: '/security', label: 'Security & Trust' },
-          { href: '/about', label: 'About & Principles' },
-          { href: '/contact', label: 'Contact' },
+          { href: '/ecosystem/', label: 'Ecosystem' },
+          { href: '/research/', label: 'Innovation & Research' },
+          { href: '/publications/', label: 'Publishing & Books' },
+          { href: '/security/', label: 'Security & Trust' },
+          { href: '/about/', label: 'About & Principles' },
+          { href: '/contact/', label: 'Contact' },
         ].map(({ href, label }) => (
           <a
             href={href}
-            aria-current={currentRoute === href ? 'page' : undefined}
+            aria-current={normalizedRoute === href ? 'page' : undefined}
             class={`block px-3 py-2 rounded-lg text-sm transition-colors ${
-              currentRoute === href
+              normalizedRoute === href
                 ? 'text-cyan-400 bg-white/5 font-medium'
                 : 'text-slate-300 hover:text-white hover:bg-white/5'
             }`}

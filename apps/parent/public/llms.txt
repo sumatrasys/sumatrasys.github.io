@@ -6,12 +6,12 @@ Sumatra Singularity is an independent systems-engineering and open-source R&D la
 
 ## GitHub Repositories
 - Main Organization: https://github.com/sumatrasys
-- URU (Storage & Archival): https://github.com/sumatrasys/uru
+- URU (Storage & Archival): https://github.com/sumatrasys/ZUR-URU
 - BORNEO (Media Pipelines): https://github.com/sumatrasys/borneo
 - BONAIRE (Operating Environment): https://github.com/sumatrasys/bonaire
 
 ## Product Ecosystem
-- URU (uru.sumatrasys.com): Deterministic archival specifications (.ur, ZUR), bit-rot defense, and self-describing container formats. Core engine written in memory-safe Rust with zero unsafe blocks.
+- URU (uru.sumatrasys.com): Deterministic archival specifications (.zur), bit-rot defense, and self-describing container formats. Core engine written in Rust and ANSI C99.
 - BORNEO (borneo.sumatrasys.com): High-throughput audio, video, and spatial media processing engine. Features SIMD acceleration, Vulkan compute shaders, and automated batch pipeline generation.
 - BONAIRE (bonaire.sumatrasys.com): Minimalist, reproducible Linux distribution with hardened LTS kernel and zero commercial telemetry daemons.
 

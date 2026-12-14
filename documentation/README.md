@@ -10,11 +10,11 @@ If a chat session ends abruptly, any new session or developer can immediately re
 
 | Document | Purpose |
 | :--- | :--- |
-| **[01_PROJECT_OVERVIEW.md](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/01_PROJECT_OVERVIEW.md)** | Core studio vision, system-building philosophy, sub-brand definitions (URU, BORNEO, BONAIRE), industry domains, and 7 URU R&D frontiers. |
-| **[02_ARCHITECTURE_AND_TECH_STACK.md](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/02_ARCHITECTURE_AND_TECH_STACK.md)** | Monorepo layout, Astro v5 static-first architecture, Tailwind CSS v4 tokens, URU 5-theme engine (4 dark accents + light theme), and `@sumatra/ui`. |
-| **[03_CURRENT_STATUS_AND_CODEBASE_MAP.md](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/03_CURRENT_STATUS_AND_CODEBASE_MAP.md)** | Full inventory of the **7 parent routes**, **6 URU subdomain routes**, every component/asset, and exact recent UX decisions. |
-| **[04_DEPLOYMENT_AND_DNS_GUIDE.md](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/04_DEPLOYMENT_AND_DNS_GUIDE.md)** | GitHub Pages multi-repo subdomain deployment, DNS setup, `.CNAME` preservation, and local preview ports (`4321` / `4322`). |
-| **[05_ROADMAP_AND_NEXT_STEPS.md](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/05_ROADMAP_AND_NEXT_STEPS.md)** | Immediate checklist to resume: GitHub repo/Giscus activation, STL `.zur` release upload, Tier 3 benchmark data, and BORNEO/BONAIRE builds. |
+| **[01_PROJECT_OVERVIEW.md](./01_PROJECT_OVERVIEW.md)** | Core studio vision, system-building philosophy, sub-brand definitions (URU, BORNEO, BONAIRE), industry domains, and 7 URU R&D frontiers. |
+| **[02_ARCHITECTURE_AND_TECH_STACK.md](./02_ARCHITECTURE_AND_TECH_STACK.md)** | Monorepo layout, Astro v5 static-first architecture, Tailwind CSS v4 tokens, URU 5-theme engine (4 dark accents + light theme), and `@sumatra/ui`. |
+| **[03_CURRENT_STATUS_AND_CODEBASE_MAP.md](./03_CURRENT_STATUS_AND_CODEBASE_MAP.md)** | Full inventory of the **9 parent routes**, **8 URU subdomain routes**, every component/asset, and exact recent UX decisions. |
+| **[04_DEPLOYMENT_AND_DNS_GUIDE.md](./04_DEPLOYMENT_AND_DNS_GUIDE.md)** | GitHub Pages multi-repo subdomain deployment, DNS setup, `CNAME` preservation, and local preview ports (`4321` / `4322`). |
+| **[05_ROADMAP_AND_NEXT_STEPS.md](./05_ROADMAP_AND_NEXT_STEPS.md)** | Immediate checklist to resume: GitHub repo/Giscus activation, STL `.zur` release upload, Tier 3 benchmark data, and BORNEO/BONAIRE builds. |
 
 ---
 

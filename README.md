@@ -8,13 +8,13 @@ This repository houses the source code for the **Sumatra Singularity** web ecosy
 
 ## Complete Project Documentation
 
-All architecture decisions, current implementation maps, DNS/deployment configuration, and step-by-step resumption instructions are kept up-to-date in **[`documentation/`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation)**:
+All architecture decisions, current implementation maps, DNS/deployment configuration, and step-by-step resumption instructions are kept up-to-date in **[`documentation/`](./documentation)**:
 
-1. **[01. Project Overview & Brand Identity](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/01_PROJECT_OVERVIEW.md)** — Engineering philosophy, sub-brand ecosystem (URU, BORNEO, BONAIRE), industry expansion vectors, and R&D frontiers.
-2. **[02. Architecture & Tech Stack](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/02_ARCHITECTURE_AND_TECH_STACK.md)** — Monorepo workspaces, Astro v5, Tailwind CSS v4, multi-theme tokens (including light mode), and shared `@sumatra/ui` components.
-3. **[03. Current Status & Codebase Map](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/03_CURRENT_STATUS_AND_CODEBASE_MAP.md)** — Complete map of all 7 parent routes, all 6 URU subdomain routes, static assets, interactive components, and recent UI/content updates.
-4. **[04. Deployment & DNS Guide](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/04_DEPLOYMENT_AND_DNS_GUIDE.md)** — GitHub Pages hosting strategy, subdomain DNS routing, and CI/CD workflows.
-5. **[05. Roadmap & Resumption Checklist](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/documentation/05_ROADMAP_AND_NEXT_STEPS.md)** — Exact status of remaining GitHub/Giscus integrations, BORNEO/BONAIRE expansion plans, and immediate resume commands.
+1. **[01. Project Overview & Brand Identity](./documentation/01_PROJECT_OVERVIEW.md)** — Engineering philosophy, sub-brand ecosystem (URU, BORNEO, BONAIRE), industry expansion vectors, and R&D frontiers.
+2. **[02. Architecture & Tech Stack](./documentation/02_ARCHITECTURE_AND_TECH_STACK.md)** — Monorepo workspaces, Astro v5, Tailwind CSS v4, multi-theme tokens (including light mode), and shared `@sumatra/ui` components.
+3. **[03. Current Status & Codebase Map](./documentation/03_CURRENT_STATUS_AND_CODEBASE_MAP.md)** — Complete map of all 9 parent routes, all 8 URU subdomain routes, static assets, interactive components, and recent UI/content updates.
+4. **[04. Deployment & DNS Guide](./documentation/04_DEPLOYMENT_AND_DNS_GUIDE.md)** — GitHub Pages hosting strategy, subdomain DNS routing, and CI/CD workflows.
+5. **[05. Roadmap & Resumption Checklist](./documentation/05_ROADMAP_AND_NEXT_STEPS.md)** — Exact status of remaining GitHub/Giscus integrations, BORNEO/BONAIRE expansion plans, and immediate resume commands.
 
 ---
 
@@ -29,7 +29,7 @@ npm run dev:parent       # Parent site (sumatrasys.com)
 npm run dev:uru          # URU subdomain (uru.sumatrasys.com)
 
 # 3. Production builds
-npm run build:parent     # Outputs static site to apps/parent/dist (8 routes incl. 404)
+npm run build:parent     # Outputs static site to apps/parent/dist (9 routes incl. /status & /404)
 npm run build:uru        # Outputs static site to apps/uru/dist (8 routes incl. changelog & 404)
 npm run build            # Build all workspaces
 
@@ -38,4 +38,4 @@ npm run preview --workspace=@sumatra/parent -- --host 0.0.0.0 --port 4321
 npm run preview --workspace=@sumatra/uru -- --host 0.0.0.0 --port 4322
 ```
 
-GitHub Actions builds and deploys `apps/parent/dist` via [`.github/workflows/deploy.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy.yml) and `apps/uru/dist` via [`.github/workflows/deploy-uru.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy-uru.yml).
+GitHub Actions builds and deploys `apps/parent/dist` via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) and `apps/uru/dist` via [`.github/workflows/deploy-uru.yml`](./.github/workflows/deploy-uru.yml).

@@ -24,7 +24,7 @@ case "$OS_RAW" in
   Linux)  OS="linux" ;;
   Darwin) OS="macos" ;;
   *)
-    err "Unsupported OS '$OS_RAW' for sh installer. Download packages at https://uru.sumatrasys.com/downloads"
+    err "Unsupported OS '$OS_RAW' for sh installer. Download packages at https://uru.sumatrasys.com/downloads/"
     ;;
 esac
 
@@ -32,14 +32,14 @@ case "$ARCH_RAW" in
   x86_64|amd64)  ARCH="x86_64" ;;
   arm64|aarch64) ARCH="arm64" ;;
   *)
-    err "Unsupported architecture '$ARCH_RAW'. Download packages at https://uru.sumatrasys.com/downloads"
+    err "Unsupported architecture '$ARCH_RAW'. Download packages at https://uru.sumatrasys.com/downloads/"
     ;;
 esac
 
 ASSET="uru-cli-${VERSION}-${OS}-${ARCH}.tar.gz"
 case "${OS}-${ARCH}" in
-  linux-x86_64) expected_sha256="c826363e5ee224e9d7c0bb63f093570905954a59ef3b325cb0f79c423c89ded8" ;;
-  linux-arm64)  expected_sha256="62672fd669fb1ec9c2d0d23655f5fe4f23b3454f91086c456e66416d14e137fe" ;;
+  linux-x86_64) expected_sha256="d5c9b0f9fbed13fc4e428b70068bac02194a46ae1f5b52450739bc2a50c188b1" ;;
+  linux-arm64)  expected_sha256="8c000f1d8ffbd0ac546b25352d3d1f80a91e9cc6750049b966019df63123fa88" ;;
   macos-arm64)  expected_sha256="c2fbff146fcafa6fe4c8bd27531e6e40e2e5ecfe2b8c683f12e1151fb38b3fc9" ;;
   macos-x86_64) expected_sha256="3bbc031dcfd75c8dcf63407aa989dbf5b62276c5d767ca8112dc2dac75a33ebd" ;;
   *) err "No CLI archive mapping for ${OS}-${ARCH}." ;;

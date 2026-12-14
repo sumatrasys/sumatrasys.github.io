@@ -1,6 +1,6 @@
 # 03. Current Status & Codebase Map
 
-*Last synchronized cleanly against commit `791208b` (2026-11-25).*
+*Last synchronized cleanly against commit `19e78c1`.*
 
 ---
 
@@ -49,15 +49,15 @@
   * Headline: *"Content-Addressed Archiving. Deduplicated, Self-Healing & Post-Quantum."*
   * Emblem logo (`uru-logo.png`, `.zur` overlay removed).
   * Ordered Hero CTAs:
-    1. `Architecture Overview` (`#triad`)
-    2. `>_ CLI Examples` (`/workbench#terminal`)
-    3. `↓ Download Packages` (`/downloads`)
-    4. `♥ GitHub Sponsors` (`https://github.com/sponsors/saleesh4u`)
+    1. `The URU Architecture` (`#triad`)
+    2. `>_ CLI Workflow Preview` (`/workbench#terminal`)
+    3. `↓ Download Release Packages` (`/downloads`)
+    4. `GitHub Sponsors` (`https://github.com/sponsors/saleesh4u`)
 * **Header Brand:** `ZUR-URU` (`Content-Addressed Archiver (.zur)`) without version badge next to the logo.
 * **Top Navigation Order:**
-  `Architecture` (`/#triad`) · `Workbench ▾` (`/workbench#terminal`, `/workbench#benchmarks`, `/workbench#inspector`) · `ZUR Spec` (`/#spec`) · `Changelog` (`/changelog`) · **`R&D Roadmap (7 Areas)`** (`/rnd`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `Discussions` (`/community`), plus responsive mobile menu drawer.
+  `Architecture` (`/#triad`) · `Workbench ▾` (`/workbench#terminal`, `/workbench#benchmarks`, `/workbench#inspector`) · `ZUR Spec` (`/#spec`) · `Changelog` (`/changelog`) · **`R&D Focus`** (`/rnd`) · **`Downloads`** (`/downloads` with emerald `.downloads-breathing-btn` glow) · `Discussions` (`/community`) · **`GitHub`** (`https://github.com/sumatrasys/ZUR-URU`, moved from `EcosystemTopBar` when `currentSite === 'uru'`), plus responsive mobile menu drawer.
 * **Top-Right Controls:** 5-dot UI theme switcher (`sky`, `emerald`, `gold`, `purple`, `light`) with OS `prefers-color-scheme: light` first-visit detection + subtle expandable **`⛵ 3D`** button that expands on hover to **`⛵ 3D Print your URU`** (`/3d-model`).
-* **SEO & Discoverability Assets (`apps/uru/public/`):** Dedicated `uru-og-image.png` (1200×630), `robots.txt`, `llms.txt`, `install.sh` (friendly preview notice exiting `0`), and `@astrojs/sitemap`.
+* **SEO & Discoverability Assets (`apps/uru/public/`):** Dedicated `uru-og-image.png` (1200×630), `robots.txt`, `llms.txt`, `.well-known/security.txt`, `install.sh` (live POSIX installer fetching `v0.4.2-beta1` CLI tarballs from `sumatrasys/ZUR-URU` releases with SHA-256 verification), and `@astrojs/sitemap`.
 * **Footer:** `GitHub` button pointing to `https://github.com/sumatrasys` placed under `Showcase: uru.sumatrasys.com`, clickable `Apache-2.0` / `GPL-3.0` licence links, plus cross-links to `/workbench`, `/changelog`, `/rnd`, `/3d-model`, specifications, papers, and GitHub Sponsors.
 * **Community Discussions Bridge (`DiscussionForum.astro`):** Hardcoded dummy Giscus IDs (`R_kgDON` / `DIC_kwDON`) removed so visitors never see `"An error occurred: giscus is not installed on this repository"`. Live Giscus client embedding activates automatically only when real `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID` env vars are provided.
 
@@ -67,33 +67,39 @@
 
 ```
 Sumatra/
-├── .github/workflows/deploy.yml         # Builds & deploys apps/parent/dist to GitHub Pages
+├── .github/workflows/
+│   ├── deploy.yml                       # Builds & deploys apps/parent/dist to GitHub Pages
+│   └── deploy-uru.yml                   # Builds & deploys apps/uru/dist to sumatrasys/ZUR-URU (gh-pages)
 ├── apps/
-│   ├── parent/                          # sumatrasys.com (7 routes built)
+│   ├── parent/                          # sumatrasys.com (9 routes built)
 │   │   ├── public/
+│   │   │   ├── .well-known/security.txt # RFC 9116 disclosure file
 │   │   │   ├── brand/                   # Sumatra logos & enlarged banners
 │   │   │   ├── CNAME                    # sumatrasys.com
-│   │   │   ├── llms.txt & robots.txt
+│   │   │   └── llms.txt & robots.txt
 │   │   └── src/
 │   │       ├── layouts/Layout.astro
-│   │       ├── pages/                   # index, ecosystem, research, publications, security, about, contact
+│   │       ├── pages/                   # index, ecosystem, research, publications, security, status, about, contact, 404
 │   │       └── styles/global.css
 │   │
-│   ├── uru/                             # uru.sumatrasys.com (6 routes built)
+│   ├── uru/                             # uru.sumatrasys.com (8 routes built)
 │   │   ├── public/
+│   │   │   ├── .well-known/security.txt # RFC 9116 disclosure file
 │   │   │   ├── brand/                   # uru-logo*.png, application-x-zur.png, etc.
 │   │   │   ├── model/                   # uru-ship-rigged.jpg, uru-ship-unrigged.webp, URU_Ship_3D_Print_Assembly_Manual.pdf
-│   │   │   └── CNAME                    # uru.sumatrasys.com
+│   │   │   ├── CNAME                    # uru.sumatrasys.com
+│   │   │   ├── install.sh               # POSIX CLI installer with SHA-256 verification
+│   │   │   └── llms.txt & robots.txt
 │   │   └── src/
 │   │       ├── components/              # Hero, TriadPillars, ContainerSpec, TerminalSimulator, BenchmarkMatrix,
 │   │       │                            # FileInspector, DownloadSelector, CryptoVerification, DownloadPersonaModal,
-│   │       │                            # DiscussionForum, CommunityCall (+ legacy/unused AdvisoryBanner, ShipModelTeaser)
+│   │       │                            # DiscussionForum, CommunityCall
 │   │       ├── layouts/UruLayout.astro
-│   │       ├── pages/                   # index, workbench, downloads, community, rnd, 3d-model
+│   │       ├── pages/                   # index, workbench, downloads, changelog, community, rnd, 3d-model, 404
 │   │       └── styles/global.css        # Dynamic accent CSS variables + [data-theme="light"] + downloadsBreathing animation
 │   │
-│   ├── borneo/                          # borneo.sumatrasys.com (scaffold)
-│   └── bonaire/                         # bonaire.sumatrasys.com (scaffold)
+│   ├── borneo/                          # borneo.sumatrasys.com (under-construction scaffold, noindex)
+│   └── bonaire/                         # bonaire.sumatrasys.com (under-construction scaffold, noindex)
 │
 ├── packages/ui/                         # Shared UI library (@sumatra/ui)
 ├── documentation/                       # Resumption & architecture markdown docs

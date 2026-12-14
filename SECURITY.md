@@ -17,8 +17,8 @@ Submit vulnerability reports privately via GitHub Private Vulnerability Reportin
 - Organization portal: https://github.com/sumatrasys
 
 For sensitive reports, encrypt details using our Release Signer PGP public key published at:
-- https://sumatrasys.com/security
-- https://uru.sumatrasys.com/downloads#verification
+- https://sumatrasys.com/security/
+- https://uru.sumatrasys.com/downloads/#verification
 
 Key Fingerprint:
 `3F9A 8B21 0E7C 42A1 D90E 5F33 A410 CE88 9D77 B104`

@@ -78,4 +78,4 @@ Inside the GitHub repository for `sumatrasys.com`:
 
 For the URU subdomain (`uru.sumatrasys.com`):
 - Hosted via the `gh-pages` branch of `sumatrasys/ZUR-URU` (keeping `ZUR-URU`'s `main` branch clean for the URU engine source code).
-- [`.github/workflows/deploy-uru.yml`](file:///home/saleeshwsl2/VirtualSSD/Projects/Web/Sumatra/.github/workflows/deploy-uru.yml) automatically builds `apps/uru/dist` and (when `URU_DEPLOY_TOKEN` secret is configured) publishes it to `sumatrasys/ZUR-URU` (`gh-pages`) with **Custom domain = `uru.sumatrasys.com`** and **Enforce HTTPS** enabled.
+- [`.github/workflows/deploy-uru.yml`](./.github/workflows/deploy-uru.yml) automatically builds `apps/uru/dist` and (when `URU_DEPLOY_TOKEN` secret is configured) publishes it to `sumatrasys/ZUR-URU` (`gh-pages`) with **Custom domain = `uru.sumatrasys.com`** and **Enforce HTTPS** enabled.
